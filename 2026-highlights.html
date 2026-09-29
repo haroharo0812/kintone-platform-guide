@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kintone 2026年の5大変化 解説編 — 何が・なぜ・どう使う</title>
+<style>
+:root{--ink:#1f2430;--sub:#5a6270;--line:#dde1e8;--bg:#f2f4f7;--card:#fff;--accent:#0b5aa6;--accent2:#0b7a5c;--danger:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+header.hero{background:linear-gradient(135deg,#0d2b4e 0%,#0b5aa6 55%,#0b7a5c 100%);color:#fff;padding:40px 18px 34px;margin-bottom:26px}
+header.hero .inner{max-width:1080px;margin:0 auto}
+header.hero h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+header.hero p{margin:4px 0;opacity:.92;font-size:13.5px}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:26px;scroll-margin-top:16px}
+h2{font-size:21px;border-left:6px solid var(--accent);padding-left:12px;margin:4px 0 16px;line-height:1.4}
+h2 .num{color:var(--accent);font-size:13px;display:block;letter-spacing:.08em}
+h3{font-size:16.5px;margin:26px 0 10px;padding:6px 10px;background:#eef3f9;border-radius:6px;border-left:4px solid var(--accent)}
+h4{font-size:15px;margin:18px 0 8px;color:#0d2b4e}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.lead{font-size:15px;color:#33404f;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0 16px}
+.one{background:#eef8f2;border-left:5px solid var(--accent2);padding:10px 14px;margin:10px 0;border-radius:6px;font-size:15px}
+.one b{color:#0b5a44}
+.tblwrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#eef1f6;font-size:12.5px;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfd}
+.note{background:#fff8e6;border:1px solid #f0d488;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13.5px}
+.note.red{background:#fdf0ef;border-color:#e6b1ac}
+.note.blue{background:#eef3fb;border-color:#b8cdea}
+.steps{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:6px 10px 6px 40px;margin:4px 0;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;font-size:13.5px}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:22px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow .step{background:#eef3f9;border:1px solid #c9d7e8;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:#0d2b4e}
+.flow .arr{color:var(--accent);font-weight:700}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin:8px 0}
+.toc a{display:block;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--ink)}
+.toc a b{color:var(--accent);margin-right:8px;font-size:12px}
+code{background:#eef1f6;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+pre{background:#101826;color:#dce6f2;border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+pre code{background:none;border:none;color:inherit;padding:0}
+.src{font-size:12px;color:var(--sub);margin-top:6px}
+.top-link{text-align:right;margin-top:14px;font-size:12.5px}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;vertical-align:1px;margin-right:4px}
+.b-unv{background:#6b7280}.b-official{background:#0b7a5c}
+footer{max-width:1080px;margin:0 auto;padding:8px 18px 40px;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+<h1>kintone 2026年の5大変化 解説編<br>— それぞれ「何なのか」「なぜ重要か」「具体的にどう使うか」</h1>
+<p>本編（<a href="index.html" style="color:#fff;text-decoration:underline">kintone 総合調査報告書 2026年9月版</a>）のサマリーに挙げた5項目を、前提知識がない読者にも伝わるよう個別に噛み砕いた補足資料。事実関係は本編の出典に基づく（調査基準日 2026-09-09）。</p>
+</div></header>
+<div class="wrap">
+
+<section class="ch" id="toc">
+<h2><span class="num">INDEX</span>5つの変化</h2>
+<div class="toc">
+<a href="#c1"><b>1</b>kintone AI の正式提供 — 6つの機能とクレジット制</a>
+<a href="#c2"><b>2</b>連携コネクタと複数ドメイン管理 — 純正の「つなぐ」「束ねる」機能</a>
+<a href="#c3"><b>3</b>公式 MCPサーバー・Documentation MCP・llms.txt — AI エージェントから kintone を扱う土台</a>
+<a href="#c4"><b>4</b>開発ツールの cli-kintone への統合 — 旧4ツールの終了</a>
+<a href="#c5"><b>5</b>JavaScript API の拡充 — 「DOM をいじらずに画面を制御する」方向へ</a>
+</div>
+</section>
+
+<!-- ===================== 1. kintone AI ===================== -->
+<section class="ch" id="c1">
+<h2><span class="num">CHANGE 1</span>kintone AI の正式提供（2026年6月14日）</h2>
+<div class="one"><b>ひとことで:</b> kintone の中に「アプリのデータを読んで答えたり、アプリの設定を代わりに組んだりする AI 機能」が標準で組み込まれ、追加契約なしで使える状態になった。ただし利用量は「クレジット」という月次のポイントで管理される。</div>
+
+<h3>1-1. なぜ重要か</h3>
+<ul>
+<li><b>プラグインや外部サービスなしで AI が使える</b>。これまで kintone で AI を使うには、JavaScript から OpenAI 等の API を呼ぶカスタマイズや、有償のAIプラグインが必要だった。正式版は kintone 本体の機能なので、スタンダードコース以上なら管理者が画面で有効化するだけで始められる。</li>
+<li><b>アクセス権が守られる</b>。AI は「そのユーザーが見られるレコード・フィールドだけ」を使って答える。部署をまたいで情報が漏れる心配を、AI 側の設定で別途作り込む必要がない。</li>
+<li><b>β（kintone AIラボ）から約1年の実績</b>。2025年4月から順次公開された機能が、評価を経て正式化された。AIラボで設定していた内容は自動で引き継がれる。</li>
+</ul>
+
+<h3>1-2. 6つの機能を役割で分けると「2種類」</h3>
+<p>公式は「データ活用支援」と「市民開発支援」に分けている。前者は<b>入力済みのデータを読む AI</b>、後者は<b>アプリを作る人を助ける AI</b> である。</p>
+<div class="tblwrap"><table>
+<tr><th style="width:15%">機能</th><th style="width:9%">種類</th><th>身近な例えで言うと</th><th>具体的にできること</th><th style="width:10%">消費</th></tr>
+<tr><td><b>検索AI</b></td><td>データ活用</td><td>「社内 FAQ に詳しい受付担当」。質問すると、管理者が指定したアプリの中から関係するレコードを探して答える</td><td>例: 「出張申請はどうすればいい？」→ 規程アプリのレコードを根拠に回答し、参考にした上位5件のレコードへのリンクを表示。「A社との過去のやり取りは？」→ 商談履歴アプリから要約</td><td>10</td></tr>
+<tr><td><b>レコード一覧分析AI</b></td><td>データ活用</td><td>「今画面に出ている表を読んで、まとめてくれる秘書」</td><td>一覧を絞り込んで表示した状態（最大100件）で「要約レポート作成」「特徴およびトピック分析」「注目レコード抽出」のボタンか自由入力。例: 「先月の日報で多かった課題は？」</td><td>10</td></tr>
+<tr><td><b>スレッド要約AI</b></td><td>データ活用</td><td>「長い掲示板のやり取りを、後から読む人のために要約してくれる人」</td><td>スペースのスレッドで「スレッドを要約」（全体）または「コメントを要約」（投稿と返信のかたまり単位）</td><td>10</td></tr>
+<tr><td><b>アプリ作成AI</b></td><td>市民開発</td><td>「話を聞いて申請書の様式を下書きしてくれるアシスタント」</td><td>「営業活動の履歴を残すアプリを作りたい」と伝えると、フィールド構成とアプリ名を提案。「この内容をフォームに反映」で一括配置。選択肢が多いドロップダウンも自動で埋まる</td><td>1</td></tr>
+<tr><td><b>プロセス管理設定AI</b></td><td>市民開発</td><td>「承認フローの絵を描いて、設定に落とし込んでくれる人」</td><td>「申請→承認者→最終承認者→申請者の確認→完了」と伝えると、ステータス・作業者・アクションを提案しフロー図で表示。反映後は手で微調整</td><td>1</td></tr>
+<tr><td><b>アプリ設定レビューAI</b></td><td>市民開発</td><td>「社内ルールを暗記した監査役」</td><td>情報システム部門が「アプリ名の冒頭に部署名を入れる」「個人情報を登録しない」などのガイドラインを登録しておくと、アプリ管理者が公開前に［アプリ設定をレビュー］で指摘を受けられる</td><td>1</td></tr>
+<tr><td>AIアプリ検索</td><td>—</td><td>「どのアプリを見ればいいか教えてくれる案内係」</td><td>文章から関連アプリを提示。アクセス権を考慮</td><td>10</td></tr>
+<tr><td>レコード音声入力AI<br>（9月13日〜、iOS）</td><td>—</td><td>「話した内容を、正しい欄に書き分けてくれる書記」</td><td>スマホでまとめて話すと、AI が入力先フィールドを判断して振り分け入力。現場での報告入力を想定。既定は無効で管理者が有効化</td><td>未公表</td></tr>
+</table></div>
+
+<h3>1-3. クレジット制を具体的な数字で理解する</h3>
+<ul>
+<li><b>付与量</b>: スタンダードは「契約ユーザー数 × 500」、ワイドは「× 1,000」が毎月付与される。ドメイン（会社の kintone 環境）全体で共有し、月初にリセット。余りは翌月に持ち越せない。</li>
+<li><b>消費量</b>: データを読む系（検索AI・分析AI・要約AI・AIアプリ検索）は1回10、設定を作る系（アプリ作成・プロセス管理設定・レビュー）は1回1。</li>
+<li><b>試算</b>: スタンダード100ユーザーなら月50,000クレジット。全部を検索AIに使うと月5,000回、1営業日あたり約250回、1人あたり月50回に相当する。上限に達すると当月は使えなくなる。</li>
+<li><b>見える化</b>: システム管理→［AI］→「AIクレジットの使用状況」で残量を確認。70%・80%・90%・上限でポータルにバナーが出る。利用状況ダッシュボードに「AI利用者数」も表示される。</li>
+<li><b>足りない場合</b>: 2026年秋に有償の追加購入オプションが予定されているが、価格・単位は未公表。<span class="badge b-unv">未確認</span></li>
+</ul>
+
+<h3>1-4. 「Amazon Bedrock 上の Claude」「学習に使われない」の意味</h3>
+<ul>
+<li>kintone AI の頭脳（大規模言語モデル）は Anthropic 社の Claude で、サイボウズは AWS の Amazon Bedrock というサービス経由で利用している。公式ヘルプは「将来変更される可能性がある」と注記している。</li>
+<li>「学習に使われない」とは、利用者が入力した質問やレコードの内容が、<b>AI モデルの改善（再学習）に取り込まれない</b>という意味。他のユーザーや他社の回答に自社データが混ざることもない。AI に送られるのは処理に必要な範囲のデータで、それ以外の第三者には送られない。</li>
+<li>処理場所は米国（クラウドデータポリシー記載）。kintone 本体のデータは国内データセンターにあるが、AI 処理の瞬間だけ米国の AWS に送られる、と理解すればよい。データの保存期間は公式に記載がない。<span class="badge b-unv">未確認</span></li>
+<li>監査ログには「どの AI 機能を誰が使ったか」だけが残り、質問内容と回答は残らない。</li>
+</ul>
+
+<h3>1-5. 「kintone AI を呼ぶ公開APIがない」とはどういうことか</h3>
+<p>kintone AI は<b>画面から人が操作する機能</b>として提供されており、JavaScript カスタマイズや REST API から「この文章を要約して」と AI に依頼する入口は用意されていない。AI の回答は Markdown でコピーできるだけで、結果を自動でレコードに書き戻すこともできない。</p>
+<p>したがって「レコード保存時に自動で要約を入れたい」「バッチで大量に分類したい」といった<b>自動化用途</b>には、現時点では kintone AI ではなく、従来どおり JavaScript（kintone.proxy）や外部サービスから LLM API を呼ぶ方法を使う（本編 6-8）。Cybozu Days 2025 では「LLM を用意せずに使える JavaScript API」を開発中と説明されているが、提供時期は未確認。</p>
+
+<h3>1-6. 使い始める最短手順</h3>
+<ol class="steps">
+<li>kintone 画面右上の歯車→［kintone システム管理］→左メニュー［AI］→［kintone AI管理］。</li>
+<li>「kintone AI を有効にする」にチェック→「AI機能一覧」で使う機能だけ「有効にする」→保存。</li>
+<li>検索AI を使う場合は同画面の検索AI［設定］→［作成する］→名前→［基本設定］で回答に使うアプリとフィールドを選ぶ→アクセス権（全員か特定の組織か）→保存。</li>
+<li>利用者は画面上部の「kintone AI」アイコンから各機能を呼び出す。分析AI は一覧を絞り込んでから、要約AI はスレッド画面で。</li>
+</ol>
+<div class="note"><b>対象外</b>ライトコース・開発者ライセンス・ゲストスペース内のアプリでは使えない。組織間のアクセス権を「禁止」にしている環境でも2026年2月から利用可能。</div>
+<p class="src">本編 第6章、<a href="https://jp.kintone.help/k/ja/ai" target="_blank" rel="noopener">kintone ヘルプ「kintone AI」</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_credit" target="_blank" rel="noopener">AIクレジット</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_security" target="_blank" rel="noopener">AI のセキュリティ</a></p>
+<p class="top-link"><a href="#toc">▲ INDEX へ</a></p>
+</section>
+
+<!-- ===================== 2. 連携コネクタ / 複数ドメイン管理 ===================== -->
+<section class="ch" id="c2">
+<h2><span class="num">CHANGE 2</span>連携コネクタ（5月20日）と複数ドメイン管理サービス（5月11日）</h2>
+<div class="one"><b>ひとことで:</b> 「連携コネクタ」は、kintone と Microsoft 365 などを<b>プログラムを書かずに</b>つなぐサイボウズ純正のオプション。「複数ドメイン管理サービス」は、部門や子会社ごとに分かれた複数の kintone 環境の<b>ユーザーとログイン設定を1か所から</b>管理するワイドコース向けの機能。</div>
+
+<h3>2-1. 連携コネクタ — 何なのか</h3>
+<ul>
+<li><b>正体は iPaaS（サービス同士を橋渡しするクラウド）</b>。BizteX 社の「BizteX Connect」をサイボウズが自社オプションとして提供している（β版のプレスリリースで明記）。Power Automate や Zapier と同じ種類のサービスだが、サイボウズドットコム ストアから契約し、kintone・Garoon・Microsoft 365 に絞ってある。</li>
+<li><b>「トリガー → アクション」のシナリオを画面で組む</b>。例: 「kintone の受注アプリでレコードが追加されたら（トリガー）、Outlook に納品予定を登録し（アクション1）、Teams のチャネルに通知する（アクション2）」。</li>
+<li><b>つなげる相手</b>: kintone（レコード追加・編集・削除・ステータス変更の検知、レコード追加・更新、添付ファイルのアップロード・ダウンロード、コメント投稿）、Garoon（予定の登録・更新・削除）、Microsoft 365（Outlook、Teams、Excel for the web、OneDrive、SharePoint）。Microsoft 365 側の細かいアクション一覧は BizteX Connect のヘルプに委ねられている。<span class="badge b-unv">未確認</span></li>
+</ul>
+<h4>「ステップ」という課金単位</h4>
+<p>シナリオが1回動くたびに、その中の処理1つ1つが「ステップ」として数えられる。上の例なら、トリガー1＋アクション2＝3ステップ。無料枠は月3,000ステップなので、このシナリオは月1,000回まで無料で動く。超える場合は10,000ステップ単位で月10,000円（税抜）を追加購入する。ダッシュボードで「今月のステップ消費数」を確認できる。</p>
+<h4>Power Automate の kintone コネクタとの違い</h4>
+<div class="tblwrap"><table>
+<tr><th>観点</th><th>連携コネクタ（サイボウズ純正）</th><th>Power Automate kintone コネクタ（Microsoft）</th></tr>
+<tr><td>契約先</td><td>サイボウズドットコム ストア。kintone スタンダード以上または Garoon</td><td>Microsoft。Premium コネクタのため Power Automate の有償ライセンス</td></tr>
+<tr><td>kintone 側の操作</td><td>追加・更新・添付・コメントなど幅広い</td><td>アクションは AddRecord／UpdateRecord の2つのみ（他は HTTP アクションで REST を直接呼ぶ）</td></tr>
+<tr><td>つなげる範囲</td><td>kintone／Garoon／Microsoft 365 に限定</td><td>Microsoft 製品群と数百のコネクタ</td></tr>
+<tr><td>課金</td><td>ステップ数</td><td>フロー実行回数・ライセンス</td></tr>
+<tr><td>向く場面</td><td>Microsoft 365 との定型連携を情報システム部門が短期間で用意したい</td><td>すでに Power Platform を標準にしていて、承認や Teams 通知と一体で作りたい</td></tr>
+</table></div>
+<h4>始め方</h4>
+<ol class="steps">
+<li>サイボウズドットコム ストア→［契約管理］→［お試し］→環境を選択→「連携コネクタ」→メールアドレス入力→規約同意。</li>
+<li>届いたメールの URL からユーザー登録し、連携コネクタの管理画面（ダッシュボード）にログイン。</li>
+<li>［新しいコネクタを追加］で kintone の認証情報と、Microsoft 365 の認証コネクタ（Microsoft アカウントでのサインイン）を登録。</li>
+<li>［新規シナリオ作成］→トリガーを選ぶ→アクションを追加→kintone のフィールドと相手側の項目を対応付け（マッピング）→テスト実行→有効化。</li>
+<li>［実行結果一覧］で成功／失敗を確認し、ダッシュボードでステップ消費を監視する。</li>
+</ol>
+<div class="note"><b>設計上の注意（公式の案内）</b>個人情報・機密情報は必要な項目だけを連携する。cybozu.com 共通管理の「外部サービスとの連携」で連携許可が前提になる。</div>
+
+<h3>2-2. 複数ドメイン管理サービス — 何なのか</h3>
+<ul>
+<li><b>背景</b>: 大企業では「本社用」「工場用」「子会社用」のように kintone 環境（ドメイン、例 <code>honsha.cybozu.com</code> と <code>kojo.cybozu.com</code>）を分けて運用することがある。これまでは各ドメインの cybozu.com 共通管理に個別にログインしてユーザー追加やパスワードポリシーを設定する必要があった。</li>
+<li><b>仕組み</b>: 「管理ドメイン」という管理専用のドメインを1つ用意し（ここでは kintone 自体は使えない）、そこに各ドメインを「連携」する。管理ドメインの「複数ドメイン管理者」が、連携先のユーザーとログイン設定をまとめて扱う。</li>
+<li><b>できること</b>: 連携先ドメインの一覧確認／ユーザーの確認・追加・削除・統合・使用状態（使用中／停止中）の変更・利用ドメインの指定／ユーザーごとに「どのドメインに登録されているか」の一覧／ログインセキュリティ（SAML・2要素認証など）の確認・変更。「複数ドメイン管理でのみログイン設定をする」を有効にすると、各ドメイン側では変更できなくなる。</li>
+<li><b>注意</b>: 連携後は、連携先ドメインの共通管理からはユーザーの追加・削除・ログイン名変更ができなくなる（プロフィールの他の項目は各ドメインで設定）。つまり「ユーザーの入り口」を管理ドメインに一本化する設計である。</li>
+<li><b>対象・料金</b>: ワイドコース限定。料金は「サイボウズに問い合わせ」で、追加費用の有無は未公表。<span class="badge b-unv">未確認</span></li>
+</ul>
+<h4>連携の手順（2つのドメインで作業する）</h4>
+<div class="flow"><span class="step">連携先ドメインの共通管理者がトークンを生成</span><span class="arr">→</span><span class="step">管理ドメインの複数ドメイン管理者がドメインID＋トークンで追加</span><span class="arr">→</span><span class="step">管理ドメインからユーザー・ログイン設定を操作</span></div>
+<ol class="steps">
+<li>（連携先ドメイン側）cybozu.com 共通管理→［複数ドメイン管理］→［ドメイン連携トークンを生成］→［トークンを生成する］→コピー（画面を閉じると再表示できない）。</li>
+<li>（管理ドメイン側）<code>https://{管理ドメイン}.cybozu.com/domains/</code>→［ドメイン管理］→［連携するドメインを追加］→ドメイン・ドメインID・トークンを入力→［連携する］。</li>
+<li>［ユーザー一覧］で各ドメインのユーザーを確認・統合（同一人物を1つのユーザーにまとめる）・使用状態を変更。</li>
+</ol>
+<p class="src">本編 4-7・5-3、<a href="https://www.cybozu.com/jp/service/option/connector.html" target="_blank" rel="noopener">連携コネクタ</a>、<a href="https://topics.cybozu.co.jp/news/2026/05/20-19409.html" target="_blank" rel="noopener">連携コネクタ正式提供</a>、<a href="https://jp.kintone.help/general/ja/multidomains/multidomains_feature" target="_blank" rel="noopener">複数ドメイン管理の機能</a>、<a href="https://topics.cybozu.co.jp/news/2026/05/11-19407.html" target="_blank" rel="noopener">複数ドメイン管理サービス プレスリリース</a></p>
+<p class="top-link"><a href="#toc">▲ INDEX へ</a></p>
+</section>
+
+<!-- ===================== 3. MCP ===================== -->
+<section class="ch" id="c3">
+<h2><span class="num">CHANGE 3</span>公式 MCPサーバー・Documentation MCP・llms.txt</h2>
+<div class="one"><b>ひとことで:</b> Claude や Cursor のような AI エージェントが、<b>人の代わりに kintone を操作したり、kintone の公式仕様書を読んだりできるようにする「接続口」</b>をサイボウズが公式に用意した。前者が「kintone MCPサーバー」、後者が「Documentation MCPサーバー」と「llms.txt」である。</div>
+
+<h3>3-1. そもそも MCP とは</h3>
+<ul>
+<li><b>MCP（Model Context Protocol）</b>は、AI エージェントと外部ツールをつなぐための共通規格。「AI 用の USB-C」に例えられることが多く、規格に沿った「MCPサーバー」を用意すれば、どの対応 AI クライアント（Claude Desktop、Claude Code、Cursor など）からも同じ手順で使える。</li>
+<li>MCPサーバーは AI に対して「使えるツール（関数）の一覧」を公開する。AI は会話の文脈から「今はレコードを取得するツールを使うべきだ」と判断し、引数を組み立てて呼び出し、結果を読んで次の行動を決める。</li>
+<li><b>ローカル MCP</b>は自分の PC 上で動かす方式。kintone への認証情報は PC 内の設定ファイルに置き、AI クライアントがその PC 上のサーバーを起動して使う。クラウド側に常駐する「リモート MCP」はサイボウズ公式には未提供（計画への言及は報道のみ）。<span class="badge b-unv">未確認</span></li>
+</ul>
+
+<h3>3-2. kintone MCPサーバー — AI が kintone を「操作する」</h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>提供元・ライセンス</td><td>サイボウズ公式、GitHub <code>kintone/mcp-server</code>、Apache-2.0（商用利用・改変可）。2025年8月28日公開、2026年8月26日時点 v1.9.3</td></tr>
+<tr><td>入手方法</td><td>① <code>.mcpb</code> ファイル（Claude Desktop にドラッグ＆ドロップするだけ）② npm <code>@kintone/mcp-server</code>（<code>npx</code> で起動）③ Docker イメージ</td></tr>
+<tr><td>対応クライアント（README 記載）</td><td>Claude Desktop、Claude Code、Cursor</td></tr>
+<tr><td>認証</td><td>パスワード、APIトークン（最大9個）、Basic 認証、クライアント証明書（セキュアアクセス）、HTTPS プロキシ。OAuth は非対応</td></tr>
+</table></div>
+<h4>26ツールを「できること」でまとめる</h4>
+<div class="tblwrap"><table>
+<tr><th>できること</th><th>ツール</th><th>AI への依頼例</th></tr>
+<tr><td>アプリを探す・調べる</td><td>get-apps、get-app、get-form-fields、get-form-layout、get-general-settings、get-process-management、get-app-deploy-status</td><td>「顧客管理っぽいアプリを探して、フィールド一覧を見せて」</td></tr>
+<tr><td>アプリを作る・変える</td><td>add-app（テスト環境に作成）、add-form-fields、update-form-fields、delete-form-fields、update-form-layout、update-general-settings、deploy-app</td><td>「問い合わせ管理アプリを作って。件名・内容・担当者・ステータスのフィールドで。作ったら運用環境に反映して」</td></tr>
+<tr><td>レコードを読む・書く</td><td>get-records、add-records、update-records、delete-records、update-statuses、get-record-comments、add-record-comment、download-file</td><td>「今月の未処理レコードを一覧にして、期限超過のものにコメントを付けて」</td></tr>
+<tr><td>スペースを扱う</td><td>get-space、add-space-from-template、update-space、delete-space</td><td>「プロジェクト用テンプレートから新しいスペースを作って」</td></tr>
+</table></div>
+<h4>使い始める手順（Claude Desktop の場合）</h4>
+<ol class="steps">
+<li>GitHub の Releases から <code>.mcpb</code> をダウンロード。</li>
+<li>Claude Desktop→設定→デスクトップアプリ→拡張機能へドラッグ＆ドロップ。</li>
+<li>Base URL（<code>https://{sub}.cybozu.com</code>、末尾スラッシュなし）と、ユーザー名＋パスワードまたは APIトークンを入力→有効化。</li>
+<li>「kintone のアプリ一覧を教えて」と話しかけて疎通確認。</li>
+</ol>
+<pre><code>// Claude Code / Cursor では設定ファイル（.mcp.json）に書く
+{ "mcpServers": { "kintone": {
+    "command": "npx", "args": ["-y", "@kintone/mcp-server"],
+    "env": { "KINTONE_BASE_URL": "https://sample.cybozu.com",
+             "KINTONE_API_TOKEN": "TOKEN_A,TOKEN_B" } } } }</code></pre>
+<div class="note red"><b>運用上の注意</b>①APIトークンで動かすと、kintone の監査ログには「Administrator」の操作として残り、誰が AI に指示したかは kintone 側では分からない。②添付ファイルはダウンロードのみでアップロード不可、ゲストスペースは非対応。③サイボウズの API サポート窓口の対象外で、不具合は GitHub Issues へ。④AI が意図しない削除や更新をしないよう、本番環境では読み取り専用のトークンや、動作テスト環境から始めるのが公式の推奨（クイックスタートは「本番では権限を最小化」と案内）。</div>
+
+<h3>3-3. Documentation MCPサーバー — AI が kintone の「仕様書を読む」</h3>
+<ul>
+<li>kintone MCP が「操作」なら、こちらは「知識」。cybozu developer network の API 仕様・チュートリアル・SDK 記事を AI が検索できるようにしたもの。リモート版（<code>https://mcp.cybozu.dev/mcp</code>、インストール不要）と MCPB 版がある。</li>
+<li>ツールは3つ: <code>search_docs</code>（API 仕様を検索）、<code>search_resources</code>（SDK・連携・ベストプラクティス記事を検索）、<code>get_page</code>（ページ本文を取得）。対応クライアントは Claude（Web／Desktop／Code）、ChatGPT、Cursor。</li>
+<li><b>なぜ必要か</b>: AI は学習時点の古い知識で「存在しない API」や「廃止された書き方」を出力しがち（ハルシネーション）。公式仕様を毎回参照させることで、2026年に追加された <code>setFieldStyle</code> のような新 API を正しく使ったコードを生成できる。サイボウズの公式例では、フィールドコードに予約語「カテゴリー」を使ってエラーになった AI が、仕様を引いて <code>ProductCategory</code> に自己修正している。</li>
+</ul>
+
+<h3>3-4. llms.txt — AI のための「サイトの目次」</h3>
+<ul>
+<li><code>https://cybozu.dev/ja/llms.txt</code> は、cybozu developer network の主要ページを AI 向けに整理した索引テキスト。「API 仕様を一次根拠とせよ」という指示が書かれており、AI にこの URL を読ませるだけでも参照先を正しく選びやすくなる。MCP を設定できない環境での簡易的な代替になる。</li>
+</ul>
+
+<h3>3-5. 3つをどう組み合わせるか</h3>
+<div class="flow"><span class="step">Documentation MCP で仕様を確認</span><span class="arr">→</span><span class="step">kintone MCP でテスト環境にアプリを作成・レコード投入</span><span class="arr">→</span><span class="step">AI が JS カスタマイズを生成</span><span class="arr">→</span><span class="step">人がレビュー（公式レビュー観点）</span><span class="arr">→</span><span class="step">deploy-app で運用環境へ</span></div>
+<p>サイボウズは「生成 AI を利用したカスタマイズのレビュー観点」も公開しており、AI に渡してはいけない情報（トークン・パスワード・個人情報・本番ドメイン）、XSS 対策、権限はアクセス権と APIトークンで守ること、異常系テストは人が設計すること、「設計責任は人間にある」ことを明記している。</p>
+<p class="src">本編 6-5〜6-8、<a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-server/" target="_blank" rel="noopener">kintone MCPサーバー</a>、<a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-quickstart/" target="_blank" rel="noopener">クイックスタート</a>、<a href="https://cybozu.dev/ja/kintone/ai/kintone-documentation-mcp-overview/" target="_blank" rel="noopener">Documentation MCP</a>、<a href="https://cybozu.dev/ja/kintone/ai/reliable-kintone-customization-with-mcp/" target="_blank" rel="noopener">MCP で信頼性を高める</a>、<a href="https://github.com/kintone/mcp-server" target="_blank" rel="noopener">GitHub</a></p>
+<p class="top-link"><a href="#toc">▲ INDEX へ</a></p>
+</section>
+
+<!-- ===================== 4. CLI 統合 ===================== -->
+<section class="ch" id="c4">
+<h2><span class="num">CHANGE 4</span>開発ツールの cli-kintone への統合（旧4ツールは2026年8月で終了）</h2>
+<div class="one"><b>ひとことで:</b> これまで用途ごとにバラバラだった開発者向けコマンドラインツールが、<b>「cli-kintone」1本にまとめられた</b>。旧ツールは2026年8月版でメンテナンスが終わったので、今後の開発はすべて cli-kintone のサブコマンドで行う。</div>
+
+<h3>4-1. 旧ツールはそれぞれ何をしていたか</h3>
+<div class="tblwrap"><table>
+<tr><th>旧ツール</th><th>役割（何をするものだったか）</th><th>cli-kintone での置き換え</th></tr>
+<tr><td>@kintone/create-plugin</td><td>プラグインの雛形（manifest.json、フォルダー構成、サンプルコード）を対話形式で作る</td><td><code>cli-kintone plugin init</code></td></tr>
+<tr><td>@kintone/plugin-packer</td><td>プラグインのフォルダーを、秘密鍵で署名した <code>plugin.zip</code> に固める。Web 版もあった</td><td><code>cli-kintone plugin pack</code>（鍵の生成は <code>plugin keygen</code>）。Web 版 plugin-packer も2026年8月にアクセス不可</td></tr>
+<tr><td>@kintone/plugin-uploader</td><td>できた zip を kintone のシステム管理に自動アップロードする</td><td><code>cli-kintone plugin upload</code></td></tr>
+<tr><td>@kintone/customize-uploader</td><td>JS/CSS ファイルを「JavaScript / CSS でカスタマイズ」画面に自動登録する（手作業のアップロードを省く）</td><td><code>cli-kintone customize apply</code>（設定ファイルは <code>customize init</code>）</td></tr>
+<tr><td>（もともと cli-kintone にあった機能）</td><td>レコードの CSV エクスポート・インポート・削除</td><td><code>cli-kintone record export / import / delete</code></td></tr>
+</table></div>
+
+<h3>4-2. なぜ統合されたか（公式告知から読み取れること）</h3>
+<ul>
+<li>ツールが4つに分かれていると、バージョンの組み合わせ・インストール手順・認証情報の指定方法がそれぞれ異なり、初学者がつまずきやすかった。1つの CLI に統合することで、<code>--base-url</code>／<code>--username</code>／<code>--password</code> の指定方法が共通になる。</li>
+<li>2026年4月には旧ツールが依存する axios の脆弱性についての注意喚起も出ており、保守対象を1本に絞る流れと整合する。</li>
+</ul>
+
+<h3>4-3. 「秘密鍵（ppk）」の意味 — 統合後も変わらない重要点</h3>
+<ul>
+<li>プラグインには32桁の「プラグインID」があり、これは<b>秘密鍵から計算される</b>。同じ鍵でパックすれば同じIDになり、kintone 側では「同じプラグインの新バージョン」として上書き更新できる。</li>
+<li>逆に、鍵を紛失して新しい鍵で作り直すと別のプラグイン扱いになり、各アプリでプラグインを入れ直す必要が出る。鍵ファイル（<code>.ppk</code>）はソースコード管理に含めず、安全な場所に保管する。</li>
+</ul>
+
+<h3>4-4. 統合後の標準的な流れ</h3>
+<ol class="steps">
+<li>インストール: <code>npm install @kintone/cli --global</code>（Node.js が必要。バイナリ配布版もある）。</li>
+<li>プラグインの雛形: <code>cli-kintone plugin init --name my-plugin --template typescript</code>。</li>
+<li>鍵の生成（初回のみ）: <code>cli-kintone plugin keygen --output private.ppk</code>。</li>
+<li>パッケージ化: <code>cli-kintone plugin pack --input manifest.json --output plugin.zip --private-key private.ppk</code>。開発中は <code>--watch</code> を付けると変更のたびに自動で再パック。</li>
+<li>アップロード: <code>cli-kintone plugin upload --input plugin.zip --base-url https://{sub}.cybozu.com --username U --password P</code>。</li>
+<li>プラグインではなく通常の JS/CSS カスタマイズなら: <code>cli-kintone customize init</code> で設定ファイルを作り、ビルド後に <code>cli-kintone customize apply</code>。</li>
+</ol>
+<div class="note"><b>既存プロジェクトの移行</b>package.json の scripts で旧ツールを呼んでいる場合は、上表の対応でコマンドを差し替える。manifest.json やソースコードの形式は変わらないので、書き直しは不要。</div>
+<p class="src">本編 3-3・3-4、<a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-02-cli-kintone/" target="_blank" rel="noopener">CLIツール統合のお知らせ</a>、<a href="https://cli.kintone.dev/guide/" target="_blank" rel="noopener">cli-kintone ガイド</a></p>
+<p class="top-link"><a href="#toc">▲ INDEX へ</a></p>
+</section>
+
+<!-- ===================== 5. JS API 拡充 ===================== -->
+<section class="ch" id="c5">
+<h2><span class="num">CHANGE 5</span>JavaScript API の拡充 — 「画面の HTML を直接いじらない」方向へ</h2>
+<div class="one"><b>ひとことで:</b> これまでカスタマイズ開発者が「kintone の画面の HTML 構造（DOM）を調べて無理やり書き換える」ことで実現していた見た目や操作の制御を、<b>サイボウズが保証する正式な API で行えるようにした</b>。2025年7月から毎月のように追加され、2026年も続いている。</div>
+
+<h3>5-1. なぜ重要か — DOM 操作の何が問題だったか</h3>
+<ul>
+<li>kintone の画面は定期アップデートで HTML 構造が変わる。DOM を直接操作するカスタマイズは、アップデートのたびに壊れる危険があり、サイボウズのコーディングガイドラインでも「id/class 属性や DOM 構造に依存しない」ことが求められている。</li>
+<li>それでも「フィールドの背景を赤くしたい」「削除ボタンを隠したい」「保存後にダイアログを出したい」といった要望は多く、現場では DOM 操作に頼らざるを得なかった。新 API はこの隙間を埋めるもので、<b>2026年に進行中の「フロントエンド刷新」（新 UI）でも動作が保証される</b>点が大きい。</li>
+</ul>
+
+<h3>5-2. 主な追加 API を「以前は→今は」で理解する</h3>
+<div class="tblwrap"><table>
+<tr><th style="width:18%">追加 API（時期）</th><th>何ができるか</th><th>以前は</th><th>今は（例）</th></tr>
+<tr><td><b>フィールド装飾</b><br><code>setFieldStyle</code>／<code>getFieldStyle</code>（2026-02 PC、03 モバイル、04 詳細・印刷）</td><td>フィールドの背景色・文字色・太字・下線・枠線色、ラベルの色を変える。<code>'DEFAULT'</code> で戻す</td><td><code>getFieldElement</code> で要素を取り、CSS を直接当てる。テーブル内や新 UI で崩れやすい</td><td><code>kintone.app.record.setFieldStyle('金額', {content:{color:'#b3261e', fontWeight:'bold'}})</code>。金額が閾値超えなら赤太字、といった条件付き強調が3行で書ける</td></tr>
+<tr><td><b>一覧の行装飾</b><br><code>setRecordListStyle</code>（2026-04）</td><td>レコード一覧の行やセルのスタイルを変える</td><td>一覧の table 要素を走査して class を付ける</td><td>期限切れの行だけ背景を黄色にする</td></tr>
+<tr><td><b>ダイアログ・通知・ローディング</b><br><code>showConfirmDialog</code>／<code>createDialog</code>／<code>showNotification</code>／<code>showLoading</code>（2025-09〜10）、モバイルはボトムシート <code>createBottomSheet</code>／<code>showConfirmBottomSheet</code>（2026-03）</td><td>kintone 標準デザインの確認ダイアログ、任意内容のダイアログ、画面上部のトースト通知、処理中の読み込み表示</td><td>ブラウザ標準の <code>alert/confirm</code>（見た目が浮く）か、外部 UI ライブラリを同梱</td><td>「本当に承認しますか？」の確認→OK なら REST でステータス更新→<code>showNotification('SUCCESS', '承認しました')</code></td></tr>
+<tr><td><b>ボタン・パーツの表示制御</b><br><code>showAddRecordButton</code>／<code>showEditRecordButton</code>／<code>showDuplicateRecordButton</code>／<code>showActionButton</code>／<code>showStatusActionButton</code>／<code>showChangeAssigneeButton</code>／<code>showPager</code>／<code>showSideBar</code> ほか（2025-08〜2026-01）と各 <code>get*DisplayState</code></td><td>標準ボタンやパーツを条件に応じて隠す・出す。現在の表示状態も取得できる</td><td>ボタン要素を探して <code>display:none</code></td><td>ステータスが「完了」なら編集ボタンと再利用ボタンを隠す</td></tr>
+<tr><td><b>削除成功イベント</b><br><code>app.record.index.delete.submit.success</code>／<code>app.record.detail.delete.submit.success</code>／<code>mobile.app.record.detail.delete.submit.success</code>（2026-06）</td><td>レコードが実際に削除された「後」に処理を実行できる</td><td>削除「前」のイベントしかなく、削除に失敗しても後処理が走ってしまう、または削除後の遷移先を制御できない</td><td>削除完了後に関連アプリのレコードを更新し、一覧へ戻す</td></tr>
+<tr><td><b>ルックアップの値変更イベント</b><br><code>app.record.create.change.&lt;ルックアップ&gt;</code> 等（2026-06 ラボ→08 正式）＋<code>lookup.confirmed</code>／<code>lookup.recordId</code></td><td>ルックアップで「取得」が実行されたタイミングを検知し、取得元レコードの ID と「取得済みか」を知る</td><td>ルックアップは change イベントの対象外で、コピー先フィールドの変化を間接的に監視するしかなかった</td><td>顧客を取得した瞬間に、その顧客の与信残高を REST で引いて警告を出す</td></tr>
+<tr><td><b>環境・権限・設定の取得</b><br><code>kintone.app.get</code>／<code>getFormFields</code>／<code>getFormLayout</code>／<code>getPermissions</code>／<code>record.getPermissions</code>／<code>getFieldPermissions</code>／<code>getStatusHistory</code>／<code>license.getSubscriptionPlan</code>／<code>getDomain</code> など（2025-07〜10）</td><td>アプリ設定・アクセス権・ステータス履歴・契約コースを JS から直接読める</td><td>REST API を呼んで取得（日次上限を消費、非同期処理が必要）</td><td>「アプリ管理権限がある人にだけ管理メニューを出す」「ワイドコースかどうかで機能を切り替える」</td></tr>
+<tr><td><b>URL 生成・ショートカット</b><br><code>buildPageUrl</code>／<code>setKeyboardShortcuts</code>／<code>getKeyboardShortcuts</code>（2025-11〜12）</td><td>レコード詳細・ポータル・スペースの URL を正しく組み立てる。キーボードショートカットの登録</td><td>URL を文字列連結で自作（ゲストスペースやモバイルで崩れる）</td><td>通知メール風のリンクを生成、Ctrl+S で保存などの割り当て</td></tr>
+<tr><td><b>ラベル・罫線・スペースの制御</b>（2026-02）</td><td><code>setFieldShown</code>／<code>isFieldVisible</code> がラベル・罫線・スペースにも対応。要素 ID は <code>getFormLayout</code> や REST のレイアウト API で取得</td><td>装飾用パーツはフィールドコードを持たず制御不能だった</td><td>入力モードに応じて説明ラベルごと非表示にする</td></tr>
+<tr><td><b>一覧インライン編集の終了イベント</b><br><code>app.record.index.edit.finish</code>（2026-03）</td><td>インライン編集が終わった（保存・キャンセル）ときに処理</td><td>submit.success はあったがキャンセル時は検知できなかった</td><td>編集中だけ表示していた補助情報を片付ける</td></tr>
+</table></div>
+
+<h3>5-3. まとめて使った例</h3>
+<pre><code>(() =&gt; {
+  'use strict';
+  // 詳細画面: 金額が100万円超なら赤太字、完了なら編集ボタンを隠す
+  kintone.events.on('app.record.detail.show', (event) =&gt; {
+    const r = event.record;
+    if (Number(r['金額'].value) &gt; 1000000) {
+      kintone.app.record.setFieldStyle('金額', { content: { color: '#b3261e', fontWeight: 'bold' } });
+    }
+    if (r['ステータス'].value === '完了') {
+      kintone.app.record.showEditRecordButton(false);
+      kintone.app.record.showDuplicateRecordButton(false);
+    }
+    return event;
+  });
+
+  // 追加画面: 顧客ルックアップの取得が完了した瞬間に与信を確認（2026-08 正式）
+  kintone.events.on('app.record.create.change.顧客コード', async (event) =&gt; {
+    const lk = event.record['顧客コード'].lookup;
+    if (lk &amp;&amp; lk.confirmed) {
+      await kintone.showLoading('VISIBLE');          // 引数は 'VISIBLE' / 'HIDDEN'
+      const resp = await kintone.api(kintone.api.url('/k/v1/record.json', true), 'GET',
+        { app: kintone.app.getLookupTargetAppId('顧客コード'), id: lk.recordId });
+      await kintone.showLoading('HIDDEN');
+      if (Number(resp.record['与信残高'].value) &lt; 0) {
+        kintone.showNotification('ERROR', '与信残高がマイナスです');   // type は ERROR / SUCCESS / INFO
+      }
+    }
+    return event;
+  });
+})();</code></pre>
+<div class="note blue"><b>読み方</b>上のコードは新 API の組み合わせ方を示すための例。公式仕様では <code>showLoading('VISIBLE'|'HIDDEN')</code>、<code>showNotification(type, message)</code>（type は ERROR／SUCCESS／INFO）で、いずれも Promise を返す。通知は kintone 本体のものも含め同時に1つしか表示されない。DOM を一切触らず、イベント → 公式 API の呼び出しだけで完結している点が要点。</div>
+
+<h3>5-4. 開発者にとっての実務上の意味</h3>
+<ul>
+<li><b>既存カスタマイズの棚卸し</b>: DOM 操作で実現している箇所を洗い出し、対応する公式 API があれば置き換える。2026年に進む画面刷新（通知画面・モバイル・アプリ設定画面のフロントエンド刷新）で壊れるリスクを下げられる。</li>
+<li><b>プラグイン設定画面でも使える</b>: 2025年9月以降、プラグインの設定画面からも <code>getFormFields</code> やダイアログ API が使えるようになり、設定 UI を作りやすくなった。</li>
+<li><b>AI との相性</b>: Documentation MCP を併用すると、AI が「DOM 操作ではなく setFieldStyle を使う」コードを出せる。公式のレビュー観点でも「DOM 依存の回避」が挙げられている。</li>
+<li><b>まだ API がない領域</b>: 一覧のセル単位の入力制御や、フォーム外の任意位置への UI 追加は、<code>getHeaderMenuSpaceElement</code>／<code>getSpaceElement</code> のような「サイボウズが用意した空き領域」に自分の要素を置く方法が引き続き正式手段である。</li>
+</ul>
+<p class="src">本編 3-2、<a href="https://cybozu.dev/ja/kintone/news/api-updates/" target="_blank" rel="noopener">kintone API アップデート情報</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/record/set-field-style/" target="_blank" rel="noopener">setFieldStyle</a>、<a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-08/" target="_blank" rel="noopener">2026-08 ルックアップの値変更イベント</a>、<a href="https://cybozu.dev/ja/kintone/docs/guideline/coding-guideline/" target="_blank" rel="noopener">コーディングガイドライン</a></p>
+<p class="top-link"><a href="#toc">▲ INDEX へ</a></p>
+</section>
+
+</div>
+<footer>kintone 2026年の5大変化 解説編 ／ 本編: <a href="index.html">kintone 総合調査報告書 2026年9月版</a> ／ 調査基準日 2026-09-09</footer>
+</body>
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kintone 総合調査報告書 2026年9月版 — 開発・API連携・管理・AI の4観点</title>
+<style>
+:root{
+  --ink:#1f2430; --sub:#5a6270; --line:#dde1e8; --bg:#f2f4f7; --card:#ffffff;
+  --accent:#0b5aa6; --accent2:#0b7a5c; --warn:#b45309; --danger:#b3261e;
+  --chip-official:#0b7a5c; --chip-vendor:#0f5fa8; --chip-media:#b45309; --chip-comm:#7c3aed; --chip-unv:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px 80px}
+header.hero{background:linear-gradient(135deg,#0d2b4e 0%,#0b5aa6 55%,#0b7a5c 100%);color:#fff;padding:44px 18px 38px;margin-bottom:26px}
+header.hero .inner{max-width:1160px;margin:0 auto}
+header.hero h1{font-size:26px;margin:0 0 10px;line-height:1.45}
+header.hero p{margin:4px 0;opacity:.92;font-size:13.5px}
+.meta-chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12px}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:26px;scroll-margin-top:16px}
+h2{font-size:21px;border-left:6px solid var(--accent);padding-left:12px;margin:4px 0 16px;line-height:1.4}
+h2 .num{color:var(--accent);font-size:13px;display:block;letter-spacing:.08em}
+h3{font-size:16.5px;margin:26px 0 10px;padding:6px 10px;background:#eef3f9;border-radius:6px;border-left:4px solid var(--accent)}
+h4{font-size:15px;margin:18px 0 8px;color:#0d2b4e}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:4px 0}
+.lead{font-size:15px;color:#33404f;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0 16px}
+.tblwrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#eef1f6;font-size:12.5px;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfd}
+td .small,p .small,li .small{font-size:12px;color:var(--sub)}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;vertical-align:1px;margin-right:4px}
+.b-official{background:var(--chip-official)}
+.b-vendor{background:var(--chip-vendor)}
+.b-media{background:var(--chip-media)}
+.b-comm{background:var(--chip-comm)}
+.b-unv{background:var(--chip-unv)}
+.b-new{background:#8a1c7c}
+.b-wide{background:#5b3fb5}
+.b-std{background:#0f5fa8}
+.b-lite{background:#6b7280}
+.note{background:#fff8e6;border:1px solid #f0d488;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13.5px}
+.note.red{background:#fdf0ef;border-color:#e6b1ac}
+.note.green{background:#eef8f2;border-color:#a9d8bd}
+.note.blue{background:#eef3fb;border-color:#b8cdea}
+.note b:first-child{display:inline-block;margin-right:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .t{font-weight:700;color:#0d2b4e;font-size:13.5px;margin-bottom:4px}
+.kpi .d{font-size:12.5px;color:var(--sub)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin:8px 0}
+.toc a{display:block;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--ink)}
+.toc a:hover{background:#e9eef6;text-decoration:none}
+.toc a b{color:var(--accent);margin-right:8px;font-size:12px}
+.steps{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:6px 10px 6px 40px;margin:4px 0;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;font-size:13.5px}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:22px}
+.top-link{text-align:right;margin-top:14px;font-size:12.5px}
+.src{font-size:12px;color:var(--sub);margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow .step{background:#eef3f9;border:1px solid #c9d7e8;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:#0d2b4e}
+.flow .arr{color:var(--accent);font-weight:700}
+code{background:#eef1f6;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+pre{background:#101826;color:#dce6f2;border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+pre code{background:none;border:none;color:inherit;padding:0}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;background:#fbfcfe}
+summary{cursor:pointer;font-weight:700;color:#0d2b4e}
+footer{max-width:1160px;margin:0 auto;padding:8px 18px 40px;color:var(--sub);font-size:12px}
+@media print{
+  body{background:#fff}
+  section.ch{border:none;padding:8px 0;break-inside:avoid-page}
+  header.hero{background:#0d2b4e}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <h1>kintone 総合調査報告書（2026年9月版）<br>「開発」「API連携」「管理」「AI」の4観点で全機能を解説</h1>
+    <p>サイボウズ社 kintone（国内版 cybozu.com）について、公式一次情報（kintone ヘルプ／cybozu developer network／サイボウズ プレスリリース／GitHub）を起点に2026年9月9日時点の最新状態を調査し、各機能の「何ができるか」と「どの画面で何をするか」を具体的に整理したもの。</p>
+    <div class="meta-chips">
+      <span>調査基準日 2026-09-09</span><span>対象: 国内版 cybozu.com</span><span>公式一次情報 優先</span><span>未確認事項は明示</span><span>全9章 + 未確認一覧 + 出典一覧</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="ch" id="ch0">
+<h2><span class="num">CHAPTER 0</span>本書の読み方と調査方針</h2>
+<div class="lead">本書は「調査報告書」である。機能の有無・仕様・手順は出典を伴う事実のみを記載し、確認できなかった事項は<span class="badge b-unv">未確認</span>として第8章に集約した。導入可否の判断や推奨は本書の範囲外とする。</div>
+<h3>0-1. 出典区分（バッジ）</h3>
+<div class="tblwrap"><table>
+<tr><th>バッジ</th><th>意味</th><th>主な出典</th></tr>
+<tr><td><span class="badge b-official">公式</span></td><td>サイボウズ社の一次情報で本文を直接確認したもの</td><td>jp.kintone.help（kintone ヘルプ）、cybozu.dev（cybozu developer network）、topics.cybozu.co.jp（プレスリリース）、cybozu.com（サービス案内・SLO）、github.com/kintone</td></tr>
+<tr><td><span class="badge b-vendor">MS公式</span></td><td>Microsoft Learn 等、連携先ベンダーの一次情報</td><td>learn.microsoft.com</td></tr>
+<tr><td><span class="badge b-media">二次</span></td><td>報道・パートナー企業記事。公式で裏取りできていないもの</td><td>ASCII、マイナビ、クラウドWatch、パートナー各社ブログ</td></tr>
+<tr><td><span class="badge b-unv">未確認</span></td><td>公式情報で確認できなかった事項。推定値は書かない</td><td>第8章に集約</td></tr>
+<tr><td><span class="badge b-new">2026</span></td><td>2026年に追加・変更された機能</td><td>—</td></tr>
+<tr><td><span class="badge b-lite">ライト</span> <span class="badge b-std">スタンダード</span> <span class="badge b-wide">ワイド</span></td><td>利用可能コース</td><td>—</td></tr>
+</table></div>
+<h3>0-2. 調査の範囲と前提</h3>
+<ul>
+<li><b>対象製品</b>: kintone 国内版（cybozu.com ドメイン）。米国版 kintone.com は基盤・料金・認証が異なるため、比較のために2-6節でのみ触れる。</li>
+<li><b>調査方法</b>: 公式ヘルプの月次アップデートページ（2025年1月〜2026年9月）、cybozu developer network のAPI更新情報（同期間）、REST API／JavaScript API の各仕様ページ、プレスリリース、GitHub リポジトリを個別に取得して照合した。</li>
+<li><b>数値の扱い</b>: 料金は税抜で公式ページ記載どおり。税込は本書の機械計算であり公式表記ではない。</li>
+<li><b>4観点の定義</b>: 「開発」＝ノーコード設定からJS/CSS・プラグインまでの作り方、「API連携」＝REST API・認証・Webhook・外部サービス接続、「管理」＝cybozu.com共通管理／kintoneシステム管理／アプリ管理／セキュリティ・ガバナンス、「AI」＝kintone AI（正式版）・MCPサーバー・生成AI併用開発。</li>
+</ul>
+<h3>0-3. 目次</h3>
+<div class="toc">
+<a href="#ch1"><b>1</b>エグゼクティブサマリー（2026年の主要変化）</a>
+<a href="#ch2"><b>2</b>kintone の基礎と最新動向（コース・料金・制限値・基盤・月次アップデート全量）</a>
+<a href="#ch3"><b>3</b>開発観点（ノーコード → JS/CSS → プラグイン → 開発ツール）</a>
+<a href="#ch4"><b>4</b>API連携観点（認証 → REST API全一覧 → Webhook → 連携パターン）</a>
+<a href="#ch5"><b>5</b>管理観点（共通管理 → システム管理 → アプリ管理 → セキュリティ・ガバナンス）</a>
+<a href="#ch6"><b>6</b>AI観点（kintone AI 正式版 → MCPサーバー → 生成AI併用開発）</a>
+<a href="#ch7"><b>7</b>4観点 横断マップ（やりたいこと → 手段、コース × 機能）</a>
+<a href="#ch8"><b>8</b>未確認事項一覧</a>
+<a href="#ch9"><b>9</b>出典一覧</a>
+</div>
+</section>
+
+<section class="ch" id="ch1">
+<h2><span class="num">CHAPTER 1</span>エグゼクティブサマリー — 2026年の kintone はここが変わった</h2>
+<div class="lead">2025年から2026年にかけて、kintone は「AIの正式提供」「純正の外部連携オプション」「大規模運用向けの管理機能」「開発者向けCLI・MCPの整備」の4方向で大きく更新された。要点を先に示す。</div>
+<div class="kpi-grid">
+<div class="kpi"><div class="t">kintone AI 正式提供（2026-06-14）</div><div class="d">検索AI／レコード一覧分析AI／スレッド要約AI／アプリ作成AI／プロセス管理設定AI／アプリ設定レビューAI の6機能＋AIアプリ検索。スタンダード・ワイド対象、申込不要、クレジット制（月次リセット）。基盤は Amazon Bedrock 上の Anthropic Claude。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">レコード音声入力AI（2026-09-13）</div><div class="d">iOS版モバイルアプリで、発話内容をAIがフィールドへ振り分けて入力。既定は無効、システム管理者が有効化。Android は今後。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">公式 MCPサーバー（OSS・ローカル）</div><div class="d">2025-08-28 公開、2026-08-26 時点 v1.9.3、26ツール。Claude Desktop（.mcpb）／Claude Code／Cursor から kintone のアプリ・レコード・スペースを操作。別途「Documentation MCP」（リモート）で公式仕様を参照可能。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">連携コネクタ（2026-05-20 正式）</div><div class="d">kintone／Garoon／Microsoft 365（Outlook・Teams・Excel for the web・OneDrive・SharePoint）をノーコードで接続する純正オプション。無料枠 3,000ステップ/月、有償 10,000ステップ ¥10,000/月。スタンダード以上。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">複数ドメイン管理サービス（2026-05-11）</div><div class="d">ワイドコース向け。管理専用ドメインから複数の cybozu.com ドメインのユーザー・ログインセキュリティを一元管理。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">CLI統合と旧ツール終了</div><div class="d">create-plugin／plugin-packer／plugin-uploader／customize-uploader は cli-kintone に統合され、旧ツールは2026年8月にメンテナンス終了。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">JavaScript API の大幅拡充</div><div class="d">2025年7月以降ほぼ毎月追加。UI表示制御、フィールド装飾（setFieldStyle）、ダイアログ／通知／ローディング、ボトムシート（モバイル）、削除成功イベント、ルックアップの値変更イベント（2026-08 正式）など。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">管理・ガバナンス機能の強化</div><div class="d">アプリ設定変更履歴（1,000行）、アプリ管理画面の絞り込み（全列対応・2026-09）、Everyone へのアプリ管理権限／ファイル書き出し権限の付与禁止、利用状況ダッシュボード（組織別）、性能ダッシュボード（ワイド）。<span class="badge b-official">公式</span></div></div>
+</div>
+<h3>1-1. 4観点の要旨</h3>
+<div class="tblwrap"><table>
+<tr><th style="width:12%">観点</th><th>2026年9月時点の到達点</th><th>本書の該当章</th></tr>
+<tr><td><b>開発</b></td><td>ノーコード設定（フォーム／一覧／グラフ／プロセス管理／通知／ルックアップ等）を土台に、JS/CSSカスタマイズ（PC・モバイル別、各30ファイル）、プラグイン（manifest.json＋cli-kintone）、kintone UI Component、rest-api-client、dts-gen、開発者ライセンス（無償12か月）で開発環境が揃う。カスタマイズはスタンダード以上。</td><td><a href="#ch3">第3章</a></td></tr>
+<tr><td><b>API連携</b></td><td>REST API はレコード／ファイル／アプリ設定／スペース／プラグイン／API情報の6系統。認証はパスワード・APIトークン（最大9個/リクエスト）・セッション・OAuth 2.0（Confidential のみ）。日次上限はアプリ単位（スタンダード1万／ワイド10万）、同時100。Webhook は5イベント、再送・署名の公式仕様なし。純正の連携コネクタと Power Automate 公式コネクタが並存。</td><td><a href="#ch4">第4章</a></td></tr>
+<tr><td><b>管理</b></td><td>cybozu.com共通管理（ユーザー／組織／SAML／SCIM／2要素認証／IP制限／セキュアアクセス／監査ログ）と kintoneシステム管理（アプリ・スペース・ゲスト・プラグイン・全体JS・AI管理・ダッシュボード）の二層。ワイドコースでアプリ分析・複数ドメイン管理・性能ダッシュボード。ISMAP／ISO27001／27017 取得、国内2DC。</td><td><a href="#ch5">第5章</a></td></tr>
+<tr><td><b>AI</b></td><td>kintone AI 正式版（6機能＋AIアプリ検索＋音声入力）はアクセス権を尊重し、監査ログに利用記録（内容は記録しない）。クレジットはドメイン単位で共有。開発側では公式 MCPサーバー、Documentation MCP、llms.txt、Dify プラグイン、Copilot Studio 連携ガイドが公式提供。kintone AI を呼び出す公開APIは現時点で存在しない。</td><td><a href="#ch6">第6章</a></td></tr>
+</table></div>
+<div class="note blue"><b>解説編</b>本章の5項目（kintone AI／連携コネクタ・複数ドメイン管理／MCP・llms.txt／CLI 統合／JavaScript API 拡充）を「何なのか・なぜ重要か・どう使うか」で噛み砕いた補足資料: <a href="2026-highlights.html">kintone 2026年の5大変化 解説編</a></div>
+<div class="note"><b>注意</b>2026年秋に予定される「AIクレジットの有償追加オプション」の価格、複数ドメイン管理サービスの料金、リモート版 MCP サーバーの提供時期は、いずれも公式未公表である（第8章）。</div>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch2">
+<h2><span class="num">CHAPTER 2</span>kintone の基礎と最新動向 — コース・料金・制限値・基盤・月次アップデート</h2>
+<div class="lead">4観点を読む前提として、コースごとに「できること」が異なる点を先に押さえる。ライトコースは JS/CSS・プラグイン・API・AI が使えない。ワイドコースは1,000ユーザー以上が条件で、大規模運用向けの専用機能を持つ。</div>
+
+<h3>2-1. コースと料金（税抜）<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>コース</th><th>月額/ユーザー</th><th>年額/ユーザー</th><th>最小契約数</th><th>税込（本書計算）</th><th>位置づけ</th></tr>
+<tr><td><span class="badge b-lite">ライト</span></td><td>1,000円</td><td>12,000円</td><td>10ユーザー</td><td>1,100円</td><td>標準機能のみ。カスタマイズ・API・AI 非対応</td></tr>
+<tr><td><span class="badge b-std">スタンダード</span></td><td>1,800円</td><td>21,600円</td><td>10ユーザー</td><td>1,980円</td><td>JS/CSS・プラグイン・API・kintone AI 対応</td></tr>
+<tr><td><span class="badge b-wide">ワイド</span></td><td>3,000円</td><td>36,000円</td><td>1,000ユーザー</td><td>3,300円</td><td>2024-07-08 新設。大規模運用向け専用機能</td></tr>
+</table></div>
+<ul>
+<li>初期費用なし。1か月単位で契約可。30日間の無料お試しあり。年額は月額×12で割引はない。公式ページは税抜表記のみ。<span class="src">出典: <a href="https://kintone.cybozu.co.jp/price/" target="_blank" rel="noopener">kintone 料金ページ</a></span></li>
+<li><b>2024年の価格改定</b>: 2024-05-30 発表、月額は2024年11月利用分から適用。ライト 780→1,000円、スタンダード 1,500→1,800円、ワイド新設 3,000円、最小契約数 5→10ユーザー（既存契約の経過措置は2026年10月末まで）。2025年・2026年の改定発表は確認できない。<span class="src">出典: <a href="https://topics.cybozu.co.jp/news/2024/05/30-18782.html" target="_blank" rel="noopener">プレスリリース 2024-05-30</a>、<a href="https://page.cybozu.co.jp/-/price-revision/" target="_blank" rel="noopener">価格改定案内</a></span></li>
+<li><b>2026-09-13 のサポート変更</b>: 全コースで「AIサポート」正式提供（β は 2026-07-29）。ライトコースは電話サポート窓口を終了し、メール・チャット＋AIサポートへ。<span class="src">出典: <a href="https://cs.cybozu.co.jp/2026/013734.html" target="_blank" rel="noopener">サイボウズ サポート情報</a></span></li>
+</ul>
+
+<h3>2-2. コース別の機能・上限比較<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>ライト</th><th>スタンダード</th><th>ワイド</th></tr>
+<tr><td>kintone AI（月間AIクレジット）</td><td>非対応</td><td>500 × 契約ユーザー数</td><td>1,000 × 契約ユーザー数</td></tr>
+<tr><td>JS/CSSカスタマイズ・プラグイン・REST API・外部サービス連携</td><td>非対応</td><td>○</td><td>○</td></tr>
+<tr><td>アプリ数</td><td>200</td><td>1,000</td><td>3,000（相談で拡張可）</td></tr>
+<tr><td>スペース数</td><td>100</td><td>500</td><td>1,000（相談で拡張可）</td></tr>
+<tr><td>ゲストスペース数</td><td>100</td><td>500</td><td>500</td></tr>
+<tr><td>ポータル追加（2枚目以降）</td><td>非対応</td><td>3枚</td><td>10枚（2026-08 に 3→10）</td></tr>
+<tr><td>APIリクエスト数／日（1アプリごと）</td><td>非対応</td><td>10,000</td><td>100,000（相談で拡張可）</td></tr>
+<tr><td>ディスク容量</td><td colspan="3">5GB × 契約ユーザー数（試用中は10GB × ユーザー数）</td></tr>
+<tr><td>利用状況ダッシュボード</td><td>×</td><td>○</td><td>○</td></tr>
+<tr><td>ワイド専用機能</td><td>×</td><td>×</td><td>性能ダッシュボード／性能カスタマイズオプション／外部システムのアプリ化／アプリ分析（ルール違反検知）／複数ドメイン管理／ワイドコース専用API／承認履歴管理＆コメントプラグイン／プロセス管理フローチャートプラグイン／ポータル拡張</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://kintone.cybozu.co.jp/price/" target="_blank" rel="noopener">料金ページ</a>、<a href="https://kintone.cybozu.co.jp/feature/wide-course/" target="_blank" rel="noopener">ワイドコース紹介</a>、<a href="https://kintone.cybozu.co.jp/price/guestprice.html" target="_blank" rel="noopener">ゲストユーザー料金</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_credit" target="_blank" rel="noopener">AIクレジット</a></p>
+
+<h3>2-3. オプション料金（税抜）<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>オプション</th><th>ライト</th><th>スタンダード／ワイド</th><th>備考</th></tr>
+<tr><td>ゲストユーザー</td><td>700円/ユーザー/月</td><td>1,440円/ユーザー/月</td><td>1ユーザーから。ゲストのみの契約不可。ゲストはモバイルアプリ・全体ポータル・組織宛先が使えない</td></tr>
+<tr><td>ディスク増設</td><td colspan="2">1,000円/10GB/月</td><td>—</td></tr>
+<tr><td>セキュアアクセス（クライアント証明書）</td><td colspan="2">250円/ユーザー/月</td><td>接続URLは <code>https://{sub}.s.cybozu.com/</code></td></tr>
+<tr><td>メール共有</td><td>非対応</td><td>5,000円/5,000件/月</td><td>—</td></tr>
+<tr><td>連携コネクタ</td><td>非対応</td><td>0円（3,000ステップ/月）、有償 10,000ステップ ¥10,000/月</td><td>2026-05-20 正式提供。詳細は 4-7 節</td></tr>
+<tr><td>複数ドメイン管理サービス</td><td>—</td><td>ワイドのみ。料金は「要問い合わせ」</td><td><span class="badge b-unv">未確認</span> 追加費用の有無</td></tr>
+</table></div>
+
+<h3>2-4. 制限値一覧<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>区分</th><th>項目</th><th>制限値</th></tr>
+<tr><td rowspan="3">添付・検索</td><td>添付ファイル 1ファイル</td><td>1GB（サムネイル表示は10MB・5,000万画素まで）</td></tr>
+<tr><td>検索ボックス／検索対象</td><td>100文字／レコード内テキストは先頭1MB。添付ファイルは50MB未満なら先頭1MB、50MB以上はファイル名のみ</td></tr>
+<tr><td>文字列比較（cybozu.com共通）</td><td>先頭64文字</td></tr>
+<tr><td rowspan="8">アプリ</td><td>レコード数</td><td>上限なし（100万件で動作確認済）</td></tr>
+<tr><td>フィールド数</td><td>500個/アプリ（ラベル・罫線・スペース・レコード番号・作成者/日時・更新者/日時を除く。テーブルは配置数+1）</td></tr>
+<tr><td>フィールド名／フィールドコード</td><td>128文字</td></tr>
+<tr><td>一覧／グラフ</td><td>各1,000個/アプリ</td></tr>
+<tr><td>テーブル</td><td>10フィールド × 100行が目安</td></tr>
+<tr><td>カテゴリー</td><td>5階層、合計1,000個</td></tr>
+<tr><td>リマインダー／アプリアクション／APIトークン／プラグイン</td><td>10個／100個／20個／20個（すべてアプリごと）</td></tr>
+<tr><td>アプリテンプレート</td><td>100アプリ/テンプレート（書き出しは1ファイル10個まで）</td></tr>
+<tr><td rowspan="3">ファイル読み書き</td><td>Excel 読み込み</td><td>1MB、1,000行、500列</td></tr>
+<tr><td>CSV/TSV/TXT 読み込み</td><td>100MB、10万行</td></tr>
+<tr><td>ファイル書き出し</td><td>100MB/ファイル</td></tr>
+<tr><td rowspan="2">カスタマイズ</td><td>JS/CSSファイル</td><td>PC用・スマートフォン用 各30個/アプリ、1ファイル20MB</td></tr>
+<tr><td>プラグイン</td><td>設定値合計256KB/プラグイン、JS/CSS/アイコン各20MB、設定HTML 64KB、パッケージ100MB</td></tr>
+<tr><td rowspan="5">REST API</td><td>同時アクセス</td><td>100/ドメイン（超過で HTTP 429）</td></tr>
+<tr><td>1日のAPIリクエスト数</td><td>コース別・アプリ単位（2-2）。bulkRequest は内訳API各1回でカウント、単一アプリID指定以外のAPIはカウント外、kintone.proxy() の外部API呼び出しはカウント外。毎日 9:00 JST リセット、超過翌日9時頃にストア管理者へ警告メール</td></tr>
+<tr><td>リクエストボディ</td><td>50MB</td></tr>
+<tr><td>複数レコード取得</td><td>1回500件、offset 上限10,000</td></tr>
+<tr><td>一括登録／更新／削除、コメント取得</td><td>100件/回、コメント10件/回</td></tr>
+<tr><td>ゲスト</td><td>1ゲストスペースの参加ゲスト数</td><td>上限なし</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/admin/limitation/limit" target="_blank" rel="noopener">kintone ヘルプ 制限値一覧</a>、<a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/kintone-rest-api-overview/" target="_blank" rel="noopener">REST API 共通仕様</a>、<a href="https://www.cybozu.com/jp/service/restrictions.html" target="_blank" rel="noopener">cybozu.com 制限事項</a>。<span class="badge b-unv">未確認</span> スレッド数、通知の保持期間、ユーザー数・組織数・グループ数の上限、レコードアクセス権の設定数、プロセス管理のステータス数（制限値ページに記載なし）</p>
+
+<h3>2-5. 基盤・データセンター・第三者認証<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>国内版 cybozu.com</th><th>米国版 kintone.com</th></tr>
+<tr><td>提供主体</td><td>サイボウズ株式会社</td><td>Kintone Corporation（米国法人）</td></tr>
+<tr><td>ドメイン</td><td><code>{sub}.cybozu.com</code></td><td><code>{sub}.kintone.com</code></td></tr>
+<tr><td>基盤</td><td>自社運用のクラウド基盤。東日本DCで運用し西日本DCへ冗長化。FISC安全対策設備基準を満たすDC、JDCC ファシリティスタンダードでほぼ全項目ティア4。DC詳細は非公開。</td><td>AWS 米国リージョン（2019-09 から新規、2020-06 に既存も移行完了）。国内版と独立してアップデート</td></tr>
+<tr><td>AI処理</td><td>kintone AI は AWS（Amazon Bedrock）で処理、処理地は米国（クラウドデータポリシー記載）</td><td>—</td></tr>
+<tr><td>暗号化</td><td>通信 TLS 1.2/1.3、保存データはストレージ単位で dm-crypt（aes-xts-plain64 512bit）。鍵はサイボウズ管理、顧客管理鍵（BYOK）は非提供</td><td>—</td></tr>
+<tr><td>SLO</td><td>稼働率目標 99.99%（計画停止除く、AI機能は対象外）。定期メンテナンス毎月第2日曜 1:00〜7:00 JST。日次バックアップ。障害は検知から原則1時間以内に告知。解約後30日でデータ消去、バックアップは約2週間後に消去</td><td>—</td></tr>
+<tr><td>料金</td><td>2-1 参照</td><td>$24/ユーザー/月、最小5ユーザー、アプリ900、スペース300、API 1万/日、5GB/ユーザー</td></tr>
+<tr><td>第三者認証</td><td>ISO/IEC 27001:2022（IS 577142）、ISO/IEC 27017:2015（CLOUD 715091、対象: cybozu.com・Garoon・kintone・Office・メールワイズ）、ISMAP（C21-0016-2）。第三者セキュリティ監査結果を2013年から公開、脆弱性報奨金制度、Cy-SIRT</td><td>SOC 2 Type 1（2023-12）／Type 2（2024-08、規準はセキュリティ）。<b>国内版は SOC 2 の対象外</b></td></tr>
+</table></div>
+<p class="src">出典: <a href="https://www.cybozu.com/jp/infrastructure/" target="_blank" rel="noopener">cybozu.com 運用基盤</a>、<a href="https://www.cybozu.com/jp/infrastructure/slo.html" target="_blank" rel="noopener">SLO</a>、<a href="https://kintone.cybozu.co.jp/security/" target="_blank" rel="noopener">kintone セキュリティ</a>、<a href="https://www.cybozu.com/jp/support/data/cybozucom_securitysheet1.pdf" target="_blank" rel="noopener">セキュリティチェックシート 2026-06-03版</a>、<a href="https://topics.cybozu.co.jp/news/2024/08/09-18834.html" target="_blank" rel="noopener">SOC 2 Type 2 取得（海外向け）</a>、<a href="https://cybozu.co.jp/privacy/cloud-data-policy/" target="_blank" rel="noopener">クラウドデータポリシー</a>、<a href="https://www.kintone.com/en-us/pricing" target="_blank" rel="noopener">kintone.com pricing</a>。<span class="badge b-unv">未確認</span> ISO/IEC 27018・SOC 1・プライバシーマークの取得状況（公式ページに記載なし）</p>
+
+<h3>2-6. 月次アップデート全量（2025年1月〜2026年9月）<span class="badge b-official">公式</span></h3>
+<p>定期メンテナンス（毎月第2日曜）に合わせて機能追加される。各月の公式ページ（<code>jp.kintone.help/k/ja/update/main/YYYY/MM</code>）から本文を確認した。コース列が空欄の項目は公式ページにコース記載がないもの。</p>
+<div class="tblwrap"><table>
+<tr><th style="width:9%">適用日</th><th>主なアップデート</th><th style="width:12%">対象</th></tr>
+<tr><td>2025-01-12</td><td>テーブルの行追加/削除ボタン固定表示／新しい検索画面（正式）／REST API UPSERT（<code>PUT /k/v1/records.json</code>）／メール共有: 複数メールアプリケーション・アクセス権／サイボウズ Office スケジュール連携プラグイン</td><td>API系はスタンダード以上</td></tr>
+<tr><td>2025-02-09</td><td>タイ語・ポルトガル語（ブラジル）対応／プラグイン一覧取得API強化（ids指定・description）／作業者以外が実行できるアクション（2/19 先行）</td><td>—</td></tr>
+<tr><td>2025-03-09</td><td>アプリ管理ユーザーの制限（システム管理→アクセス権）／レコードアクセス権エラー表示改善／cli-kintone v1.14.0（添付ファイル操作リトライ）／プラグイン manifest 多言語（繁体字・タイ語・ポルトガル語）</td><td>—</td></tr>
+<tr><td>2025-04-13</td><td><b>kintone AIラボ 提供開始</b>（検索AI・アプリ作成AI、「kintone AI管理」画面新設）／User API トークン（共通管理で発行、スコープ・有効期限）／Office 連携プラグイン拡張</td><td>AIラボ: スタンダード・ワイド</td></tr>
+<tr><td>2025-05-11</td><td>メール共有: 添付ファイル転記／共通管理側アップデートオプション／ユーザー追加画面刷新／プラグインの「新しい開発方式」提供終了</td><td>—</td></tr>
+<tr><td>2025-06-08</td><td>作業者以外でも実行できるアクション（正式）／共通管理ヘッダー刷新／プロセス管理設定 REST API 正式化</td><td>—</td></tr>
+<tr><td>2025-07-13</td><td>2枚目以降のポータル（正式、PC）／複数キーワードのアプリ検索／文字列（複数行）の空欄絞り込み／プロセス管理設定AI（AIラボ）／アプリアクションの表示条件／JavaScript API 6分類の追加（環境・ユーザー・アプリ・アクセス権・スペース・UI判定）</td><td>ポータル追加はライト不可</td></tr>
+<tr><td>2025-08-10</td><td>アプリ設定内の複数キーワード検索／メール共有 自動転記／JavaScript API 追加（UI表示切替11本、kintone.user.*、getPageType）</td><td>—</td></tr>
+<tr><td>2025-09-14</td><td>スレッド要約AI（AIラボ）／<b>kintone MCPサーバー</b>案内（2025-08-28 公開）／レコード一覧分析AI（検討中）／添付ファイル有無の絞り込み／アプリ管理者数列／モバイル作業者表示／cli-kintone UPSERT／JavaScript API（showConfirmDialog・showNotification・showLoading・getViews・プラグイン設定画面API）</td><td>—</td></tr>
+<tr><td>2025-10-12</td><td>レコード一覧分析AI（AIラボ正式）／検索AI モバイル対応（11/11）／MCPサーバー拡張（設定更新・添付DL）／日付・小数点の国際化／<b>性能ダッシュボード</b>／JavaScript API（getStatus・getStatusActions・getAssignees・createDialog・isFieldVisible 等）</td><td>性能DBはワイド</td></tr>
+<tr><td>2025-10-27<br>（Cybozu Days）</td><td><b>外部システムの kintone アプリ化</b>（外部データをアプリとして参照・更新、ルックアップ元にも可）／<b>性能カスタマイズオプション</b>（例: レコード番号連番非保証で同時書込性能向上）／検討中: アプリ設定レビューAI・AIアプリ検索</td><td>ワイド</td></tr>
+<tr><td>2025-11-09</td><td>クリップボード画像貼り付け（スペース・掲示板）／性能ダッシュボード 実行待ち処理／JavaScript API（buildPageUrl・setKeyboardShortcuts・表示状態取得群）</td><td>—</td></tr>
+<tr><td>2025-12-14</td><td>アプリ設定レビューAI（AIラボ）／ファイル読み込み改善3件／<b>利用状況ダッシュボード</b>／Dify マーケットプレイス kintone プラグイン／JavaScript API（showStatusActionButton・showActionButton・getActions・getKeyboardShortcuts）</td><td>利用状況DBはスタンダード・ワイド</td></tr>
+<tr><td>2026-01-11</td><td>CSV 桁区切り数値対応／アプリ説明での検索／JavaScript API（作業者変更ボタン制御・一覧/グラフ切替制御・getReports）／利用状況ダッシュボード90日／検討中: 新通知画面</td><td>—</td></tr>
+<tr><td>2026-02-08</td><td><b>アプリ設定変更の履歴</b>（50行）／アプリ管理: APIトークン数・Webhook数列／利用状況13か月／<b>CLIツール統合（cli-kintone）</b>と旧ツール終了予告／組織間アクセス権有効環境でも AI 利用可／JavaScript API（setFieldStyle・getFieldStyle、ラベル・罫線の要素ID）／MCP v1.3.0</td><td>—</td></tr>
+<tr><td>2026-03-08</td><td>ルックアップの1文字・英数字単語内検索／レコードコメントの CSV 書き出し／ポータル標準ウィジェット4種／マレー語／<b>Everyone へのアプリ管理権限付与を禁止</b>／iOS 連続撮影／JavaScript API（モバイル setFieldStyle・createBottomSheet・showConfirmBottomSheet・index.edit.finish）</td><td>—</td></tr>
+<tr><td>2026-04-12</td><td>除外検索（<code>-キーワード</code>）／設定変更履歴 1,000行／アプリ管理: アクセス可能ユーザー数・参照アプリ数／iOS 写真編集／JavaScript API（setRecordListStyle・getRecordListStyle、setFieldStyle 詳細・印刷対応）</td><td>—</td></tr>
+<tr><td>2026-05-10</td><td><b>複数ドメイン管理サービス</b>／通知画面の絞り込み・一括既読／<b>Everyone へのファイル書き出し権限付与を禁止</b>／iOS 写真への手書き／<b>連携コネクタ</b>（5/20）／システム管理に「AI」カテゴリ</td><td>複数ドメイン: ワイド、連携コネクタ: スタンダード以上</td></tr>
+<tr><td>2026-06-14</td><td><b>kintone AI 正式提供</b>（クレジット制、6機能）／利用状況ダッシュボードに AI 利用者数／OR検索／複数ドメイン管理: ユーザー使用状態／JavaScript API（削除成功イベント3種）／モバイル共通ヘッダー刷新／検討中: 全体検索 REST API（<code>POST /k/v1/search.json</code>、APIラボ）・MCP 全体検索</td><td>AI: スタンダード・ワイド</td></tr>
+<tr><td>2026-07-12</td><td>レコード更新通知（閲覧・編集中に他者更新を検知）／検索結果の関連度順／アプリ管理画面の絞り込み（最終更新1年以上前・管理者2人以下）／アプリ分析: ルール違反検知／新通知画面 正式／共通管理: メールサーバー設定の新方式</td><td>アプリ分析はワイド</td></tr>
+<tr><td>2026-08-09</td><td>利用状況ダッシュボード 組織別／スレッド要約AI Android／ポータル追加上限 3→10／複数ドメイン管理: ユーザー情報画面／JavaScript API（ルックアップの値変更イベント 正式）／モバイル画面刷新／従来通知画面の廃止見直し</td><td>ポータル10枚はワイド</td></tr>
+<tr><td>2026-09-13</td><td><b>レコード音声入力AI（iOS）</b>／全体検索でアプリ・スペースの指定/除外／アプリ管理の絞り込み11列追加（全列対応）／アプリ設定画面トップのフロントエンド刷新／検討中: プロセス分析（ステータス滞在時間の可視化）・ファイル書き出し画面刷新</td><td>—</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/update/main" target="_blank" rel="noopener">主なアップデート（一覧）</a> と各月ページ、<a href="https://jp.kintone.help/k/ja/update/main/2025-days.html" target="_blank" rel="noopener">Cybozu Days 2025 版</a>、<a href="https://cybozu.dev/ja/kintone/news/api-updates/" target="_blank" rel="noopener">kintone API アップデート情報</a></p>
+
+<h3>2-7. 公式に予告されている今後の予定</h3>
+<ul>
+<li><span class="badge b-official">公式</span> 2026年秋頃: AIクレジットの有償追加オプション（価格未公表）。</li>
+<li><span class="badge b-official">公式</span> レコード音声入力AI の Android 対応、スレッド要約AI の iOS 対応（時期未定）。</li>
+<li><span class="badge b-official">公式</span> アップデートオプション／APIラボで先行提供中: プロセス分析、ファイル書き出し画面刷新、全体検索 REST API、MCPサーバーの全体検索対応。</li>
+<li><span class="badge b-official">公式</span> 従来の通知画面の廃止日は改めて告知（2026-08 に見直し）。</li>
+<li><span class="badge b-official">公式</span> Cybozu Days 2026 は 2026-11-12〜13 幕張メッセ。<span class="src"><a href="https://days.cybozu.co.jp/" target="_blank" rel="noopener">days.cybozu.co.jp</a></span></li>
+<li><span class="badge b-media">二次</span> ノンデスクワーカー向け「タブレット用アプリ」、LLM を用意せずに使える「AIモデル JavaScript API」を開発中との報道（ASCII、マイナビ）。提供時期は未確認。</li>
+</ul>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch3">
+<h2><span class="num">CHAPTER 3</span>開発観点 — ノーコード設定から JS/CSS・プラグイン・開発ツールまで</h2>
+<div class="lead">kintone の「開発」は4段階で考えると整理しやすい。①ノーコード設定（全コース）、②アプリ設定 REST API による自動構築（スタンダード以上）、③JavaScript/CSS カスタマイズ（同）、④プラグイン化して配布（同）。本章は各段階の機能と、実際の画面操作・コマンドを示す。</div>
+<div class="flow"><span class="step">① ノーコード設定</span><span class="arr">→</span><span class="step">② 設定 REST API／cli-kintone</span><span class="arr">→</span><span class="step">③ JS/CSS カスタマイズ</span><span class="arr">→</span><span class="step">④ プラグイン化・配布</span><span class="arr">→</span><span class="step">⑤ 外部連携（第4章）</span></div>
+
+<h3>3-1. ノーコード設定の全機能と操作手順<span class="badge b-official">公式</span></h3>
+<h4>(a) フォーム — 配置できるフィールド</h4>
+<div class="tblwrap"><table>
+<tr><th>分類</th><th>フィールド（画面名）</th><th>API上の type</th><th>要点</th></tr>
+<tr><td>テキスト</td><td>文字列（1行）／文字列（複数行）／リッチエディター／リンク</td><td>SINGLE_LINE_TEXT／MULTI_LINE_TEXT／RICH_TEXT／LINK</td><td>リンクは URL・電話番号・メールの3種。文字列（1行）は「値の重複を禁止」で updateKey に使える</td></tr>
+<tr><td>数値・計算</td><td>数値／計算</td><td>NUMBER／CALC</td><td>数値は有効桁数・丸め方設定。計算は取得のみ（API で設定不可）</td></tr>
+<tr><td>選択</td><td>ラジオボタン／チェックボックス／複数選択／ドロップダウン</td><td>RADIO_BUTTON／CHECK_BOX／MULTI_SELECT／DROP_DOWN</td><td>チェックボックス・複数選択は配列値</td></tr>
+<tr><td>ユーザー系</td><td>ユーザー選択／組織選択／グループ選択</td><td>USER_SELECT／ORGANIZATION_SELECT／GROUP_SELECT</td><td>値は code/name の配列。プロセス管理の作業者指定や通知先に使える</td></tr>
+<tr><td>日時</td><td>日付／時刻／日時</td><td>DATE（"2026-09-09"）／TIME（"11:30"）／DATETIME（ISO 8601 UTC）</td><td>—</td></tr>
+<tr><td>ファイル</td><td>添付ファイル</td><td>FILE（contentType/fileKey/name/size の配列）</td><td>1ファイル1GB。JS イベントからは内容取得不可</td></tr>
+<tr><td>構造</td><td>テーブル／ルックアップ／関連レコード一覧／グループ</td><td>SUBTABLE／（コピー元 type）／REFERENCE_TABLE／GROUP</td><td>テーブル内に置けない: ラベル・関連レコード一覧・スペース・罫線・グループ・レコード番号・作成者/更新者/作成日時/更新日時</td></tr>
+<tr><td>装飾</td><td>ラベル／スペース／罫線</td><td>LABEL／SPACER／HR</td><td>2026-02 以降、要素IDを JS/REST で取得でき setFieldShown の対象</td></tr>
+<tr><td>自動</td><td>レコード番号／作成者／作成日時／更新者／更新日時</td><td>RECORD_NUMBER／CREATOR／CREATED_TIME／MODIFIER／UPDATED_TIME</td><td>ほかに __ID__／__REVISION__／CATEGORY／STATUS／STATUS_ASSIGNEE が API 上に存在</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/app/form/form_parts/" target="_blank" rel="noopener">利用できるフィールド</a>、<a href="https://cybozu.dev/ja/kintone/docs/overview/field-types/" target="_blank" rel="noopener">フィールド形式（cybozu.dev）</a></p>
+
+<h4>(b) 主要機能の設定手順</h4>
+<div class="tblwrap"><table>
+<tr><th style="width:14%">機能</th><th>設定場所と手順（クリック順）</th><th style="width:28%">制約・補足</th></tr>
+<tr><td>一覧</td><td>レコード一覧右上の歯車［アプリを設定］→［一覧］タブ→右側「＋」→一覧名→表示形式（表／カレンダー／カスタマイズ）→絞り込み・ソート（最大5）→［保存］→［アプリを更新］</td><td>カスタマイズ形式は HTML 直書き（JS は別途カスタマイズ機能）、kintone システム管理権限が必要、PC のみ／PC・モバイル両対応を選択</td></tr>
+<tr><td>グラフ</td><td>一覧画面の［集計する］→「グラフの種類を選んで作成」または「おすすめから選んで作成」→分類項目（大・中・小）→集計方法（レコード数／合計／平均／最大／最小）→条件→ソート→［保存する］（アプリ管理者）または［適用］（その場限り）</td><td>種類: 横棒・縦棒（集合／積み上げ／100%）、折れ線、曲線、面、曲線面、円、表、クロス集計表。定期レポート（1時間〜毎年、30回分保持、UTC+0）。クロス集計は1,000行×50列</td></tr>
+<tr><td>プロセス管理</td><td>［アプリを設定］→［設定］タブ→［一般設定］→［プロセス管理］→「プロセス管理を有効にする」→ステータス（初期値 未処理／処理中／完了）→プロセス設定（実行前ステータス／作業者: 設定しない・作成者・フォームのフィールド／実行条件／アクション名／実行後ステータス）→［プロセスのフロー図］で確認→［保存］→［アプリを更新］</td><td>作業者には閲覧権限が必要。2025-06 から「作業者以外でも実行できるアクション」（代理承認・申請者による差し戻し等）。6-2 のプロセス管理設定AI で自動提案可</td></tr>
+<tr><td>通知</td><td>［設定］タブ→［通知］→［アプリの条件通知］／［レコードの条件通知］／［リマインダーの条件通知］→［追加する］→条件→通知先（［ユーザーを追加］／［フォームのフィールドを追加］）→通知内容→［保存］→［アプリを更新］</td><td>条件に使えない: 複数行・リッチエディター・添付・関連レコード。リマインダーはタイミング10件/アプリ、対象500件/タイミング。操作者本人と閲覧権限のない人には通知されない</td></tr>
+<tr><td>計算フィールド</td><td>フォームに「計算」を配置→計算式を入力</td><td>演算子 <code>+ - * / ^ &amp; = != &lt;&gt; &lt; &lt;= &gt; &gt;=</code>、関数 SUM／YEN／DATE_FORMAT／IF／AND／OR／NOT／ROUND／ROUNDDOWN／ROUNDUP／CONTAINS</td></tr>
+<tr><td>ルックアップ</td><td>［フォーム］タブ→ルックアップを配置→関連付けるアプリ→コピー元のフィールド（キー）→検索方式→ほかのフィールドのコピー→コピー元選択時に表示するフィールド→絞り込み／ソートの初期設定→保存→［アプリを更新］</td><td>キーに使えるのは文字列（1行）・数値・計算・ルックアップ・リンク・レコード番号。マスター更新は自動反映されない。2026-03 以降の新規作成は「1文字検索・英数字の単語内部分一致」が既定</td></tr>
+<tr><td>関連レコード一覧</td><td>フォームに配置→参照するアプリ→表示するレコードの条件→表示するフィールド→さらに絞り込む条件→ソート→表示件数</td><td>条件に指定したフィールドは一覧画面のインライン編集不可</td></tr>
+<tr><td>アプリアクション</td><td>［設定］タブ→［その他の設定］→［アクション］→［作成する］→アクション名→コピー先アプリ→フィールドの関連付け→利用者→利用条件（AND/OR、2025-07 追加）→［保存］→［アプリを更新］</td><td>100個/アプリ。必要権限: コピー元閲覧・コピー先追加・コピー先フィールド編集</td></tr>
+<tr><td>アプリテンプレート</td><td>書き出し: kintoneシステム管理→［アプリテンプレート］→［書き出す］（1ファイル最大10アプリ）。読み込み: ポータル「＋」→アプリストア→［テンプレートファイルを読み込んで作成］</td><td>含まれない: プラグイン設定値・APIトークン・Webhook・Slack連携・アクセス権・アプリコード・ユーザー依存設定（通知先、作業者、絞り込み条件など）。JS/CSS を含むテンプレートはシステム管理者のみ読み込み可</td></tr>
+<tr><td>アプリグループ</td><td>kintoneシステム管理→［アプリグループ］→［新しいアプリグループ］→保存。各アプリの設定で所属グループを指定</td><td>複数アプリのアクセス権を一括管理</td></tr>
+<tr><td>スペース／スレッド</td><td>スペース作成時に名前・説明・メンバー・公開範囲・「スペースのポータルと複数のスレッドを使用する」を設定。［スペースを設定］で表示コンテンツ（お知らせ／スレッド／アプリ／ピープル／関連リンク）を選択</td><td>お知らせにレコード一覧やグラフを配置可。ゲストスペースのポータルはカスタマイズ不可</td></tr>
+<tr><td>ポータル</td><td>kintoneシステム管理→［ポータル管理］→2枚目以降のポータル作成・並び順・既定ポータル。ウィジェット（未処理／通知／アプリ／スペース）を配置</td><td>ライトは2枚目以降不可。上限 スタンダード3枚・ワイド10枚</td></tr>
+<tr><td>CSV/Excel</td><td>アプリ作成: 「＋」→［Excel/CSVを読み込んで作成］。レコード読み込み: 一覧画面［…］→［ファイルから読み込む］（2025-12 以降、上書き明示化・設定保存・失敗行再読み込み）</td><td>Excel 1MB/1,000行/500列、CSV 100MB/10万行。UTF-8 推奨</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/app/view/settings/set_view" target="_blank" rel="noopener">一覧の設定</a>、<a href="https://jp.kintone.help/k/ja/app/report/create/graph_type" target="_blank" rel="noopener">グラフの種類</a>、<a href="https://jp.kintone.help/k/ja/app/process/set_process" target="_blank" rel="noopener">プロセス管理の設定</a>、<a href="https://jp.kintone.help/k/ja/notifications/app" target="_blank" rel="noopener">通知</a>、<a href="https://jp.kintone.help/k/ja/app/form/autocalc/basic_error/autocalc_format" target="_blank" rel="noopener">計算式</a>、<a href="https://jp.kintone.help/k/ja/app/form/lookup/set_lookup" target="_blank" rel="noopener">ルックアップ</a>、<a href="https://jp.kintone.help/k/ja/app/appaction/set_appaction" target="_blank" rel="noopener">アプリアクション</a>、<a href="https://jp.kintone.help/k/ja/app/setup/template/template_settings" target="_blank" rel="noopener">テンプレートに含まれる設定</a>、<a href="https://jp.kintone.help/k/ja/portal/manage" target="_blank" rel="noopener">ポータル管理</a></p>
+
+<h3>3-2. JavaScript / CSS カスタマイズ<span class="badge b-official">公式</span><span class="badge b-std">スタンダード以上</span></h3>
+<h4>(a) 有効化手順</h4>
+<ol class="steps">
+<li>レコード一覧右上の歯車［アプリを設定］→［設定］タブ→［カスタマイズ／サービス連携］→［JavaScript / CSSでカスタマイズ］を開く。</li>
+<li>適用範囲を選ぶ: 「すべてのユーザーに適用」（ゲストにも適用）／「アプリ管理者だけに適用」（検証用）／「適用しない」。</li>
+<li>「PC用」「スマートフォン用」それぞれに、［URL指定で追加］（HTTPS、cybozu.com 以外も可）または［アップロードして追加］でファイルを登録。JS・CSS 各30個まで、1ファイル20MB。</li>
+<li>「ドラッグして並び替え」で読み込み順を決める（上から順に読み込まれる。ライブラリを先に置く）。</li>
+<li>［保存］→［アプリを更新］。動作テスト環境で先に確認する場合は「アプリ管理者だけに適用」で試す。</li>
+</ol>
+<ul>
+<li><b>kintone 全体への適用</b>: kintoneシステム管理→［JavaScript / CSSでカスタマイズ］→適用範囲（すべて／システム管理者だけ／適用しない）→最大30ファイル。全体カスタマイズはアプリ個別より先に読み込まれ、ゲストユーザーには適用されない。</li>
+<li><b>適用される画面</b>: 全体＝一覧／登録／編集／詳細／印刷（PC）／グラフ／動作テスト環境（PC）／ポータル／スペースのポータル／スレッド／ピープル／メッセージ／検索／通知（PC）／アプリストア（PC）。アプリ＝一覧／登録／編集／詳細／印刷／グラフ／動作テスト環境。スペースのお知らせやスレッド本文に貼り付けたアプリには適用されない。</li>
+<li><b>注意</b>: 動作テスト環境で <code>/preview/</code> を含まない REST API を実行すると運用環境のデータに影響する。</li>
+</ul>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/app/customize/js_customize" target="_blank" rel="noopener">JavaScript/CSSでカスタマイズ</a>、<a href="https://jp.kintone.help/k/ja/admin/javascript_fullcustomize.html" target="_blank" rel="noopener">kintone全体のカスタマイズ</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/overview/kintone-js-api-overview/" target="_blank" rel="noopener">JavaScript API 共通仕様</a></p>
+
+<h4>(b) イベント一覧（PC／モバイル）</h4>
+<div class="tblwrap"><table>
+<tr><th>画面・タイミング</th><th>PC</th><th>モバイル</th></tr>
+<tr><td>一覧 表示後</td><td><code>app.record.index.show</code></td><td><code>mobile.app.record.index.show</code></td></tr>
+<tr><td>一覧 インライン編集 開始／値変更／保存時／保存成功／終了</td><td><code>app.record.index.edit.show</code>／<code>app.record.index.edit.change.&lt;フィールドコード&gt;</code>／<code>app.record.index.edit.submit</code>／<code>app.record.index.edit.submit.success</code>／<code>app.record.index.edit.finish</code>（2026-03）</td><td>—</td></tr>
+<tr><td>一覧 削除前／削除成功</td><td><code>app.record.index.delete.submit</code>／<code>app.record.index.delete.submit.success</code>（2026-06）</td><td>—</td></tr>
+<tr><td>詳細 表示後</td><td><code>app.record.detail.show</code></td><td><code>mobile.app.record.detail.show</code></td></tr>
+<tr><td>詳細 削除前／削除成功</td><td><code>app.record.detail.delete.submit</code>／<code>app.record.detail.delete.submit.success</code>（2026-06）</td><td><code>mobile.app.record.detail.delete.submit</code>／<code>mobile.app.record.detail.delete.submit.success</code></td></tr>
+<tr><td>プロセス管理アクション実行時</td><td><code>app.record.detail.process.proceed</code></td><td><code>mobile.app.record.detail.process.proceed</code></td></tr>
+<tr><td>追加画面 表示後／値変更／保存時／保存成功</td><td><code>app.record.create.show</code>／<code>app.record.create.change.&lt;フィールドコード&gt;</code>／<code>app.record.create.submit</code>／<code>app.record.create.submit.success</code></td><td><code>mobile.app.record.create.show</code>／<code>mobile.app.record.create.change.&lt;フィールドコード&gt;</code>／<code>mobile.app.record.create.submit</code>／<code>mobile.app.record.create.submit.success</code></td></tr>
+<tr><td>編集画面 表示後／値変更／保存時／保存成功</td><td><code>app.record.edit.show</code>／<code>app.record.edit.change.&lt;フィールドコード&gt;</code>／<code>app.record.edit.submit</code>／<code>app.record.edit.submit.success</code></td><td><code>mobile.app.record.edit.show</code>／<code>mobile.app.record.edit.change.&lt;フィールドコード&gt;</code>／<code>mobile.app.record.edit.submit</code>／<code>mobile.app.record.edit.submit.success</code></td></tr>
+<tr><td>グラフ 表示後</td><td><code>app.report.show</code></td><td><code>mobile.app.report.show</code></td></tr>
+<tr><td>印刷画面 表示後</td><td><code>app.record.print.show</code></td><td>—</td></tr>
+<tr><td>ポータル 表示後</td><td><code>portal.show</code></td><td><code>mobile.portal.show</code></td></tr>
+<tr><td>スペースのポータル 表示後</td><td><code>space.portal.show</code></td><td><code>mobile.space.portal.show</code></td></tr>
+</table></div>
+<ul>
+<li><b>change イベント対応フィールド</b>: ラジオボタン／ドロップダウン／チェックボックス／複数選択／ユーザー・組織・グループ選択／日付／時刻／日時／文字列（1行）／数値／テーブル／ルックアップ（2026-08 正式。<code>record.X.lookup</code> に <code>confirmed</code>（真偽）と <code>recordId</code> が付与される）。一覧インライン編集ではテーブル・ルックアップ非対応。</li>
+<li><b>イベントオブジェクト</b>: 共通 <code>type</code>／<code>appId</code>／<code>recordId</code>／<code>record</code>（各フィールドは <code>{type, value, error, disabled, lookup}</code>）。一覧では <code>viewId</code>／<code>viewName</code>／<code>viewType</code>（list／calendar／custom）／<code>records</code>／<code>date</code>／<code>offset</code>／<code>size</code>。change では <code>changes.field</code>／<code>changes.row</code>。追加画面 show では <code>reuse</code>。process.proceed では <code>action</code>／<code>status</code>／<code>nextStatus</code>。</li>
+<li><b>制御方法</b>: submit 系で <code>false</code> を返す、または <code>record.X.error</code>／<code>event.error</code> をセットすると保存をキャンセル。show／change 系で <code>record.X.disabled = true</code>、<code>record.X.lookup = true</code>（自動取得）／<code>'CLEAR'</code>。submit.success で <code>event.url</code> を返すと遷移。Promise を返すと非同期処理の完了を待つ（対応イベントのみ）。</li>
+<li><b>非発生条件</b>: <code>portal.show</code> はゲストユーザーと2枚目以降のポータルで発生しない。<code>space.portal.show</code> はゲストスペースで発生しない。添付ファイルの内容はイベントから取得できない。</li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/js-api/events/" target="_blank" rel="noopener">イベント一覧</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/events/event-handling/" target="_blank" rel="noopener">イベントの登録・解除</a>、<a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-08/" target="_blank" rel="noopener">2026-08 API アップデート</a></p>
+
+<h4>(c) JavaScript API 一覧（PC 版。モバイルは <code>kintone.mobile.*</code> に同名の対応 API がある）</h4>
+<div class="tblwrap"><table>
+<tr><th style="width:16%">分類</th><th>API</th></tr>
+<tr><td>イベント</td><td><code>kintone.events.on()</code>／<code>kintone.events.off()</code></td></tr>
+<tr><td>API 実行</td><td><code>kintone.api()</code>／<code>kintone.api.url()</code>／<code>kintone.api.urlForGet()</code>／<code>kintone.getRequestToken()</code>／<code>kintone.api.getConcurrencyLimit()</code>／<code>kintone.proxy()</code>／<code>kintone.proxy.upload()</code></td></tr>
+<tr><td>レコード<br>（kintone.app.record.*）</td><td>getId／get／set／getPermissions／getFieldPermissions／getStatusHistory／getActions／getStatusActions／getAssignees／setFieldShown／setGroupFieldOpen／isFieldVisible／isGroupFieldOpen／setFieldStyle／getFieldStyle／getFieldElement／getSpaceElement／getHeaderMenuSpaceElement／showDuplicateRecordButton／showEditRecordButton／showPager／showSideBar／showActionButton／showStatusActionButton／showChangeAssigneeButton／getEditRecordButtonDisplayState／getDuplicateRecordButtonDisplayState／getPagerDisplayState／getSideBarDisplayState／getActionButtonDisplayState／getStatusActionButtonDisplayState／getChangeAssigneeButtonDisplayState</td></tr>
+<tr><td>アプリ<br>（kintone.app.*）</td><td>get／getId／getFormFields／getFormLayout／isTestEnvironment／isMaintenanceMode／showDescription／getIcons／getFieldElements／getHeaderMenuSpaceElement／getHeaderSpaceElement／getView／getViews／getQueryCondition／getQuery／getReports／getLookupTargetAppId／getRelatedRecordsTargetAppId／getStatus／getCategories／getPermissions／showAddRecordButton／showAppSettingsButton／showFilterButton／showViewAndReportSelector／showReportSelectorItems／showViewSelectorItems／showOptionsButton／showReportButton／setRecordListStyle／getRecordListStyle／getDescriptionDisplayState／getAddRecordButtonDisplayState／getAppSettingsButtonDisplayState／getOptionsButtonDisplayState／getFilterButtonDisplayState／getReportButtonDisplayState／getViewAndReportSelectorDisplayState／getReportSelectorItemsDisplayState／getViewSelectorItemsDisplayState</td></tr>
+<tr><td>スペース／ポータル</td><td><code>kintone.space.get()</code>／<code>kintone.space.getPermissions()</code>／<code>kintone.space.portal.getContentSpaceElement()</code>／<code>kintone.portal.getContentSpaceElement()</code></td></tr>
+<tr><td>環境・ユーザー</td><td><code>kintone.getLoginUser()</code>／<code>kintone.user.getCustomFields()</code>／<code>getGroups()</code>／<code>getOrganizations()</code>／<code>getIcons()</code>／<code>kintone.getPageType()</code>／<code>getUiVersion()</code>／<code>getAvailableServices()</code>／<code>getDomain()</code>／<code>getAvailableApiTypes()</code>／<code>isAccessWithClientCertificateAuthentication()</code>／<code>isMobileApp()</code>／<code>isMobilePage()</code>／<code>getUserPreference()</code>／<code>isUsersAndSystemAdministrator()</code>／<code>isRevampedUI()</code>／<code>kintone.system.getAvailableFeatures()</code>／<code>kintone.system.getPermissions()</code>／<code>kintone.license.isTrial()</code>／<code>kintone.license.getSubscriptionPlan()</code></td></tr>
+<tr><td>UI 部品</td><td><code>kintone.showConfirmDialog()</code>／<code>createDialog()</code>／<code>showNotification()</code>／<code>showLoading()</code>／<code>buildPageUrl()</code>／<code>setKeyboardShortcuts()</code>／<code>getKeyboardShortcuts()</code>。モバイル: <code>kintone.mobile.showConfirmBottomSheet()</code>／<code>createBottomSheet()</code>／<code>showNotification()</code>／<code>showLoading()</code></td></tr>
+<tr><td>プラグイン</td><td><code>kintone.plugin.app.getConfig()</code>／<code>setConfig()</code>／<code>getProxyConfig()</code>／<code>setProxyConfig()</code>／<code>proxy()</code>／<code>proxy.upload()</code>、変数 <code>kintone.$PLUGIN_ID</code></td></tr>
+</table></div>
+<ul>
+<li><code>kintone.api(pathOrUrl, method, params)</code> はコールバック省略で Promise を返す。ファイルのアップロード／ダウンロード API と、末尾が .json でない User API には使えない（fetch を使う）。GET で URL が4KBを超えると自動的に X-HTTP-Method-Override 付き POST になる。</li>
+<li><code>kintone.proxy(url, method, headers, data)</code> は <code>[body, status, headers]</code> を返す。応答本文10MB、バイナリ非対応、自己署名証明書のサーバー不可。<code>kintone.proxy.upload()</code> は Blob（200MB まで）を RAW 送信。</li>
+<li><code>kintone.app.record.get()/set()</code> はイベントハンドラー内では使えない（event オブジェクトを使う）。添付ファイルは対象外。</li>
+<li><code>kintone.app.record.setFieldStyle(code, {content:{backgroundColor,color,fontWeight,textDecoration,borderColor}, background:{backgroundColor}, label:{color,fontWeight,textDecoration}} | 'DEFAULT')</code>。PC は追加／編集／詳細／印刷、モバイルは追加／編集／詳細。ステータス・作業者・テーブル・関連レコード・グループ・罫線・ラベル・スペースは非対応。</li>
+<li><code>kintone.oauth</code> という JS API は存在しない。OAuth は REST API 側の認可方式（4-2）。</li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/js-api/" target="_blank" rel="noopener">JavaScript API 一覧</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/api/kintone-rest-api-request/" target="_blank" rel="noopener">kintone.api()</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/proxy/kintone-proxy/" target="_blank" rel="noopener">kintone.proxy()</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/record/set-field-style/" target="_blank" rel="noopener">setFieldStyle()</a></p>
+
+<h4>(d) 2025〜2026年に追加された JavaScript API（月別）</h4>
+<div class="tblwrap"><table>
+<tr><th style="width:11%">適用日</th><th>追加・変更内容</th></tr>
+<tr><td>2025-07-13</td><td>getDomain／license.isTrial／license.getSubscriptionPlan／getAvailableApiTypes／system.getAvailableFeatures／getAvailableServices／isAccessWithClientCertificateAuthentication／isMobileApp／isMobilePage／getUserPreference／isUsersAndSystemAdministrator／system.getPermissions／app.get／app.getFormFields／app.getFormLayout／app.getCategories／app.isMaintenanceMode／app.getPermissions／app.isTestEnvironment／record.getPermissions／record.getFieldPermissions／record.getStatusHistory／space.get／space.getPermissions／isRevampedUI</td></tr>
+<tr><td>2025-08-10</td><td>UI表示切替 11本（showSideBar／showDescription／showAddRecordButton／showEditRecordButton／showDuplicateRecordButton／showAppSettingsButton／showOptionsButton／showPager／showFilterButton／showReportButton／showViewAndReportSelector）とモバイル7本、kintone.user.*（getOrganizations／getGroups／getCustomFields／getIcons）、getPageType。app.get() に enableThumbnails 等</td></tr>
+<tr><td>2025-09-14</td><td>app.getView／getViews、showConfirmDialog／showNotification／showLoading。プラグイン設定画面で getFormFields 等が利用可</td></tr>
+<tr><td>2025-10-12</td><td>app.getStatus、record.getStatusActions／getAssignees／isFieldVisible／isGroupFieldOpen（＋モバイル）、createDialog。kintone.user.* が他ユーザー指定可</td></tr>
+<tr><td>2025-11-09</td><td>buildPageUrl、setKeyboardShortcuts、get*DisplayState（PC 11本、モバイル7本）</td></tr>
+<tr><td>2025-12-14</td><td>record.getActions／showActionButton／showStatusActionButton（＋DisplayState、モバイル）、getKeyboardShortcuts、buildPageUrl のポータル／スペース対応</td></tr>
+<tr><td>2026-01-11</td><td>showChangeAssigneeButton、showViewSelectorItems／showReportSelectorItems（＋DisplayState、モバイル）、app.getReports。プラグイン設定画面でダイアログ／通知／ローディング API</td></tr>
+<tr><td>2026-02-08</td><td>setFieldStyle／getFieldStyle（PC 追加・編集）。setFieldShown／isFieldVisible がラベル・罫線・スペース対応（要素IDは getFormLayout と REST layout API で取得）</td></tr>
+<tr><td>2026-03-08</td><td>app.record.index.edit.finish、モバイル setFieldStyle／getFieldStyle、createBottomSheet／showConfirmBottomSheet、モバイル showNotification／showLoading</td></tr>
+<tr><td>2026-04-12</td><td>setRecordListStyle／getRecordListStyle（＋モバイル）。setFieldStyle が詳細・印刷画面対応。axios 依存パッケージの脆弱性注意喚起（2026-04-01）</td></tr>
+<tr><td>2026-06-14</td><td>削除成功イベント3種（一覧／詳細／モバイル詳細。一括削除は対象外）</td></tr>
+<tr><td>2026-06-23（APIラボ）→ 2026-08-09（正式）</td><td>ルックアップフィールドの値変更イベント、レコード情報に confirmed／recordId</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/news/api-updates/" target="_blank" rel="noopener">kintone API アップデート情報</a>（各月ページ）。2025年3月・5月版のAPI更新記事は一覧に掲載がない</p>
+
+<h3>3-3. プラグイン開発<span class="badge b-official">公式</span><span class="badge b-std">スタンダード以上</span></h3>
+<h4>(a) パッケージ構造と manifest.json</h4>
+<div class="tblwrap"><table>
+<tr><th>ファイル</th><th>必須</th><th>制限</th></tr>
+<tr><td>manifest.json</td><td>必須（ディレクトリ直下）</td><td>下記スキーマ</td></tr>
+<tr><td>アイコン（png/jpg/gif/bmp）</td><td>必須</td><td>20MB 以下</td></tr>
+<tr><td>PC用 JS（desktop.js 等）</td><td>モバイル専用でなければ必須</td><td>20MB 以下、最大30ファイル</td></tr>
+<tr><td>PC用 CSS</td><td>任意</td><td>kintone 風にするなら「51-modern-default.css」推奨</td></tr>
+<tr><td>モバイル用 JS/CSS</td><td>任意</td><td>各最大30ファイル</td></tr>
+<tr><td>設定画面 HTML／JS／CSS（config.html 等）</td><td>HTML は設定画面を持つなら必須</td><td>HTML 64KB 以下、JS/CSS 各30ファイル</td></tr>
+<tr><td>パッケージ全体</td><td>—</td><td>100MB 以下。同名ファイル不可</td></tr>
+</table></div>
+<pre><code>{
+  "manifest_version": 1,
+  "version": "1.0.0",              // 整数 または "x.y.z"
+  "type": "APP",                   // 固定
+  "name":  { "en": "Sample Plugin", "ja": "サンプルプラグイン" },   // en 必須、ja/zh/zh-TW/es/th/pt-BR/ms、64文字以内
+  "description": { "en": "...", "ja": "..." },                       // 200文字以内
+  "icon": "image/icon.png",
+  "homepage_url": { "en": "https://example.com/" },
+  "desktop": { "js": ["js/desktop.js"], "css": ["css/51-modern-default.css", "css/desktop.css"] },
+  "mobile":  { "js": ["js/mobile.js"] },
+  "config":  { "html": "html/config.html", "js": ["js/config.js"], "css": ["css/config.css"],
+               "required_params": ["targetField"] }
+}</code></pre>
+<ul>
+<li>プラグインIDは <code>kintone.$PLUGIN_ID</code> に32桁の文字列として渡される。複数プラグイン併用時は即時関数の引数で捕捉する。同一IDで再アップロードすると自動上書き・即時反映。</li>
+<li><b>プラグイン API</b>: <code>setConfig(config, cb)</code>（設定画面のみ、値は文字列、1値65,535文字・合計256KB）、<code>getConfig(pluginId)</code>、<code>setProxyConfig(url, method, headers, data, cb)</code>／<code>getProxyConfig(url, method)</code>（外部APIの認証ヘッダーをサーバー側に秘匿）、<code>proxy(pluginId, url, method, headers, data)</code>（保存済みヘッダーが自動付与、本文10MB）、<code>proxy.upload()</code>。</li>
+</ul>
+<h4>(b) cli-kintone による開発手順（2026-02 統合後の推奨手順）</h4>
+<ol class="steps">
+<li>インストール: <code>npm install @kintone/cli --global</code>（またはバイナリ配布版）。</li>
+<li>雛形作成: <code>cli-kintone plugin init --name my-plugin --template typescript</code>（javascript も可。対話で英語名〔必須〕・日本語名・中国語名・スペイン語名などを入力）。</li>
+<li>秘密鍵生成: <code>cli-kintone plugin keygen --output private.ppk</code>。秘密鍵からプラグインIDが導出されるため、<b>同じ鍵でパックしたものが同一プラグインとして上書き更新される</b>。鍵の紛失は別プラグイン扱いになることを意味する。</li>
+<li>パッケージ化: <code>cli-kintone plugin pack --input manifest.json --output plugin.zip --private-key private.ppk</code>（<code>--watch</code> で変更監視）。</li>
+<li>アップロード: <code>cli-kintone plugin upload --input plugin.zip --base-url https://{sub}.cybozu.com --username U --password P</code>。または kintoneシステム管理→［その他］→［プラグイン］→［読み込む］で zip を選択。</li>
+<li>アプリへ追加: ［アプリを設定］→［設定］タブ→［カスタマイズ／サービス連携］→［プラグイン］→［追加する］→チェック→［追加］→プラグイン設定→［アプリを更新］。システム管理の「利用許可の設定」で全アプリ／指定アプリ・スペースに制限可（5-4）。</li>
+</ol>
+<div class="note red"><b>旧ツールの終了</b><code>@kintone/create-plugin</code>、<code>@kintone/plugin-packer</code>、<code>@kintone/plugin-uploader</code>、<code>@kintone/customize-uploader</code>、<code>@kintone/webpack-plugin-kintone-plugin</code> は2026年8月版でメンテナンス終了。Web 版 plugin-packer も2026年8月にアクセス不可。既存プロジェクトは cli-kintone へ移行する。<span class="src"><a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-02-cli-kintone/" target="_blank" rel="noopener">CLIツール統合のお知らせ</a></span></div>
+<ul>
+<li><b>連携サービス認定</b>: サイボウズの「kintone 連携サービス認定基準」は、セキュアコーディングガイドライン遵守、cybozu.dev 公開 API のみ使用、DOM 操作は先行動作環境で確認、データの外部送信・外部保存は原則禁止（行う場合は理由を公開）、問い合わせ窓口、導入実績2件以上、価格明示を求める。申請手順はページに記載がない。<span class="badge b-unv">未確認</span><span class="src"><a href="https://kintone-sol.cybozu.co.jp/integrate/guidelines.html" target="_blank" rel="noopener">認定基準</a></span></li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/tips/development/plugins/development-plugin/development-kintone-plugin/" target="_blank" rel="noopener">プラグイン開発手順</a>、<a href="https://github.com/kintone/js-sdk/blob/main/packages/plugin-manifest-validator/manifest-schema.json" target="_blank" rel="noopener">manifest スキーマ</a>、<a href="https://cli.kintone.dev/guide/" target="_blank" rel="noopener">cli-kintone ガイド</a>、<a href="https://cybozu.dev/ja/kintone/docs/js-api/plugins/set-config/" target="_blank" rel="noopener">setConfig</a>、<a href="https://jp.kintone.help/k/ja/admin/add_plugin/plugin.html" target="_blank" rel="noopener">プラグインの追加（ヘルプ）</a></p>
+
+<h3>3-4. 開発ツール・ライブラリ<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>ツール</th><th>用途</th><th>要点</th></tr>
+<tr><td>@kintone/rest-api-client</td><td>REST API クライアント（JS/TS、ブラウザ・Node）</td><td><code>new KintoneRestAPIClient({baseUrl, auth, guestSpaceId, basicAuth, clientCertAuth, proxy, userAgent})</code>。auth はパスワード／APIトークン（配列可）／OAuth トークン／セッション（ブラウザで省略）。<code>client.record.getAllRecords／getAllRecordsWithCursor／addAllRecords／updateAllRecords／deleteAllRecords</code> は2,000件単位で内部的に bulkRequest を使う</td></tr>
+<tr><td>cli-kintone</td><td>レコード入出力・カスタマイズ適用・プラグイン開発の統合 CLI</td><td><code>record export/import/delete</code>、<code>customize init/export/apply</code>（apply はパスワード認証のみ）、<code>plugin info/init/keygen/pack/upload</code></td></tr>
+<tr><td>kintone UI Component v1（KUC）</td><td>kintone 風 UI 部品</td><td>Desktop 22種（Attachment／Button／Checkbox／Combobox／DatePicker／DateTimePicker／Dialog／Dropdown／FieldGroup／MultiChoice／Notification／RadioButton／ReadOnlyTable／Spinner／Switch／Table／Tabs／Text／TextArea／TimePicker／Tooltip／UserOrgGroupSelect）、Mobile 11種。npm <code>kintone-ui-component</code>、CDN <code>https://unpkg.com/kintone-ui-component/umd/kuc.min.js</code>。v0 は2023-12-31 に保守終了、MIT</td></tr>
+<tr><td>@kintone/dts-gen</td><td>アプリのフィールド型定義生成</td><td><code>npx kintone-dts-gen --base-url ... -u ... -p ... --app-id N</code> → <code>fields.d.ts</code>。APIトークン／OAuth も可</td></tr>
+<tr><td>@cybozu/eslint-config</td><td>ESLint 設定</td><td>プリセット kintone-customize／kintone-customize-es5／node／base</td></tr>
+<tr><td>kintone Documentation MCP</td><td>AI エージェントから公式仕様を検索</td><td>リモート <code>https://mcp.cybozu.dev/mcp</code>。6-6 参照</td></tr>
+<tr><td>Power BI カスタムコネクタ</td><td>BI 接続</td><td>サイボウズ提供 .mez。4-7 参照</td></tr>
+</table></div>
+<ul>
+<li><b>開発者ライセンス</b>: 無償、申込日から12か月（無料更新可、終了3日前までに申請）。ユーザー5名・25GB 固定、kintone のみ、スタンダード相当。条件は cybozu developer network アカウント保有と API 開発目的。本番運用・ポートフォリオ・デモサイト・アカウント共有は不可、1人1環境、発行まで約10分。kintone AI は利用不可。<span class="src"><a href="https://cybozu.dev/ja/kintone/developer-license/" target="_blank" rel="noopener">開発者ライセンス</a></span></li>
+<li><b>ローカル開発の定石</b>: Vite（IIFE 出力で <code>dist/bundle.js</code>）または webpack＋babel-loader＋fork-ts-checker。TypeScript は dts-gen の <code>fields.d.ts</code> を tsconfig に含める。ビルド後 <code>cli-kintone customize apply</code> で反映。<span class="src"><a href="https://cybozu.dev/ja/kintone/tips/development/customize/development-know-how/vite-introduction/" target="_blank" rel="noopener">Vite 導入</a>、<a href="https://cybozu.dev/ja/kintone/tips/development/customize/development-know-how/kintone-customize-using-typescript/" target="_blank" rel="noopener">TypeScript</a></span></li>
+<li><b>テスト</b>: 単体は Vitest（外部依存を引数注入で分離、分離できない場合 <code>vi.stubGlobal('kintone', ...)</code>）。E2E は Playwright（<code>workers: 1</code>、<code>fullyParallel: false</code> でデッドロック回避、テストデータは X-Cybozu-Authorization ヘッダーで REST 投入）。<span class="src"><a href="https://cybozu.dev/ja/kintone/tips/development/customize/development-know-how/how-to-test/" target="_blank" rel="noopener">テスト方法</a></span></li>
+</ul>
+
+<h3>3-5. ガイドラインと制約<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>区分</th><th>内容</th></tr>
+<tr><td>サポート対象ブラウザ</td><td>Windows: Edge／Firefox／Chrome 最新。macOS: Safari／Firefox／Chrome 最新。モバイル Web: iOS/iPadOS Safari 最新2バージョン、Android Chrome 最新4バージョン。モバイルアプリ: iOS 最新2バージョン、Android 12 以降。IE モード・Firefox ESR は対象外</td></tr>
+<tr><td>コーディングガイドライン</td><td>UTF-8（BOM なし）、グローバル汚染禁止（即時関数）、id/class 属性・DOM 構造への依存禁止（JS API のみ使用）、URL は <code>kintone.api.url()</code>、大量リクエスト回避、User-Agent 設定（RFC 9110）、並列更新回避（デッドロック）、アップデートへの追随</td></tr>
+<tr><td>セキュアコーディング</td><td>XSS／CSS インジェクション対策（エスケープ、innerHTML 回避、URL 検証）、HTTPS、認証情報をフロントエンドや Web Storage に置かずプラグインプロキシへ、ログイン名でなくユーザーIDで識別、strict モード</td></tr>
+<tr><td>サポート範囲</td><td>API 仕様に関する問い合わせはメールのみ。JS/CSS カスタマイズの方法は受付対象外（cybozu developer network／community／パートナーへ）。プラグイン・連携サービスは各提供元。MCP サーバーは GitHub Issues</td></tr>
+<tr><td>ゲストスペース</td><td>ゲストスペースのポータルはカスタマイズ不可。全体カスタマイズはゲストに非適用（アプリ単位の「すべてのユーザーに適用」はゲストにも適用）。portal.show／space.portal.show はゲストで発生しない。REST は <code>/k/guest/{id}/v1/</code></td></tr>
+<tr><td>モバイル</td><td>mobile.* イベントと kintone.mobile.* API を使い「スマートフォン用」欄に別途登録。印刷画面・インライン編集は PC のみ。setFieldShown の罫線非対応、添付ファイル情報取得不可、setFieldStyle は印刷非対応</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://www.cybozu.com/jp/service/requirements.html" target="_blank" rel="noopener">動作環境</a>、<a href="https://cybozu.dev/ja/kintone/docs/guideline/coding-guideline/" target="_blank" rel="noopener">コーディングガイドライン</a>、<a href="https://cybozu.dev/ja/kintone/docs/guideline/secure-coding-guideline/" target="_blank" rel="noopener">セキュアコーディングガイドライン</a>、<a href="https://jp.kintone.help/k/ja/trouble_shooting/developer/developer_qa" target="_blank" rel="noopener">開発者向けQ&amp;A</a></p>
+
+<h3>3-6. 最小コード例（公式仕様に基づく）</h3>
+<pre><code>// (1) 保存時バリデーション（PC・モバイル同時登録）
+(() =&gt; {
+  'use strict';
+  kintone.events.on(
+    ['app.record.create.submit', 'app.record.edit.submit',
+     'mobile.app.record.create.submit', 'mobile.app.record.edit.submit'],
+    (event) =&gt; {
+      const rec = event.record;
+      if (!rec['件名'].value) rec['件名'].error = '件名は必須です';   // error をセットすると保存キャンセル
+      return event;
+    });
+})();
+
+// (2) 詳細画面でフィールドを装飾し、REST でレコード数を表示（2026-02 以降の setFieldStyle）
+kintone.events.on('app.record.detail.show', async (event) =&gt; {
+  kintone.app.record.setFieldStyle('金額', { content: { fontWeight: 'bold', color: '#b3261e' } });
+  const resp = await kintone.api(kintone.api.url('/k/v1/records.json', true), 'GET',
+    { app: kintone.app.getId(), query: 'ステータス in ("未処理") limit 1', totalCount: true });
+  kintone.showNotification('INFO', `未処理 ${resp.totalCount} 件`);   // type は ERROR / SUCCESS / INFO
+  return event;
+});
+
+// (3) 外部 API 呼び出し（kintone.proxy）
+const [body, status, headers] = await kintone.proxy('https://api.example.com/items', 'GET', {}, {});
+
+// (4) プラグイン: 設定画面で認証情報を秘匿保存し、desktop.js から利用
+((PLUGIN_ID) =&gt; {   // config.js
+  document.getElementById('save').onclick = () =&gt; {
+    kintone.plugin.app.setProxyConfig('https://api.example.com/summarize', 'POST',
+      { Authorization: 'Bearer ' + document.getElementById('token').value }, {},
+      () =&gt; kintone.plugin.app.setConfig({ field: document.getElementById('field').value }));
+  };
+})(kintone.$PLUGIN_ID);
+((PLUGIN_ID) =&gt; {   // desktop.js
+  const conf = kintone.plugin.app.getConfig(PLUGIN_ID);
+  kintone.events.on('app.record.detail.show', async (e) =&gt; {
+    const r = await kintone.plugin.app.proxy(PLUGIN_ID, 'https://api.example.com/summarize', 'POST',
+      { 'Content-Type': 'application/json' }, { text: e.record[conf.field].value });
+    return e;
+  });
+})(kintone.$PLUGIN_ID);</code></pre>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch4">
+<h2><span class="num">CHAPTER 4</span>API連携観点 — 認証・REST API 全一覧・Webhook・外部サービス接続</h2>
+<div class="lead">kintone の API は「レコード」「ファイル」「アプリ設定」「スペース」「プラグイン」「API 情報」の6系統に加え、cybozu.com 共通管理の「User API」がある。連携の入口は、外から kintone を呼ぶ（REST／Webhook）、kintone から外を呼ぶ（kintone.proxy）、iPaaS を介す（純正の連携コネクタ／Power Automate 等）の3通りである。すべて<span class="badge b-std">スタンダード以上</span>。</div>
+
+<h3>4-1. 共通仕様<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>ベース URL</td><td><code>https://{sub}.cybozu.com/k/v1/{resource}.json</code>。ゲストスペース内アプリは <code>/k/guest/{GUEST_SPACE_ID}/v1/</code>。アプリ設定の動作テスト環境は <code>/k/v1/preview/</code>。セキュアアクセス利用時はホスト名 <code>{sub}.s.cybozu.com</code></td></tr>
+<tr><td>形式</td><td>リクエスト／レスポンスとも JSON（UTF-8）。ファイルアップロードのみ multipart/form-data。日時は取得時 <code>YYYY-MM-DDTHH:MM:SSZ</code>（UTC）、登録時は <code>±HH:MM</code> または <code>Z</code> 付き</td></tr>
+<tr><td>X-HTTP-Method-Override</td><td>URL が長い（8KB 超）場合、POST で送りこのヘッダーに GET／PUT／DELETE を指定できる（外部 API 実行系を除く全 REST API）</td></tr>
+<tr><td>エラー応答</td><td><code>{ "id", "code", "message" }</code>。成功は 200 番台。エラーコードの網羅表は公式に存在しない<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>同時実行</td><td>応答ヘッダー <code>X-ConcurrencyLimit-Limit</code>（固定 100）／<code>X-ConcurrencyLimit-Running</code>（現在の同時接続数）。超過時 HTTP 429。公式 Tips は「Running を見て分岐する」ことを推奨し、指数バックオフの具体値は示していない</td></tr>
+<tr><td>日次上限</td><td>アプリ単位・1日あたり（スタンダード 10,000／ワイド 100,000）。カウント除外: アプリ使用状況・スペース使用状況、プラグイン系、スペース操作系、ファイルアップロード／ダウンロード、アプリ複数取得、bulkRequest 本体（内訳は各1回）、ゲスト管理、apis.json、アプリ作成。9:00 JST リセット</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/kintone-rest-api-overview/" target="_blank" rel="noopener">REST API 共通仕様</a>、<a href="https://cybozu.dev/ja/kintone/tips/development/customize/columns/concurrent-connection-limit-reason/" target="_blank" rel="noopener">同時接続数の制限</a></p>
+
+<h3>4-2. 認証方式と設定手順<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>方式</th><th>ヘッダー／仕組み</th><th>手順・制約</th></tr>
+<tr><td>パスワード認証</td><td><code>X-Cybozu-Authorization: Base64(ログイン名:パスワード)</code></td><td>2要素認証を有効にしたユーザーは使えない（APIトークン等へ）。SAML 認証のみに強制した環境ではパスワード認証 API は cybozu.com 共通管理者に限定</td></tr>
+<tr><td>APIトークン認証</td><td><code>X-Cybozu-API-Token: token1,token2</code>（カンマ区切り、または複数ヘッダー）</td><td><b>発行手順</b>: ［アプリを設定］→［設定］タブ→［カスタマイズ／サービス連携］→［APIトークン］→［生成する］→権限（レコード閲覧／追加／編集／削除／アプリ管理）にチェック→メモ（200文字）→［保存］→［アプリを更新］。1リクエスト最大9トークン、1アプリ最大20トークン。操作は「Administrator」として記録される。トークンの権限はアプリ／レコード／フィールドのアクセス権より優先。スペース系・プラグイン系・アプリ作成・カスタマイズ変更・アクセス権評価には使えない。組織間アクセス制限が有効な環境ではシステム管理者のみ生成可</td></tr>
+<tr><td>セッション認証</td><td>ブラウザ上の <code>kintone.api()</code>。fetch を使う場合は <code>X-Requested-With: XMLHttpRequest</code>、POST/PUT/DELETE は CSRF トークン（<code>kintone.getRequestToken()</code>）が必要</td><td>ゲストユーザーはこの方式のみ</td></tr>
+<tr><td>OAuth 2.0</td><td><code>Authorization: Bearer {access_token}</code></td><td>下記参照。Confidential Client のみ</td></tr>
+<tr><td>Basic 認証の併用</td><td><code>Authorization: Basic Base64(ユーザー名:パスワード)</code></td><td>IP アドレス制限＋Basic 認証を設定した環境で必須。ゲストスペースには不要</td></tr>
+<tr><td>セキュアアクセスの併用</td><td>ホスト名 <code>{sub}.s.cybozu.com</code> ＋クライアント証明書</td><td>共通管理で「API 利用時の認証」を有効化すると他ユーザーの資格情報での利用が可能</td></tr>
+<tr><td>優先順位</td><td colspan="2">複数ヘッダーを同時送信した場合: パスワード ＞ APIトークン ＞ OAuth ＞ セッション</td></tr>
+</table></div>
+<h4>OAuth 2.0 の登録とトークン取得</h4>
+<ol class="steps">
+<li>cybozu.com 共通管理（共通管理者のみ）→［外部サービスとの連携］→［OAuthクライアントの追加］→クライアント名・ロゴ・リダイレクトエンドポイント・スコープを登録→クライアントID／シークレットと認可・トークンエンドポイントが発行される。</li>
+<li>認可エンドポイント: <code>https://{sub}.cybozu.com/oauth2/authorization?client_id=...&amp;redirect_uri=...&amp;state=...&amp;response_type=code&amp;scope=k:app_record:read</code>。ユーザーが同意すると認可コード（有効10分）が返る。</li>
+<li>トークンエンドポイント: <code>POST https://{sub}.cybozu.com/oauth2/token</code>（<code>Authorization: Basic Base64(client_id:client_secret)</code>、<code>grant_type=authorization_code&amp;code=...&amp;redirect_uri=...</code>）→ <code>access_token</code>（有効1時間）、<code>refresh_token</code>（無期限）。</li>
+<li>更新は <code>grant_type=refresh_token</code>。制限: OAuth クライアント最大20/環境、リフレッシュトークンは1クライアント1ユーザーあたり10個。</li>
+</ol>
+<p>kintone スコープ: <code>k:app_record:read</code>／<code>k:app_record:write</code>／<code>k:app_settings:read</code>／<code>k:app_settings:write</code>／<code>k:file:read</code>／<code>k:file:write</code>。PKCE（code_challenge）とパブリッククライアントは公式ページに記載がない<span class="badge b-unv">未確認</span>。</p>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/authentication/" target="_blank" rel="noopener">認証</a>、<a href="https://jp.kintone.help/k/ja/user/app_settings/api_token.html" target="_blank" rel="noopener">APIトークンの生成</a>、<a href="https://cybozu.dev/ja/common/docs/oauth-client/add-client/" target="_blank" rel="noopener">OAuth クライアントの追加</a>、<a href="https://cybozu.dev/ja/common/docs/oauth-client/scope-kintone/" target="_blank" rel="noopener">kintone のスコープ</a></p>
+
+<h3>4-3. REST API 全一覧<span class="badge b-official">公式</span></h3>
+<p>認証列: P＝パスワード、T＝APIトークン、S＝セッション、O＝OAuth。パスは <code>/k/v1/</code> 以下（ゲストスペースは <code>/k/guest/{id}/v1/</code> に同パス）。</p>
+<h4>(a) レコード</h4>
+<div class="tblwrap"><table>
+<tr><th>API</th><th>Method</th><th>パス</th><th>認証</th><th>必要権限</th><th>主要パラメータ・制限</th></tr>
+<tr><td>レコード1件取得</td><td>GET</td><td>record.json</td><td>P/T/S/O</td><td>閲覧</td><td>app, id</td></tr>
+<tr><td>レコード複数取得</td><td>GET</td><td>records.json</td><td>P/T/S/O</td><td>閲覧</td><td>app, fields, query, totalCount。limit 最大500（既定100）、offset 最大10,000、like 検索は10万件で打ち切り</td></tr>
+<tr><td>レコード1件登録</td><td>POST</td><td>record.json</td><td>P/T/S/O</td><td>追加＋フィールド編集</td><td>app, record。ステータス・作業者・計算・ルックアップ元は設定不可</td></tr>
+<tr><td>レコード複数登録</td><td>POST</td><td>records.json</td><td>P/T/S/O</td><td>追加</td><td>app, records[]。最大100件、1件失敗で全件キャンセル。作成者／更新者／日時の指定はアプリ管理権</td></tr>
+<tr><td>レコード1件更新</td><td>PUT</td><td>record.json</td><td>P/T/S/O</td><td>編集</td><td>app, id または updateKey（重複禁止フィールド）, revision（-1 で検証省略）, record。テーブルは全行指定、添付は既存 fileKey を含める</td></tr>
+<tr><td>レコード複数更新／UPSERT</td><td>PUT</td><td>records.json</td><td>P/T/S/O</td><td>編集（UPSERT は追加も）</td><td>records[]{id|updateKey, revision, record}, <code>upsert: true</code>（2025-01 正式）。最大100件</td></tr>
+<tr><td>レコード複数削除</td><td>DELETE</td><td>records.json</td><td>P/T/S/O</td><td>削除</td><td>app, ids[], revisions[]。最大100件</td></tr>
+<tr><td>カーソル作成／取得／削除</td><td>POST／GET／DELETE</td><td>records/cursor.json</td><td>P/T/S</td><td>閲覧</td><td>size 1〜500。有効カーソル最大10/ドメイン、有効期限は作成または最終取得から10分。next=false で自動削除</td></tr>
+<tr><td>コメント取得／投稿／削除</td><td>GET／POST／DELETE</td><td>record/comments.json／record/comment.json</td><td>P/T/S/O</td><td>閲覧</td><td>取得は1回10件（order, offset, limit）。投稿は text 65,535文字・mentions 10。APIトークン時は投稿者 Administrator、削除は投稿者本人のみ</td></tr>
+<tr><td>ステータス更新（1件／複数）</td><td>PUT</td><td>record/status.json／records/status.json</td><td>P/T/S/O</td><td>閲覧＋作業者</td><td>action（表示言語のアクション名）, assignee, revision。revision は +2 進む。複数は100件</td></tr>
+<tr><td>作業者更新</td><td>PUT</td><td>record/assignees.json</td><td>P/T/S/O</td><td>アプリ管理＋閲覧</td><td>assignees[]（最大100、空配列で解除）</td></tr>
+<tr><td>レコードのアクセス権評価</td><td>GET</td><td>records/acl/evaluate.json</td><td>P/S</td><td>—</td><td>ids[]（最大100）。APIトークン不可</td></tr>
+<tr><td>一括リクエスト</td><td>POST</td><td>bulkRequest.json</td><td>P/T/S</td><td>各 API の権限</td><td>requests[]{method, api, payload}。最大20リクエスト、1つ失敗で全ロールバック。対象＝レコード登録／更新／削除／ステータス更新／作業者更新。ゲストスペースをまたぐ混在不可</td></tr>
+</table></div>
+<h4>(b) ファイル</h4>
+<div class="tblwrap"><table>
+<tr><th>API</th><th>Method</th><th>パス</th><th>認証</th><th>制限</th></tr>
+<tr><td>アップロード</td><td>POST</td><td>file.json（multipart/form-data、フィールド名 <code>file</code>）</td><td>P/T/S/O</td><td>1リクエスト1ファイル、1GB。返却 fileKey は一時領域で、レコードに添付されなければ3日で削除（一時領域もディスク使用量に計上）。kintone.api() 経由不可</td></tr>
+<tr><td>ダウンロード</td><td>GET</td><td>file.json?fileKey=</td><td>P/T/S/O</td><td>レコード閲覧＋フィールド閲覧権</td></tr>
+</table></div>
+<h4>(c) アプリ設定（取得は運用環境と preview の両方、変更は原則 preview → deploy）</h4>
+<div class="tblwrap"><table>
+<tr><th>API</th><th>Method</th><th>パス</th><th>認証</th><th>権限・制限</th></tr>
+<tr><td>アプリ1件取得／複数取得</td><td>GET</td><td>app.json／apps.json</td><td>P/T/S/O ／ P/S/O</td><td>複数取得は ids／codes／spaceIds 各100、name 部分一致、limit 100。APIトークン不可</td></tr>
+<tr><td>アプリ作成（テスト環境）</td><td>POST</td><td>preview/app.json</td><td>P/S/O</td><td>アプリ作成権。name 64文字、space, thread。APIトークン不可</td></tr>
+<tr><td>運用環境へ反映／反映状況</td><td>POST／GET</td><td>preview/app/deploy.json</td><td>P/T/S/O</td><td>apps[]{app, revision} 最大300、revert。非同期、PROCESSING／SUCCESS／FAIL／CANCEL</td></tr>
+<tr><td>アプリ使用状況</td><td>GET</td><td>apps/statistics.json</td><td>P/S</td><td><span class="badge b-wide">ワイド</span> recordCount／fieldCount／dailyRequestCount（24時間の API 回数）／apiTokenCount／webhookCount（2026-02 追加）／storageUsage</td></tr>
+<tr><td>管理者用メモ 取得／変更</td><td>GET／PUT</td><td>app/adminNotes.json（変更は preview）</td><td>P/T/S</td><td>content 10,000文字（HTML 可）, includeInTemplateAndDuplicates</td></tr>
+<tr><td>フィールド 取得／追加／変更／削除</td><td>GET／POST／PUT／DELETE</td><td>app/form/fields.json（変更系は preview）</td><td>P/T/S/O</td><td>lang（ja/en/zh/user/default）。ステータス・作業者・カテゴリは追加不可。500個上限。2026-03 以降ルックアップ作成時の検索方式は「1文字・部分一致」既定</td></tr>
+<tr><td>レイアウト 取得／変更</td><td>GET／PUT</td><td>app/form/layout.json（変更は preview）</td><td>P/T/S/O</td><td>2026-02 からラベル・罫線の要素IDを返却</td></tr>
+<tr><td>一覧設定 取得／変更</td><td>GET／PUT</td><td>app/views.json（変更は preview）</td><td>P/T/S/O</td><td>type LIST／CALENDAR／CUSTOM（CUSTOM はシステム管理権）, fields, html, filterCond, sort</td></tr>
+<tr><td>グラフ設定 取得／変更</td><td>GET／PUT</td><td>app/reports.json（変更は preview）</td><td>P/T/S/O</td><td>chartType BAR／COLUMN／PIE／LINE／PIVOT_TABLE／TABLE／AREA／SPLINE／SPLINE_AREA。省略したグラフは削除</td></tr>
+<tr><td>一般設定 取得／変更</td><td>GET／PUT</td><td>app/settings.json（変更は preview）</td><td>P/T/S/O</td><td>name, description, icon, theme, titleField, enableThumbnails／enableBulkDeletion／enableComments／enableDuplicateRecord／enableInlineRecordEditing, numberPrecision, firstMonthOfFiscalYear</td></tr>
+<tr><td>プロセス管理設定 取得／変更</td><td>GET／PUT</td><td>app/status.json（変更は preview）</td><td>P/T/S/O</td><td>2025-06 正式。enable, states, actions</td></tr>
+<tr><td>アプリのプラグイン 一覧／追加</td><td>GET／POST</td><td>app/plugins.json／preview/app/plugins.json</td><td>P/T/S</td><td>ids[]。UI 上で利用許可されていないプラグインも追加できる</td></tr>
+<tr><td>JS/CSS カスタマイズ 取得／変更</td><td>GET／PUT</td><td>app/customize.json（変更は preview）</td><td>P/S/O</td><td>システム管理権＋アプリ管理権。scope ALL／ADMIN／NONE, desktop／mobile の js／css（URL／FILE）各30。APIトークン不可</td></tr>
+<tr><td>条件通知（アプリ／レコード／リマインダー） 取得／変更</td><td>GET／PUT</td><td>app/notifications/general.json／perRecord.json／reminder.json（変更は preview）</td><td>P/T/S/O</td><td>general: entity, recordAdded, recordEdited, commentAdded, statusChanged, fileImported, includeSubs, notifyToCommenter。perRecord: filterCond, title, targets。reminder: timing{code, daysLater, hoursLater|time}, targets, filterCond, title, timezone（10個/アプリ）</td></tr>
+<tr><td>アプリ／レコード／フィールドのアクセス権 取得／変更</td><td>GET／PUT</td><td>app/acl.json／record/acl.json／field/acl.json（preview も可、運用環境に直接 PUT 可）</td><td>P/T/S/O</td><td>app: entity（USER／GROUP／ORGANIZATION／CREATOR）, appEditable, recordViewable／Addable／Editable／Deletable／Importable／Exportable, includeSubs。record: filterCond, entities, viewable／editable／deletable。field: code, entities{accessibility READ／WRITE／NONE}</td></tr>
+<tr><td>アクション設定 取得／変更</td><td>GET／PUT</td><td>app/actions.json（変更は preview）</td><td>P/T/S/O</td><td>name, index, destApp, mappings, entities, filterCond（2025-07 追加）。100個</td></tr>
+<tr><td>アプリの所属スペース変更</td><td>POST</td><td>app/move.json</td><td>P/S</td><td>space（null で所属解除）。ゲストスペースは移動先に不可</td></tr>
+</table></div>
+<h4>(d) スペース・ゲスト（パスワード／セッション認証のみ）</h4>
+<div class="tblwrap"><table>
+<tr><th>API</th><th>Method</th><th>パス</th><th>権限・制限</th></tr>
+<tr><td>スペース取得／設定変更／削除</td><td>GET／PUT／DELETE</td><td>space.json</td><td>PUT は name, isPrivate, fixedMember, useMultiThread, show*系, permissions.createApp</td></tr>
+<tr><td>テンプレートからスペース作成</td><td>POST</td><td>template/space.json</td><td>id（テンプレート）, name, members[]（管理者1名以上）, isPrivate, isGuest, fixedMember</td></tr>
+<tr><td>本文更新</td><td>PUT</td><td>space/body.json</td><td>body（HTML）。マルチスレッドスペース</td></tr>
+<tr><td>メンバー取得／更新</td><td>GET／PUT</td><td>space/members.json</td><td>ゲスト・停止・削除ユーザーは含まれない。ゲストメンバー更新不可</td></tr>
+<tr><td>スペース使用状況</td><td>GET</td><td>spaces/statistics.json</td><td><span class="badge b-wide">ワイド</span> limit 100</td></tr>
+<tr><td>スレッド作成／更新／コメント投稿</td><td>POST／PUT／POST</td><td>space/thread.json／space/thread/comment.json</td><td>name 128、body 65,535（新UI 100,000）、mentions 10、files 5</td></tr>
+<tr><td>ゲストユーザー追加／削除</td><td>POST／DELETE</td><td>guests.json</td><td>kintone システム管理者。code（メール）, password, timezone, name, locale。招待メールは送信されない。削除は最大100</td></tr>
+<tr><td>ゲストスペースのゲストメンバー更新</td><td>PUT</td><td>/k/guest/{id}/v1/space/guests.json</td><td>スペース管理者</td></tr>
+</table></div>
+<h4>(e) プラグイン・API 情報・APIラボ</h4>
+<div class="tblwrap"><table>
+<tr><th>API</th><th>Method</th><th>パス</th><th>備考</th></tr>
+<tr><td>インストール済みプラグイン一覧／要インストール一覧／利用アプリ一覧</td><td>GET</td><td>plugins.json／plugins/required.json／plugin/apps.json</td><td>P/S。ids 100、limit 100（利用アプリは 500、共通管理者のみ）。2025-02 に description／isMarketPlugin／version 追加</td></tr>
+<tr><td>プラグイン読み込み／更新／削除</td><td>POST／PUT／DELETE</td><td>plugin.json</td><td>システム管理者。fileKey</td></tr>
+<tr><td>REST API 一覧／スキーマ取得</td><td>GET</td><td>apis.json／apis/{API_ID}.json</td><td>認証不要。JSON Schema draft v4</td></tr>
+<tr><td>APIラボ（先行提供）</td><td>GET／PUT／POST</td><td>app/categories.json／app/plugin/config.json／space.json（名前指定作成）／search.json（kintone 全体検索）</td><td>アップデートオプションで有効化、仕様変更の可能性あり</td></tr>
+</table></div>
+<p>「APIリクエスト数を取得する」専用 API は存在しない。ワイドコースの apps/statistics.json の dailyRequestCount が唯一の API 経由の手段で、それ以外はシステム管理→アプリ管理画面で確認する。<span class="badge b-unv">未確認</span>（専用 API の存在は確認できず）</p>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/rest-api/" target="_blank" rel="noopener">kintone REST API</a>（各詳細ページ）、<a href="https://cybozu.dev/ja/kintone/docs/rest-api/apps/get-apps-statistics/" target="_blank" rel="noopener">アプリの使用状況</a>、<a href="https://cybozu.dev/ja/kintone/docs/api-lab/rest-api/" target="_blank" rel="noopener">APIラボ</a></p>
+
+<h3>4-4. User API（cybozu.com 共通管理）<span class="badge b-official">公式</span></h3>
+<p>ベース URL <code>https://{sub}.cybozu.com/v1/</code>。認証は APIトークン（<code>Authorization: Bearer cy.s.api1...</code>、2025-04 から共通管理で発行、スコープ・有効期限付き）／パスワード／セッション／Basic／クライアント証明書。優先順位はトークン ＞ パスワード ＞ セッション。</p>
+<div class="tblwrap"><table>
+<tr><th>分類</th><th>エンドポイント</th></tr>
+<tr><td>ユーザー</td><td><code>users.json</code>（GET/POST/PUT/DELETE）、<code>users/codes.json</code>（ログイン名変更）、<code>user/organizations.json</code>（GET）／<code>userOrganizations.json</code>（PUT）、<code>user/groups.json</code>（GET/PUT）、<code>users/services.json</code>（利用サービス GET/PUT）</td></tr>
+<tr><td>組織</td><td><code>organizations.json</code>（CRUD）、<code>organizations/codes.json</code>、<code>organization/users.json</code></td></tr>
+<tr><td>グループ</td><td><code>groups.json</code>（CRUD）、<code>groups/codes.json</code>、<code>group/users.json</code>（GET/PUT）</td></tr>
+<tr><td>CSV</td><td><code>file.json</code>（POST）、<code>csv/result.json</code>（GET）、読み込み <code>csv/{user|userOrganizations|userGroups|userServices|organization|title|group}.json</code>（POST）、書き出し <code>csv/*.csv</code>（GET）</td></tr>
+</table></div>
+<p>役職（title）の JSON API はなく CSV のみ。監査ログ API は存在しない（監査ログは共通管理画面での閲覧・CSV ダウンロード・メール通知のみ）。User API の件数上限は概要ページに明記がない<span class="badge b-unv">未確認</span>。<span class="src"><a href="https://cybozu.dev/ja/common/docs/user-api/" target="_blank" rel="noopener">User API</a></span></p>
+
+<h3>4-5. クエリ構文と制限<span class="badge b-official">公式</span></h3>
+<ul>
+<li><b>演算子</b>: <code>= != &gt; &lt; &gt;= &lt;= in not in like not like is empty is not empty and or</code>。テーブル内・関連レコード内のフィールドは in／not in のみ。添付ファイルの is empty／is not empty は 2025-09 追加、文字列（複数行）の空欄判定は 2025-07 追加。</li>
+<li><b>関数</b>: <code>LOGINUSER() PRIMARY_ORGANIZATION() NOW() TODAY() YESTERDAY() TOMORROW() FROM_TODAY(n, DAYS|WEEKS|MONTHS|YEARS) THIS_WEEK() LAST_WEEK() NEXT_WEEK() THIS_MONTH() LAST_MONTH() NEXT_MONTH() THIS_YEAR() LAST_YEAR() NEXT_YEAR()</code>。</li>
+<li><b>語順</b>: 条件 → <code>order by</code> → <code>limit</code> → <code>offset</code>。<code>"</code> と <code>\</code> はエスケープ。</li>
+<li><b>大量取得の定石</b>: offset は10,000件が上限のため、カーソル API か <code>$id</code> 昇順＋<code>$id &gt; 最終ID</code> による分割取得を使う（rest-api-client の getAllRecordsWithCursor／getAllRecordsWithId が実装済み）。</li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/overview/query/" target="_blank" rel="noopener">クエリの書き方</a></p>
+
+<h3>4-6. Webhook<span class="badge b-official">公式</span></h3>
+<ol class="steps">
+<li>前提: cybozu.com 共通管理→［外部サービスとの連携］で Webhook 送信を許可しておく。</li>
+<li>［アプリを設定］→［設定］タブ→［カスタマイズ／サービス連携］→［Webhook］→［追加］。</li>
+<li>説明（64文字）、Webhook URL（HTTPS のみ、1,024文字）、通知する操作（レコード追加／編集／削除／コメント投稿／ステータス更新）を設定→有効化→［保存］→［アプリを更新］。</li>
+<li>実行ログは設定ごとに直近10件（成功／失敗、通知ID、操作種別、操作者、日時）。古いログは cybozu.com 共通管理の監査ログ。</li>
+</ol>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>仕様</th></tr>
+<tr><td>ペイロード type</td><td><code>ADD_RECORD</code>／<code>UPDATE_RECORD</code>／<code>UPDATE_STATUS</code>（id, app{id,name}, record〔REST 取得形式〕, recordTitle, url）、<code>DELETE_RECORD</code>（recordId, deletedBy, deletedAt）、<code>ADD_RECORD_COMMENT</code>（recordId, comment{id,text,createdAt,creator,mentions[]}, url）</td></tr>
+<tr><td>発火しない操作</td><td>Excel/CSV 読み込み、一括削除、REST API の複数件操作（records.json 等）</td></tr>
+<tr><td>制限</td><td>1アプリ最大10件、1ドメイン 60回/分（超過分は通知されない）、通知データ1MB 超は失敗</td></tr>
+<tr><td>再送・署名</td><td>再送仕様、シークレット／署名ヘッダー、送信元 IP、送信 HTTP ヘッダーはいずれも公式記載なし<span class="badge b-unv">未確認</span>。Power Automate 向け公式 Tips は「失敗時のリトライ・メール通知なし」と明記</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/user/app_settings/set_webhook/webhook.html" target="_blank" rel="noopener">Webhook の設定</a>、<a href="https://jp.kintone.help/k/ja/user/app_settings/set_webhook/webhook_notification.html" target="_blank" rel="noopener">通知内容</a>、<a href="https://cybozu.dev/ja/kintone/docs/overview/webhook/" target="_blank" rel="noopener">Webhook（cybozu.dev）</a></p>
+
+<h3>4-7. 連携パターン<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th style="width:16%">パターン</th><th>内容</th><th style="width:22%">前提・制約</th></tr>
+<tr><td>kintone → 外部 API（JS）</td><td><code>kintone.proxy(url, method, headers, data)</code> でブラウザから外部 API を呼ぶ（CORS 回避、応答本文10MB、バイナリ不可）。プラグイン化して <code>setProxyConfig</code>＋<code>plugin.app.proxy</code> で認証情報を秘匿するのが公式推奨。日次 API 上限のカウント外</td><td>スタンダード以上</td></tr>
+<tr><td>外部 → kintone（REST）</td><td>サーバー側から REST API を呼ぶ。SDK は @kintone/rest-api-client（JS/TS）、kintone-java-client（Java、MIT）、cli-kintone。Go（kintone-labs/go-kintone）は非サポート、Python（pykintone 等）・C#（kintoneDotNET）はサードパーティ</td><td>APIトークンまたは OAuth</td></tr>
+<tr><td>純正 連携コネクタ<span class="badge b-new">2026</span></td><td>2026-05-20 正式（β は 2025-08-08、基盤は BizteX Connect の OEM）。<b>手順</b>: サイボウズドットコム ストア→契約管理→［お試し］→［連携コネクタ］→メール登録→管理画面（ダッシュボード）→［新しいコネクタを追加］で認証情報（kintone、Microsoft 365 認証コネクタ等）→［新規シナリオ作成］→トリガー（kintone レコード追加／編集／削除／ステータス変更、Garoon 予定等）→アクション（レコード追加・更新、添付アップロード／ダウンロード、コメント投稿、Outlook 予定登録、Teams 投稿、Excel for the web、OneDrive、SharePoint 等）→フィールドマッピング→テスト→実行結果一覧で確認。ステップ（処理単位）課金。ゲストスペースも対応</td><td>スタンダード以上または Garoon クラウド版。無料 3,000ステップ/月、有償 10,000ステップ/本 ¥10,000/月（年 ¥120,000）。Microsoft 365 側の詳細アクション一覧は BizteX Connect ヘルプ参照<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>Power Automate 公式 kintone コネクタ<span class="badge b-vendor">MS公式</span></td><td>Publisher: Kintone、Premium。接続パラメータは「Kintone ドメイン」のみ（OAuth ログイン）。<b>アクション2</b>: AddRecord／UpdateRecord。<b>トリガー5</b>: レコード追加／更新／削除／コメント投稿／ステータス更新（Webhook 方式）。スロットリング 100 呼び出し/60秒/接続。<b>前提</b>: 共通管理→外部サービスとの連携→OAuth で Power Automate を有効化＋利用者設定、Webhook 送信許可</td><td>スタンダード以上。ゲストスペース不可、IP 制限下ではアクション不可、チェックボックス／複数選択／ユーザー選択／テーブル非対応、失敗時リトライなし。任意 API は HTTP アクション＋APIトークンで代替</td></tr>
+<tr><td>Slack（純正）</td><td>共通管理→外部連携→OAuth で Slack 有効→［アプリを設定］→［Slack 連携］→Add to Slack。プロセス管理で作業者になったときに DM 通知</td><td>スタンダード以上。5ワークスペース/アプリ。メールアドレス一致必須。組織間アクセス権を禁止した環境では不可</td></tr>
+<tr><td>Teams／LINE WORKS</td><td>純正機能なし。連携コネクタ（Teams 投稿）、Webhook＋Power Automate、サードパーティ製品で対応</td><td>—</td></tr>
+<tr><td>iPaaS 各社</td><td>Zapier（トリガー New Record、アクション Create／Update by ID／Update by Update Key／Update Status／Add Comment）、Make（Kintone Legacy: Watch Records、CRUD、Search、Make an API Call）、Workato・ASTERIA Warp・DataSpider・CData は kintone 公式連携カタログ掲載</td><td>Zapier／Make の公式提供有無と認証方式、Yoom は未確認<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>BI</td><td>Power BI: サイボウズ提供カスタムコネクタ（.mez）を Custom Connectors フォルダに配置、定期更新はオンプレミスデータゲートウェイ必須、0件アプリは変換エラー。Tableau／Looker は純正コネクタなし（CData 等）</td><td>—</td></tr>
+<tr><td>Dify／Copilot Studio／MCP</td><td>第6章（6-7〜6-8）参照</td><td>—</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/js-api/proxy/kintone-proxy/" target="_blank" rel="noopener">kintone.proxy</a>、<a href="https://www.cybozu.com/jp/service/option/connector.html" target="_blank" rel="noopener">連携コネクタ</a>、<a href="https://cybozu.dev/ja/kintone/sdk/connector/basics/connector-getting-started/" target="_blank" rel="noopener">連携コネクタ入門</a>、<a href="https://topics.cybozu.co.jp/news/2026/05/20-19409.html" target="_blank" rel="noopener">連携コネクタ正式提供</a>、<a href="https://learn.microsoft.com/ja-jp/connectors/kintone/" target="_blank" rel="noopener">Power Automate kintone コネクタ</a>、<a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/essentials-for-kintone-connector/" target="_blank" rel="noopener">kintone コネクタの要点</a>、<a href="https://jp.kintone.help/k/ja/app/oauth/slack_integration.html" target="_blank" rel="noopener">Slack 連携</a>、<a href="https://cybozu.dev/ja/kintone/sdk/power-bi-custom-connector-for-kintone/" target="_blank" rel="noopener">Power BI カスタムコネクタ</a></p>
+
+<h3>4-8. REST API のアップデート履歴（2025〜2026）<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>適用日</th><th>内容</th></tr>
+<tr><td>2025-01-12</td><td><code>PUT /k/v1/records.json</code> の UPSERT モードを APIラボから正式化</td></tr>
+<tr><td>2025-02-09</td><td><code>GET /k/v1/plugins.json</code> 正式化（ids 最大100、description 返却）</td></tr>
+<tr><td>2025-06-08</td><td>プロセス管理設定 取得／変更 API 正式リリース（4月に一度見送り）</td></tr>
+<tr><td>2025-07-13</td><td>アクション設定 API に実行条件（filterCond）。クエリで文字列（複数行）の is empty／is not empty</td></tr>
+<tr><td>2025-09-14</td><td>クエリで添付ファイルの is empty／is not empty（8月から延期）</td></tr>
+<tr><td>2026-02-08</td><td>レイアウト API にラベル・罫線の要素ID。apps/statistics.json に APIトークン数・Webhook 数</td></tr>
+<tr><td>2026-03-08</td><td>フィールド追加 API でルックアップ作成時の検索方式が「1文字・部分一致」既定に（パラメータ追加なし）</td></tr>
+<tr><td>2026-06-14 以降</td><td>APIラボ: kintone 全体検索 <code>POST /k/v1/search.json</code>、ルックアップ値の confirmed／recordId（JS 取得値）</td></tr>
+</table></div>
+<p>期間中に REST API の廃止は確認できない。</p>
+
+<h3>4-9. コード例</h3>
+<pre><code># curl: レコード取得（APIトークン）と登録
+curl -X GET 'https://sample.cybozu.com/k/v1/records.json?app=1&amp;query=Status%20in%20("未処理")%20order%20by%20$id%20asc%20limit%20500' \
+  -H 'X-Cybozu-API-Token: XXXX'
+curl -X POST 'https://sample.cybozu.com/k/v1/record.json' \
+  -H 'X-Cybozu-API-Token: XXXX' -H 'Content-Type: application/json' \
+  -d '{"app":1,"record":{"件名":{"value":"テスト"},"金額":{"value":"1000"}}}'</code></pre>
+<pre><code>// @kintone/rest-api-client: カーソルで全件取得（Node.js）
+import { KintoneRestAPIClient } from "@kintone/rest-api-client";
+const client = new KintoneRestAPIClient({
+  baseUrl: "https://sample.cybozu.com",
+  auth: { apiToken: process.env.KINTONE_API_TOKEN },   // guestSpaceId: 3 を付ければゲストスペース
+});
+const records = await client.record.getAllRecordsWithCursor({
+  app: "1", fields: ["$id", "件名"], query: 'Status in ("未処理")',
+});</code></pre>
+<pre><code># Python requests: ファイルアップロード → レコードに添付
+import requests
+base = "https://sample.cybozu.com/k/v1"; h = {"X-Cybozu-API-Token": "XXXX"}
+r = requests.post(f"{base}/file.json", headers=h, files={"file": open("a.pdf", "rb")})
+key = r.json()["fileKey"]            # 添付しなければ3日で削除される
+requests.post(f"{base}/record.json", headers={**h, "Content-Type": "application/json"},
+              json={"app": 1, "record": {"添付": {"value": [{"fileKey": key}]}}})</code></pre>
+<pre><code># OAuth 2.0: 認可コード → トークン → API 呼び出し
+1) ブラウザ: https://sample.cybozu.com/oauth2/authorization?client_id=ID&amp;redirect_uri=URI&amp;state=S&amp;response_type=code&amp;scope=k:app_record:read
+2) curl -X POST https://sample.cybozu.com/oauth2/token -H "Authorization: Basic base64(ID:SECRET)" \
+     -d "grant_type=authorization_code&amp;code=CODE&amp;redirect_uri=URI"
+   → access_token（1時間）／refresh_token（無期限）
+3) curl 'https://sample.cybozu.com/k/v1/records.json?app=1' -H "Authorization: Bearer ACCESS_TOKEN"</code></pre>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch5">
+<h2><span class="num">CHAPTER 5</span>管理観点 — 共通管理・システム管理・アプリ管理・セキュリティ・ガバナンス</h2>
+<div class="lead">kintone の管理は「cybozu.com 共通管理（ユーザー・認証・監査）」と「kintone システム管理（アプリ・スペース・プラグイン・AI）」の二層構造で、その下にアプリ管理者・スペース管理者がいる。2026年5月にはワイドコース向けに、複数ドメインを束ねる第三の層「複数ドメイン管理」が加わった。</div>
+
+<h3>5-1. 管理者の種類と入口<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>管理者</th><th>役割</th><th>設定場所・入口</th></tr>
+<tr><td>サイボウズドットコム ストア管理者</td><td>契約管理（発注・契約変更・解約）、IP アドレス制限、Basic 認証、ドメイン追加・変更</td><td>サイボウズドットコム ストア→「アカウント管理」「ドメイン管理」</td></tr>
+<tr><td>cybozu.com 共通管理者</td><td>最上位。ユーザー／組織の追加削除、監査ログ、ログインセキュリティ、OAuth・外部連携。<b>kintone システム管理権限を自動保有</b>。複数人登録が推奨</td><td><code>https://{sub}.cybozu.com/</code> → ［cybozu.com 共通管理］。左メニュー: 管理者の設定／ユーザー管理／SAML 認証／プロビジョニング／セキュリティ設定／システム管理／外部サービスとの連携／アップデートオプション／契約状況／ディスク容量／ドメインと IP アドレス／お問い合わせ</td></tr>
+<tr><td>組織の管理者</td><td>特定組織の情報変更・子組織追加・メンバー管理</td><td>「組織とユーザーの設定」の各組織</td></tr>
+<tr><td>kintone システム管理者</td><td>アプリ／スペース作成権限、テンプレート、プラグイン、全体 JS/CSS、AI 管理、ダッシュボード</td><td>kintone 画面上部の歯車→［kintone システム管理］。「アクセス権」で「システムの管理」を許可されたユーザー</td></tr>
+<tr><td>アプリ管理者</td><td>個別アプリのフォーム／プロセス／通知／アクセス権</td><td>各アプリ→［アプリの設定］→［アプリのアクセス権］で「アプリ管理」を許可</td></tr>
+<tr><td>スペース管理者</td><td>メンバー管理、公開範囲、スレッド設定</td><td>［スペースを設定］→［参加メンバー］タブ</td></tr>
+<tr><td>複数ドメイン管理者<span class="badge b-new">2026</span></td><td>管理ドメインから連携先ドメインのユーザー・ログインセキュリティを管理</td><td><code>https://{管理ドメイン}.cybozu.com/domains/</code>。管理ドメインの共通管理者かつ連携先で統合済みのユーザー</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/admin/permission_admin/admin_type.html" target="_blank" rel="noopener">管理者の種類</a>、<a href="https://jp.kintone.help/general/ja/admin/administration_screen.html" target="_blank" rel="noopener">共通管理画面</a>、<a href="https://jp.kintone.help/k/ja/admin/manage_system/systemsettings.html" target="_blank" rel="noopener">kintone システム管理</a>。旧 jp.cybozu.help のURLは jp.kintone.help へリダイレクトされる</p>
+
+<h3>5-2. cybozu.com 共通管理の全機能と手順<span class="badge b-official">公式</span></h3>
+<h4>(a) ユーザー・組織</h4>
+<div class="tblwrap"><table>
+<tr><th>機能</th><th>手順</th><th>補足</th></tr>
+<tr><td>ユーザー追加</td><td>共通管理→［組織/ユーザー］→組織を選択→［ユーザーの追加］→情報入力→［ユーザーを追加］→ログイン情報メール送信の要否</td><td>パスワードは自動生成（既定）または手動。2025-05 に画面刷新（メールアドレスをログイン名に自動入力）</td></tr>
+<tr><td>CSV 一括登録</td><td>［ファイルからの読み込み］→項目「ユーザー」→ファイル選択→先頭行スキップ／文字コード／区切り文字→プレビュー（先頭5行）→読み込み</td><td>パスワード案内メールは送信されない。API でも同等（4-4）</td></tr>
+<tr><td>使用停止</td><td>対象ユーザー→［変更する］→使用状態「停止中」→［ユーザー情報を変更］</td><td>停止ユーザーは契約ユーザー数に数えない。ログイン不可、クライアント証明書無効化、データは保持。退職者処理の第一段階</td></tr>
+<tr><td>削除</td><td>［変更する］→［ユーザーアカウントを削除］（一括削除可）</td><td>復旧不可。コメント・作成アプリ・レコードは保持されるがピープルは閲覧不可。唯一のアプリ管理者／スペース管理者を削除すると管理不能になるため事前に交代する</td></tr>
+<tr><td>利用サービス（ライセンス割当）</td><td>ユーザー単位またはサービス単位で利用サービスを設定</td><td>契約数超過時はエラー</td></tr>
+<tr><td>組織／役職／グループ</td><td>組織（階層・所属・事前設定）、役職、グループ（静的＝Garoon/kintone 共通、動的＝kintone のみ・条件抽出）</td><td>動的グループの条件項目の詳細は未取得<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>組織間のアクセス権</td><td>［組織間のアクセス権］→「組織間のアクセスを禁止する」→保存</td><td>最上位組織が異なるユーザー同士のプロフィール閲覧を禁止（kintone のみ、API 経由も不可、共通管理者は例外）。有効化すると Slack 連携不可。2026-02 から AI は利用可</td></tr>
+<tr><td>SCIM プロビジョニング</td><td>共通管理→［プロビジョニング］で API トークン発行（有効期間・概要）→IdP にトークンと SCIM エンドポイントを登録→反映を有効化</td><td>対応 IdP: Okta／Microsoft Entra ID。同期項目: ログイン名／表示名／姓／名／メール／利用サービス（組織・役職・グループは対象外、Entra は利用サービス非対応）</td></tr>
+</table></div>
+<h4>(b) ログインセキュリティ（共通管理→［ログイン］）</h4>
+<div class="tblwrap"><table>
+<tr><th>機能</th><th>設定内容・手順</th></tr>
+<tr><td>パスワードポリシー</td><td>ユーザー／管理者それぞれに最小文字数、複雑さ、ログイン名と同一の可否、過去パスワード禁止、有効期間（無期限可）</td></tr>
+<tr><td>ログイン失敗ロック</td><td>失敗回数上限とロック解除時間（「解除しない」＝管理者のパスワード変更で解除）。2要素認証コードの誤入力も失敗にカウント</td></tr>
+<tr><td>2要素認証</td><td>「許可」「必須」「無効」。認証アプリの確認コード方式。有効ユーザーは REST API のパスワード認証不可（APIトークンへ）。ゲスト非対応</td></tr>
+<tr><td>SAML 認証（SSO）</td><td>［ログイン］→「SAML 認証を有効にする」→IdP の SSO エンドポイント URL（HTTP-Redirect）→ログアウト後の遷移 URL→証明書（X.509、RSA/DSA、SHA-1/SHA-256）→保存。<b>必須化時の注意</b>: セキュアアクセス・Cybozu Desktop 2 が使えない、パスワード認証 API は共通管理者のみ、回避 URL <code>https://{sub}.cybozu.com/login?saml=off</code></td></tr>
+<tr><td>Entra ID との SAML 手順</td><td>Entra のエンタープライズアプリケーションで「Cybozu (cybozu.com)」を追加→識別子 <code>https://{sub}.cybozu.com</code>、応答 URL <code>https://{sub}.cybozu.com/saml/acs</code>、サインオン URL 同じ→証明書（Base64）をダウンロード→cybozu.com 側の SSO エンドポイントに Entra のログイン URL、ログアウト後 URL に <code>https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0</code>、証明書をアップロード。UPN ＝ cybozu.com ログイン名にする</td></tr>
+<tr><td>Okta との SAML 手順</td><td>Applications→Add Application→「Cybozu」→Domain Name に <code>https://{sub}.cybozu.com</code>→Sign On タブ「View Setup Instructions」で Login URL／Logout URL／証明書を取得→Assignments→cybozu.com 側に入力。Google Workspace 手順も公式 Tips あり</td></tr>
+<tr><td>IP アドレス制限</td><td>ストア→［ドメイン管理］→［セキュリティと認証］→［IPアドレス制限］の［変更］→「一部許可」→IPv4／CIDR 入力（メモ100字）→保存。CSV 一括は10MB・2,900行・Shift-JIS・CRLF。共通管理の「アクセス制限」からストアへ遷移</td></tr>
+<tr><td>Basic 認証</td><td>IP アドレス制限が前提。同画面の Basic 認証［変更］→ユーザー名（127字）／パスワード（5〜64字）。ヘルプは「セキュリティレベルは低い」と明記</td></tr>
+<tr><td>セキュアアクセス（クライアント証明書）</td><td>有料オプション（250円/ユーザー/月）。①利用サービスでユーザーに許可 ②共通管理［発行とダウンロード］でユーザー選択・有効期限（既定1年、最大3年、延長不可）→発行 ③ZIP（証明書＋パスワード）を端末にインストール ④IP アドレス制限を必ず設定。接続 URL は <code>https://{sub}.s.cybozu.com/</code>。端末紛失時の無効化・ダウンロード禁止設定あり。契約終了後30日で無効化</td></tr>
+</table></div>
+<h4>(c) 監査ログ</h4>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>共通管理側のカテゴリ</td><td>システム管理／ログインとパスワードリセット／ユーザー／プロビジョニング／組織／グループ／役職／利用サービス／セキュアアクセス／2要素認証／データ移行／組織の事前設定／連携サービス。ログイン系アクション例: login／login API／login (SAML)／login (session-less)／logout／reset password</td></tr>
+<tr><td>kintone 側のカテゴリ</td><td>アプリの設定／レコード操作／ポータル／ピープル／メッセージ／スペース／システム管理／<b>kintone AI</b>／ゲストスペース／ユーザー招待／API 操作。例: App create／update／delete／restore／change deployed、Record delete／bulk delete／import／export／file download／Webhook notify</td></tr>
+<tr><td>表示項目</td><td>レベル（重要／情報）、サービス、ユーザー（自動実行は nobody）、モジュール、アクション、結果（SUCCESS／FAILED／VALIDATION ERROR）、補足。接続元 IP は kintone 側ログの説明で言及（一括削除等は 127.0.0.1）</td></tr>
+<tr><td>保存期間</td><td>6週間〜10年（初期値3年）。共通管理→［監査ログ］→［設定］で変更</td></tr>
+<tr><td>閲覧・出力</td><td>6週間未満は画面閲覧＋CSV（UTF-8、上限10万件）。6週間以上前は「6週間以上前のログのダウンロード」で年指定→ZIP。メール通知は重要／情報レベルごとに宛先最大15件</td></tr>
+<tr><td>外部連携</td><td>Syslog／SIEM への自動転送機能、監査ログ API は公式に存在しない<span class="badge b-unv">未確認</span>（ダウンロードした CSV を取り込む運用になる）</td></tr>
+</table></div>
+<h4>(d) その他</h4>
+<ul>
+<li><b>ドメイン名変更</b>: ストア→［ドメイン管理］→［ドメイン名の変更］。3〜32文字、旧 URL は使えなくなり、モバイルアプリ・SAML・SCIM・API 連携の再設定が必要。</li>
+<li><b>外部サービスとの連携</b>: OAuth（Power Automate 等の連携許可・利用者設定）、OAuth クライアント追加、User API トークン（スコープ）、クリックジャッキング保護、リファラー、Webhook 送信制御。</li>
+<li><b>契約・支払い</b>: ［契約状況］でユーザー数と ディスク使用量（反映まで最長9時間）。月額は自動更新で減員随時可、年額は自動解約・期間中は追加のみ（残月数按分）。支払いはクレジットカードまたはマネーフォワード掛け払い。解約はストア→契約管理→サービスの解約。契約終了翌日から30日後にデータ消去。</li>
+<li><b>アップデートオプション</b>: 一部の新機能を期限付きで有効／無効化。期限後は自動で有効。<b>ローカライズ</b>: システムのタイムゾーン・言語の初期値。</li>
+<li><b>モバイル</b>: kintone システム管理→［スマートフォンでの表示］でモバイル版／PC 版の切替許可。MDM・AppConfig 対応の公式記載は確認できない<span class="badge b-unv">未確認</span>。</li>
+<li><b>サポート</b>: 共通管理者のみ［お問い合わせ］から管理者向けサポートポータルへ。</li>
+</ul>
+<p class="src">出典: <a href="https://jp.kintone.help/general/ja/admin/list_useradmin/list_user/add_user.html" target="_blank" rel="noopener">ユーザーの追加</a>、<a href="https://jp.kintone.help/general/ja/admin/list_useradmin/list_user/stop_user.html" target="_blank" rel="noopener">使用停止</a>、<a href="https://jp.kintone.help/general/ja/admin/scim.html" target="_blank" rel="noopener">SCIM</a>、<a href="https://jp.kintone.help/general/ja/admin/list_saml/saml_settings.html" target="_blank" rel="noopener">SAML 認証</a>、<a href="https://cybozu.dev/ja/common/tips/authentication/azure-active-directory-single-sign-on-cybozu-com/" target="_blank" rel="noopener">Entra ID SSO 手順</a>、<a href="https://cybozu.dev/ja/common/tips/authentication/okta-using-saml-authentication/" target="_blank" rel="noopener">Okta 手順</a>、<a href="https://jp.kintone.help/general/ja/admin/list_security/list_login/2fa.html" target="_blank" rel="noopener">2要素認証</a>、<a href="https://jp.kintone.help/general/ja/admin/list_security/list_access/ip_restrictions/enable_ip.html" target="_blank" rel="noopener">IP アドレス制限</a>、<a href="https://jp.kintone.help/general/ja/admin/list_security/list_access/secureaccess/secureaccess.html" target="_blank" rel="noopener">セキュアアクセス</a>、<a href="https://jp.kintone.help/general/ja/admin/list_systemadmin/list_audit.html" target="_blank" rel="noopener">監査ログ</a>、<a href="https://jp.kintone.help/k/ja/admin/audit_logs.html" target="_blank" rel="noopener">kintone の監査ログ</a>、<a href="https://jp.kintone.help/general/ja/admin/domain.html" target="_blank" rel="noopener">ドメイン名変更</a>、<a href="https://cybozu.co.jp/products/license/cloud/" target="_blank" rel="noopener">ライセンス</a></p>
+
+<h3>5-3. 複数ドメイン管理サービス<span class="badge b-official">公式</span><span class="badge b-wide">ワイド</span><span class="badge b-new">2026</span></h3>
+<ul>
+<li><b>提供開始</b>: 2026-05-11。部門・グループ会社ごとに複数の cybozu.com ドメインで運用する大規模組織向け。料金は「サイボウズにお問い合わせ」で、追加費用の有無は未公表<span class="badge b-unv">未確認</span>。</li>
+<li><b>仕組み</b>: 管理専用のサブドメイン「管理ドメイン」（kintone 等のサービスは利用不可）に各ドメインを連携し、「複数ドメイン管理者」だけが操作する。</li>
+<li><b>機能</b>: 連携先ドメイン一覧／ユーザーの確認・追加・削除・統合・使用状態（使用中／停止中、2026-06）・利用ドメイン指定／ユーザーごとの登録ドメイン一覧（2026-08）／連携先のログインセキュリティ設定（SAML・2要素認証等）の確認・変更。「複数ドメイン管理でのみログイン設定をする」を有効にすると各ドメインの共通管理では変更不可。</li>
+<li><b>制限</b>: 連携後は連携先ドメインの共通管理でユーザー追加・削除・ログイン名変更ができなくなる（ログイン名以外のプロフィールは各ドメインで設定）。</li>
+</ul>
+<ol class="steps">
+<li>（連携先ドメインの共通管理者）cybozu.com 共通管理→［複数ドメイン管理］→［ドメイン連携トークンを生成］→［トークンを生成する］→コピー（画面を閉じると再表示不可）。</li>
+<li>（管理ドメインの複数ドメイン管理者）複数ドメイン管理→［ドメイン管理］→［連携するドメインを追加］→ドメイン・ドメイン ID・トークンを入力→［連携する］。</li>
+<li>［ユーザー一覧］で各ドメインのユーザーを確認・統合・使用状態変更。［ログインのセキュリティ設定］で連携先の設定を一元化。解除は「ドメインの連携を解除する」。</li>
+</ol>
+<p class="src">出典: <a href="https://topics.cybozu.co.jp/news/2026/05/11-19407.html" target="_blank" rel="noopener">プレスリリース 2026-05-11</a>、<a href="https://jp.kintone.help/general/ja/multidomains/multidomains_feature" target="_blank" rel="noopener">複数ドメイン管理の機能</a>、<a href="https://jp.kintone.help/general/ja/multidomains/multidomains_sync/multidomains_sync_step" target="_blank" rel="noopener">ドメインの連携手順</a></p>
+
+<h3>5-4. kintone システム管理の全機能<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th style="width:18%">機能</th><th>内容・手順</th></tr>
+<tr><td>アプリ管理</td><td>ライセンス使用状況（アプリ数、API リクエスト上限／使用中、カスタマイズ済みアプリ数）、アプリ一覧、削除、CSV ダウンロード（共通管理者）。2026-02 に APIトークン数・Webhook 数列、2026-04 にアクセス可能ユーザー数・参照アプリ数、2026-07 に「最終更新1年以上前」「管理者2人以下」の絞り込み、<b>2026-09 に11列追加で全列絞り込み可</b>（ID／アプリグループ／フィールド数／1日の API リクエスト数／APIトークン数／Webhook 数／添付ファイル／アクセス可能なゲスト数／作成者／作成日時／設定の最終更新者）。API カウントは 9:00 JST リセット</td></tr>
+<tr><td>アプリ／スペースの復旧</td><td>システム管理→［アプリ／スペースの復旧］→アプリ ID 入力→復旧。削除から14日以内、共通管理者のみ。アプリコード・Slack 連携・アプリアクションは復旧されない。ライセンス超過時・公開前削除は不可</td></tr>
+<tr><td>アクセス権（kintone 全体）</td><td>項目: システムの管理／アプリの作成／アプリの管理／アプリグループの管理（閲覧のみ）／アプリグループの管理／スペースの作成／ゲストスペースの作成。手順: ［アクセス権］→［追加する］→ユーザー／組織／グループ→許可にチェック→優先順位をドラッグ→［保存］。既定行は Everyone。アプリ作成には「アプリの管理」も必須、ゲストスペース作成には「スペースの作成」も必須。下位組織への継承可。2025-03 から「アプリ管理ユーザーの制限」、2026-03 から Everyone へのアプリ管理権限付与を禁止（アプリの共通設定）、2026-05 から Everyone へのファイル書き出し権限付与を禁止</td></tr>
+<tr><td>アプリテンプレート／ガイドライン登録</td><td>テンプレートの書き出し・読み込み（3-1）。ガイドライン登録はアプリ設定レビューAI 用（6-2）</td></tr>
+<tr><td>スペース管理</td><td>利用状況、参加・退会・削除・復旧、スペーステンプレート、スレッドアクション</td></tr>
+<tr><td>ゲストユーザー管理</td><td>一覧、ステータス／パスワード変更、削除、ライセンス確認、CSV。ゲストには SAML／2要素認証／セキュアアクセス／IP 制限／Basic 認証／ロックアウトが適用されず、パスワードポリシーとセッション有効期間は適用。ゲスト自身による二段階認証は利用可</td></tr>
+<tr><td>プラグイン</td><td>［プラグイン］→［読み込む］（zip、100MB）またはプラグインストアから［インストール］（自動更新）。ごみ箱アイコンでアンインストール。「利用許可の設定」で全アプリ／指定アプリ・スペースに限定。ライト不可</td></tr>
+<tr><td>JavaScript / CSS でカスタマイズ（全体）</td><td>適用範囲（すべて／システム管理者だけ／適用しない）、各30ファイル。ゲスト非適用。トラブル時の無効化手順（全体／アプリ単位）あり。アプリ単位の JS 利用を組織的に禁止する専用スイッチは確認できず、「アプリの管理」権限で統制する<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>利用する機能の選択</td><td>通知のメール送信（利用可否／既定受信範囲／HTML・テキスト／REST API 通知）、性能ダッシュボード（ワイド）、利用状況ダッシュボード（スタンダード・ワイド）など</td></tr>
+<tr><td>ポータル管理</td><td>2枚目以降のポータル、並び順、既定ポータル、お知らせ掲示板（3-1）</td></tr>
+<tr><td>ユーザーのアクセス状況</td><td>最終アクセス日・過去30日のアクセス日数、CSV（BOM 付き UTF-8）、共通管理者のみ</td></tr>
+<tr><td>利用状況ダッシュボード</td><td>ユーザー数・操作回数の時系列（2025-12）、過去13か月・週／月切替（2026-02）、AI 利用者数（2026-06）、組織別表示（2026-08）</td></tr>
+<tr><td>性能ダッシュボード<span class="badge b-wide">ワイド</span></td><td>アプリ・環境全体の性能監視、実行待ち処理状況（2025-11）、プッシュ通知メトリクス（2025-12）</td></tr>
+<tr><td>アプリ分析<span class="badge b-wide">ワイド</span></td><td>組織別のアプリ保持状況、権限設定分析、特徴分析、相関図、ルール違反検知・通知（2026-07）</td></tr>
+<tr><td>kintone AI</td><td>AI 機能の有効化・クレジット確認・アプリ設定レビュー（第6章）</td></tr>
+<tr><td>ヘッダー色／メール通知／スマートフォンでの表示／アプリグループ</td><td>各設定画面</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/admin/app_admin/manage_app.html" target="_blank" rel="noopener">アプリ管理</a>、<a href="https://jp.kintone.help/k/ja/admin/app_admin/restore_app.html" target="_blank" rel="noopener">アプリの復旧</a>、<a href="https://jp.kintone.help/k/ja/admin/permission_admin/permissions/set_permissions.html" target="_blank" rel="noopener">アクセス権の設定</a>、<a href="https://jp.kintone.help/k/ja/guest/manage/guest_login_security" target="_blank" rel="noopener">ゲストのログインセキュリティ</a>、<a href="https://jp.kintone.help/k/ja/admin/add_plugin/restrict_plugin_use.html" target="_blank" rel="noopener">プラグインの利用許可</a>、<a href="https://jp.kintone.help/k/ja/admin/user_monitoring.html" target="_blank" rel="noopener">ユーザーのアクセス状況</a>、<a href="https://kintone.cybozu.co.jp/feature/administration/" target="_blank" rel="noopener">管理・ガバナンス機能</a></p>
+
+<h3>5-5. アプリ管理者の機能<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>機能</th><th>内容</th></tr>
+<tr><td>アプリのアクセス権</td><td>［アプリを設定］→［設定］タブ→［アクセス権］→［アプリ］。権限: レコード閲覧／追加／編集／削除／ファイル読み込み／ファイル書き出し／アプリ管理。既定は作成者のみ管理・読み込み・書き出し可。上の行が優先。共通管理者は常にアプリ管理権限を持つ</td></tr>
+<tr><td>レコードのアクセス権</td><td>条件（すべて／いずれか）＋ユーザー／組織／グループ＋閲覧／編集／削除。添付のダウンロードは閲覧権限で可</td></tr>
+<tr><td>フィールドのアクセス権</td><td>フィールドごとに閲覧／編集。ラベル・スペース・罫線・レコード番号・テーブル内は設定不可</td></tr>
+<tr><td>アプリ設定変更の履歴<span class="badge b-new">2026</span></td><td>日時・ユーザー・変更画面を最大1,000行（2026-02 に 50行で開始、2026-04 に拡張）</td></tr>
+<tr><td>レコードの変更履歴</td><td>バージョン単位で記録し「このバージョンに戻す」で復元（プロセス管理ステータスは戻らない）。無効化可。保持数の公式記載なし<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>レコード削除</td><td>削除レコードの復旧機能（ごみ箱）はない。事前の CSV 書き出しとレコード削除権限の制限で対策する。一括削除の可否はアプリ設定で制御</td></tr>
+<tr><td>管理者用メモ</td><td>アプリ管理権限者のみ作成・閲覧。テンプレート・複製への引き継ぎ可。アプリ設定レビューAI の参照対象</td></tr>
+<tr><td>整理</td><td>お気に入り（ピン、ユーザーごと）、スペースへの配置、アプリグループ、ブックマーク。公開済みアプリを「非公開」に戻す機能は確認できず（アクセス権で管理者のみに絞る）<span class="badge b-unv">未確認</span></td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/app/rights/app_rights.html" target="_blank" rel="noopener">アプリのアクセス権</a>、<a href="https://jp.kintone.help/k/ja/app/rights/record_rights.html" target="_blank" rel="noopener">レコードのアクセス権</a>、<a href="https://jp.kintone.help/k/ja/app/history/whatshistory.html" target="_blank" rel="noopener">変更履歴</a>、<a href="https://jp.kintone.help/k/ja/app/setup/followup/notes_for_app_administrators" target="_blank" rel="noopener">管理者用メモ</a></p>
+
+<h3>5-6. 開発／本番分離・バックアップ<span class="badge b-official">公式</span></h3>
+<ul>
+<li><b>環境分離</b>: 公式ガイド（kintone SIGNPOST）は2方式を示す。①同一ドメイン内に非公開の「開発スペース」を置く（安価だが、ポータル・全体カスタマイズ・同一 ID プラグインの更新は分離できない）。②別ドメイン（完全分離、ライセンス費と連携設定は別契約）。リリース手段はアプリの再利用／スペース変更／テンプレート／手動／デプロイツール（cli-kintone、REST の deploy API）。</li>
+<li><b>アプリ移行</b>: テンプレート zip（複数アプリ可）。JS/CSS は「すべてのユーザーに適用」以外含まれず、システム管理者以外はカスタマイズ入りテンプレートを読み込めない（3-1）。</li>
+<li><b>バックアップ</b>: 公式には「ファイルに書き出す」でアプリごとにレコード CSV を手動退避し、CSV 読み込みで復旧する。全アプリ一括の機能はない。基盤側は毎日バックアップされるが利用者が個別復元を依頼する手段の記載はない。自動化はサードパーティ製品の領域。</li>
+</ul>
+<p class="src">出典: <a href="https://kintone.cybozu.co.jp/kintone-signpost/guide/development_environment.html" target="_blank" rel="noopener">開発環境の構築（SIGNPOST）</a>、<a href="https://jp.kintone.help/k/ja/admin/backup_restore/backup.html" target="_blank" rel="noopener">バックアップ</a></p>
+
+<h3>5-7. セキュリティ・コンプライアンス<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>認証取得</td><td>ISMAP（C21-0016-2）、ISO/IEC 27001:2022（IS 577142）、ISO/IEC 27017:2015（CLOUD 715091）。SOC 2 は海外向け kintone.com のみ。ISO/IEC 27018・SOC 1 は記載なし<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>データ所在</td><td>国内2 DC（東日本運用・西日本冗長）。kintone AI の処理は AWS（処理地 米国）。海外リージョン選択は提供なし</td></tr>
+<tr><td>暗号化・鍵</td><td>通信 TLS 1.2/1.3、保存は dm-crypt（AES-XTS 512bit）。鍵はサイボウズ管理、BYOK 非提供</td></tr>
+<tr><td>可用性</td><td>SLO 99.99%（目標値、返金規定の記載なし<span class="badge b-unv">未確認</span>）、稼働実績を公開、障害は1時間以内に告知</td></tr>
+<tr><td>脆弱性対応</td><td>脆弱性報奨金制度、Cy-SIRT、脆弱性情報ハンドリングポリシー、第三者セキュリティ監査結果を毎年公開（2013〜）。捜査機関への開示ポリシーと透明性レポートあり</td></tr>
+<tr><td>AI のデータ取り扱い</td><td>入力データはモデル学習に使わない、他ドメインの処理に使わない、AI 処理に必要な範囲でのみ AI 基盤へ送信。基盤 Amazon Bedrock、モデル Anthropic Claude（変更の可能性を明記）。保存期間の記載なし<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>評価資料</td><td>セキュリティチェックシート（2026-06-03 版 PDF）、Assured 経由の評価情報提供、契約約款、クラウドデータポリシー。サブプロセッサ一覧・GDPR 対応文書・削除証明書の発行は確認できず<span class="badge b-unv">未確認</span></td></tr>
+</table></div>
+<p class="src">出典: <a href="https://kintone.cybozu.co.jp/security/" target="_blank" rel="noopener">kintone セキュリティ</a>、<a href="https://www.cybozu.com/jp/productsecurity/" target="_blank" rel="noopener">製品セキュリティ</a>、<a href="https://www.cybozu.com/jp/infrastructure/slo.html" target="_blank" rel="noopener">SLO</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_security" target="_blank" rel="noopener">kintone AI のセキュリティ</a>、<a href="https://cybozu.co.jp/privacy/cloud-data-policy/" target="_blank" rel="noopener">クラウドデータポリシー</a></p>
+
+<h3>5-8. ガバナンス運用の公式資料<span class="badge b-official">公式</span></h3>
+<ul>
+<li><b>kintone の歩き方「管理者の設定方法」</b>: 5種の管理者を1人に集中させず職務で分散する、情報システム部門に kintone 担当を置いてユーザー・組織管理と全体方針を担う、部門リーダーにカスタマイズ・スペース運用を委譲する、管理者用メモで設計意図を記録する、という構成。<span class="src"><a href="https://kintone.cybozu.co.jp/support/arukikata/pages/05-04_2.html" target="_blank" rel="noopener">歩き方 05-04</a></span></li>
+<li><b>kintone SIGNPOST「アプリ運用ルール策定ガイド 基本機能編（第3版・2025-12）」</b>: 命名規則、アプリ乱立対策、管理者設定、退職者処理、ゲスト、カスタマイズ統制をスライド20枚で提示。拡張機能編もあり。具体的な推奨値は画像スライドのため本調査では未抽出<span class="badge b-unv">未確認</span>。<span class="src"><a href="https://kintone.cybozu.co.jp/kintone-signpost/guide/operation_rules_basic.html" target="_blank" rel="noopener">SIGNPOST 運用ルール</a></span></li>
+<li><b>ガバナンス機能ページ</b>: SCIM 同期、User API、組織の事前設定、アプリ棚卸し、アプリテンプレート、アプリ分析（ワイド）、ルール違反検知、アプリ設定レビューAI を「ガバナンス機能」として整理。<span class="src"><a href="https://kintone.cybozu.co.jp/feature/administration/" target="_blank" rel="noopener">管理機能</a></span></li>
+<li><b>退職者処理の公式手順</b>: 使用停止（データ保持・ライセンス解放）→唯一のアプリ／スペース管理者になっていないか確認し交代→削除。</li>
+</ul>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch6">
+<h2><span class="num">CHAPTER 6</span>AI観点 — kintone AI 正式版・MCPサーバー・生成AI併用開発</h2>
+<div class="lead">kintone の AI は「利用者向けの kintone AI（製品内蔵、2026-06 正式）」と「開発者向けの MCP・ドキュメント整備（cybozu.dev）」の二本立てである。前者はクレジット制でアクセス権を尊重し、後者は OSS として公開されている。kintone AI を外部から呼び出す公開 API は現時点で存在しない。</div>
+
+<h3>6-1. kintone AI の全体像とクレジット制<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>正式提供日</td><td>2026-06-14（β「kintone AIラボ」は 2025-04-15 開始）。AIラボの既存設定は自動引き継ぎ</td></tr>
+<tr><td>対象</td><td><span class="badge b-std">スタンダード</span><span class="badge b-wide">ワイド</span> ＋アカデミック／ガバメント／チーム応援ライセンス／試用期間。ライトコースと開発者ライセンスは非対応。申込不要</td></tr>
+<tr><td>利用 LLM・基盤</td><td>Amazon Bedrock 上の Anthropic Claude（将来変更の可能性を明記）。インフラは AWS Japan、処理地は米国</td></tr>
+<tr><td>月間クレジット</td><td>ワイド: 契約ユーザー数 × 1,000／スタンダード: × 500／チーム応援: 500／試用: 500。ドメイン単位で全ユーザー共有、月初リセット、繰り越しなし。上限到達で当月は利用不可</td></tr>
+<tr><td>消費量（1回）</td><td>検索AI 10／レコード一覧分析AI 10／スレッド要約AI 10／AIアプリ検索 10／アプリ作成AI 1／プロセス管理設定AI 1／アプリ設定レビューAI 1。レコード音声入力AI は未公表<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>確認・通知</td><td>kintone システム管理→［AI］→「AIクレジットの使用状況」。使用率 70／80／90% と上限到達時にポータルへバナー。利用状況ダッシュボードに AI 利用者数</td></tr>
+<tr><td>有償追加</td><td>2026年秋頃提供予定。価格・購入単位は未公表<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>有効化手順</td><td>設定アイコン→kintone システム管理→［AI］→［kintone AI管理］→「kintone AIを有効にする」→「AI機能一覧」で機能ごとに「有効にする」→保存。親のチェックを外すと全機能無効</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://topics.cybozu.co.jp/news/2026/04/22-19405.html" target="_blank" rel="noopener">kintone AI 正式提供プレスリリース</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_credit" target="_blank" rel="noopener">AIクレジット</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_enable" target="_blank" rel="noopener">AI機能の有効化</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_security" target="_blank" rel="noopener">AI のセキュリティ</a></p>
+
+<h3>6-2. 各 AI 機能の内容と操作手順<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th style="width:13%">機能</th><th>何ができるか</th><th>操作手順（管理者／利用者）</th><th style="width:22%">制約</th></tr>
+<tr><td><b>検索AI</b><br>10クレジット</td><td>管理者が作った「検索AI」（RAG 型チャットボット）に自然言語で質問すると、指定アプリのレコードを検索して回答。最大10アプリ横断。質問→LLM がキーワード生成→検索→関連度上位5件のレコードをもとに回答し、参考情報として表示。ユーザーに閲覧権限のないアプリ・レコード・フィールドは使われない</td><td><b>管理者</b>: システム管理→［AI］→［kintone AI管理］→検索AIの［設定］→［作成する］→名前→［基本設定］で回答に使うアプリとフィールドを選択→保存。設定項目: 名前／説明、データソース、システムプロンプト、プロンプトボタン、設置場所（すべての画面／データソースアプリの画面のみ）、アクセス権（すべて／指定ユーザー・組織・グループ）。<b>利用者</b>: 画面上部の kintone AI アイコン→検索AI 名→質問（1,000文字）またはプロンプトボタン→送信。「新しく質問する」でセッション更新</td><td>照合対象: 文字列（1行／複数行）、リッチエディター、リンク、ルックアップ（文字列／リンク元）、添付ファイル（先頭約10,000文字、ファイル名は対象外）。テーブル・グループ内・カテゴリは参照されない場合あり。作成上限20個。ゲストスペース・Private アプリグループの他者アプリ・未参加非公開スペースは指定不可。1セッション10回。集計質問はグラフ推奨。iOS/Android 対応。対応言語は未明記<span class="badge b-unv">未確認</span></td></tr>
+<tr><td><b>レコード一覧分析AI</b><br>10クレジット</td><td>表示中のレコード一覧（最大100件）を要約・分析。プロンプトボタン「要約レポート作成」「特徴およびトピック分析」「注目レコード抽出」または自由入力（1,000文字）。結果中のレコード ID をクリックすると詳細へ。Markdown でコピー可</td><td><b>管理者</b>: kintone AI管理→レコード一覧分析AI の設定で「利用可能なアプリ × ユーザー」を行追加（初期値は全アプリ、個別指定が優先）。<b>利用者</b>: 一覧を絞り込んで表示→kintone AI アイコン→分析AI→ボタンまたは質問</td><td>テーブル内・添付ファイル・関連レコード一覧は対象外。ゲストスペース不可。1セッション10回。iOS/Android 対応（2026-06）</td></tr>
+<tr><td><b>スレッド要約AI</b><br>10クレジット</td><td>スペースのスレッドで「スレッドを要約」（コメント全体）または「コメントを要約」（投稿＋返信単位）。Markdown コピー可</td><td><b>管理者</b>: 利用可能なスペース × ユーザーを指定（初期値は全スペース）。<b>利用者</b>: スレッド画面の要約メニュー</td><td>タイトル・本文・添付は対象外。ゲストスペース不可。Android 対応（2026-08）、iOS は今後。コメント数上限は未明記<span class="badge b-unv">未確認</span></td></tr>
+<tr><td><b>アプリ作成AI</b><br>1クレジット</td><td>チャットでフォーム構成とアプリ名を提案させ、「この内容をフォームに反映」で一括反映。選択肢の大量設定も自動</td><td>ポータル「＋」→［はじめから作成］→アプリ設定画面の［AIでフォームを作成］（または AI アイコン→「アプリ作成AIでフォームを作成」）→プロンプト（2,000文字、Ctrl/Cmd+Enter）→提案確認→反映。例:「営業活動の履歴を残すアプリを作りたいです」「フィールドの構成はおまかせしたいです」</td><td>設置可能: 文字列（1行）／リッチエディター／数値／ラジオ／チェック／ドロップダウン／日付／時刻／日時／添付／ユーザー選択など。会話20回。画面を閉じるとリセット。ゲストスペース不可。モバイル非対応</td></tr>
+<tr><td><b>プロセス管理設定AI</b><br>1クレジット</td><td>フォーム設定（ユーザー選択フィールド等）を読み取り、ステータス・作業者・アクションを提案。フロー図で確認して反映</td><td>プロセス管理が無効なアプリの［アプリの設定］→［設定］→［プロセス管理］→画面上部［AIで設定］→指示入力→フロー図確認→「この内容を設定に反映」→手動調整→［アプリを更新］。例:「『申請→承認者→最終承認者→申請者の確認→完了』という流れの承認フローを作成したいです」</td><td>反映対象: 有効化／ステータス（名称・順序）／作業者（フィールド指定のみ）／アクション（名称・遷移先）。下位組織を含める・条件付き実行は非対応。会話20回・2,000文字。反映後は元に戻せない。ゲスト不可</td></tr>
+<tr><td><b>アプリ設定レビューAI</b><br>1クレジット</td><td>システム管理者が登録したガイドラインに基づき、アプリ設定を AI がレビュー</td><td><b>管理者</b>: システム管理→［アプリ設定レビュー］→「アプリ設定に関するルールや観点」「AIレビューのトーンや形式」を入力（各65,535バイト）→保存。例:「アプリ名の冒頭に部署名を含める」「個人情報を登録しない」。<b>利用者</b>: ［アプリの設定］→［アプリ設定をレビュー］→結果→修正→再実行→公開</td><td>参照情報: アプリ名／ID／管理者用メモ／説明／フィールド名・コード／ルックアップ／アクセス権／条件通知。利用者はアプリ管理権限者。結果は毎回同一を保証しない。ゲスト不可</td></tr>
+<tr><td><b>AIアプリ検索</b><br>10クレジット</td><td>キーワードや文章から関連アプリを提示し、検索例も提案（アクセス権を考慮）</td><td>kintone AI管理の機能一覧で有効化</td><td>個別の操作ヘルプは確認できず<span class="badge b-unv">未確認</span></td></tr>
+<tr><td><b>レコード音声入力AI</b><span class="badge b-new">2026-09</span></td><td>iOS 版モバイルアプリで、まとめて発話した内容を AI が入力先フィールドを判断して再構成し入力</td><td>既定は無効。システム管理者が AI 管理画面で有効化。9月中にアプリ更新で配信</td><td>Android は今後。クレジット消費量・対応フィールドは未公表<span class="badge b-unv">未確認</span></td></tr>
+</table></div>
+<p>公式ヘルプに存在が確認できない機能: フィールド生成AI、レコード要約AI、グラフ作成AI、翻訳AI、通知要約AI。</p>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/ai/ai_search" target="_blank" rel="noopener">検索AI</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_search/assist_settings/search_prefs_generation" target="_blank" rel="noopener">回答生成の仕組み</a>、<a href="https://jp.kintone.help/k/ja/ai/view_analysis" target="_blank" rel="noopener">レコード一覧分析AI</a>、<a href="https://jp.kintone.help/k/ja/ai/summary_threads" target="_blank" rel="noopener">スレッド要約AI</a>、<a href="https://jp.kintone.help/k/ja/ai/app_boost" target="_blank" rel="noopener">アプリ作成AI</a>、<a href="https://jp.kintone.help/k/ja/ai/assist_process" target="_blank" rel="noopener">プロセス管理設定AI</a>、<a href="https://jp.kintone.help/k/ja/ai/review" target="_blank" rel="noopener">アプリ設定レビューAI</a>、<a href="https://jp.kintone.help/k/ja/update/main/2026/09" target="_blank" rel="noopener">2026年9月版アップデート</a></p>
+
+<h3>6-3. 管理者による制御・監査・データ取り扱い<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>機能単位の ON/OFF</td><td>kintone AI管理で機能ごとに有効化（6-1）。システム管理者または共通管理者</td></tr>
+<tr><td>ユーザー／アプリ単位</td><td>検索AI: 検索AI ごとのアクセス権。レコード一覧分析AI: アプリ × ユーザー。スレッド要約AI: スペース × ユーザー。アプリ作成AI／プロセス管理設定AI／レビューAI／AIアプリ検索は機能 ON/OFF のみ（レビューAI はアプリ管理権限に連動）</td></tr>
+<tr><td>アクセス権</td><td>検索AI は閲覧権限のないアプリ・レコード・フィールドを回答生成に使わない。アクセス権の変更は次の質問から反映。組織間のアクセス権を禁止した環境でも利用可（2026-02）</td></tr>
+<tr><td>監査ログ（kintone AI カテゴリ）</td><td>設定変更: <code>ai features enabled</code>、機能別の <code>rag chat enabled</code>（検索AI）／<code>app settings flow support enabled</code>（アプリ作成AI）／<code>app settings status support enabled</code>（プロセス管理設定AI）／<code>insights multiple records enabled</code>（分析AI）／<code>thread summary enabled</code>（要約AI）／<code>app settings guardrails enabled</code>（レビューAI）／<code>app discovery enabled</code>（AIアプリ検索）。利用時は「AI feature invoke」として機能名のみ記録し、質問内容・回答は記録しない</td></tr>
+<tr><td>データ取り扱い</td><td>入力データを AI モデルの学習に保存・利用しない。他ユーザー・他ドメインの処理に使わない。AI 処理に必要な範囲で AI 基盤へ送信し、それ以外の第三者送信なし。保存期間の記載なし<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>技術構成（参考）</td><td>Cybozu Inside Out（2025-01-22）: 自社 DC の MySQL／Elasticsearch と AWS（Amazon Bedrock／Lambda／ElastiCache）で RAG を構成。Bedrock 採用理由は「学習に使われない」「不正利用検知の自動化」</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://jp.kintone.help/k/ja/admin/audit_logs/log/ai_management" target="_blank" rel="noopener">監査ログ（kintone AI）</a>、<a href="https://jp.kintone.help/k/ja/ai/ai_security" target="_blank" rel="noopener">AI のセキュリティ</a>、<a href="https://blog.cybozu.io/entry/2025/01/22/112000" target="_blank" rel="noopener">Cybozu Inside Out 2025-01-22</a></p>
+
+<h3>6-4. AIラボから正式版までの時系列<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>日付</th><th>内容</th></tr>
+<tr><td>2025-04-15</td><td>kintone AIラボ開始（β・無償）。検索AI（旧称 kintone AIアシスタント）、アプリ作成AI。スタンダード・ワイド対象</td></tr>
+<tr><td>2025-07-13</td><td>プロセス管理設定AI</td></tr>
+<tr><td>2025-08-28</td><td>kintone ローカル MCPサーバー公開（OSS）</td></tr>
+<tr><td>2025-09-14</td><td>スレッド要約AI。レコード一覧分析AI（検討中機能、最大100件）</td></tr>
+<tr><td>2025-10-12／11-11</td><td>レコード一覧分析AI 正式（ラボ内）。検索AI モバイル対応（11/11 提供）</td></tr>
+<tr><td>2025-10-27</td><td>Cybozu Days 2025: アプリ設定レビューAI・AIアプリ検索を開発中と発表。Garoon MCP サーバー、Dify プラグイン、「LLM を用意せずに AI を使える JavaScript API」構想</td></tr>
+<tr><td>2025-12-14</td><td>アプリ設定レビューAI</td></tr>
+<tr><td>2026-02-08</td><td>組織間アクセス権を禁止した環境でも AI 利用可</td></tr>
+<tr><td>2026-04-22</td><td>正式提供プレスリリース</td></tr>
+<tr><td>2026-06-14</td><td>kintone AI 正式版。クレジット制開始、分析AI モバイル対応</td></tr>
+<tr><td>2026-08-09</td><td>スレッド要約AI Android 対応</td></tr>
+<tr><td>2026-09-13</td><td>レコード音声入力AI（iOS）</td></tr>
+</table></div>
+<p class="src">出典: <a href="https://topics.cybozu.co.jp/news/2025/04/15-19101.html" target="_blank" rel="noopener">AIラボ開始</a>、<a href="https://topics.cybozu.co.jp/news/2025/07/14-19152.html" target="_blank" rel="noopener">プロセス管理設定AI</a>、各月アップデートページ（2-6）</p>
+
+<h3>6-5. 公式 kintone MCPサーバー（ローカル・OSS）<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>提供形態</td><td>GitHub <a href="https://github.com/kintone/mcp-server" target="_blank" rel="noopener">kintone/mcp-server</a>、Apache-2.0、Node.js 製。配布: ①<code>.mcpb</code>（Claude Desktop 拡張、ドラッグ＆ドロップ）②npm <code>@kintone/mcp-server</code>（npx 実行）③Docker <code>ghcr.io/kintone/mcp-server</code></td></tr>
+<tr><td>バージョン</td><td>v1.9.3（2026-08-26）。v1.5.0（6/3 コメント tool）→1.6.0（6/24 get-space）→1.7.0（7/1 update-space）→1.8.0（7/8 add-space-from-template）→1.9.0（7/22 delete-space）→1.9.2（8/19 JSON Schema 2020-12）</td></tr>
+<tr><td>対応クライアント（README）</td><td>Claude Desktop（.mcpb）、Claude Code（<code>.mcp.json</code>）、Cursor（<code>.cursor/mcp.json</code>）。VS Code Copilot 等は記載なし<span class="badge b-unv">未確認</span></td></tr>
+<tr><td>ツール（26）</td><td>kintone-get-apps／get-app／get-form-fields／get-form-layout／update-form-fields／update-form-layout／delete-form-fields／add-form-fields／get-process-management／get-app-deploy-status／get-general-settings／update-general-settings／add-app（動作テスト環境に作成）／deploy-app／get-records／add-records／update-records／delete-records／update-statuses／get-record-comments／add-record-comment／download-file／get-space／add-space-from-template／update-space／delete-space。順次追加予定</td></tr>
+<tr><td>認証</td><td>パスワード（<code>KINTONE_USERNAME</code>／<code>KINTONE_PASSWORD</code>）、APIトークン（<code>KINTONE_API_TOKEN</code>、カンマ区切り最大9）、Basic 認証、クライアント証明書（PFX、<code>.s.cybozu.com</code>）、HTTPS プロキシ（<code>--proxy</code>）。複数指定時はパスワード優先。OAuth 非対応。CLI 引数: <code>--base-url --username --password --api-token --basic-auth-username --basic-auth-password --pfx-file-path --pfx-file-password --proxy --attachments-dir</code></td></tr>
+<tr><td>制限</td><td>添付ファイルフィールドはレコード操作で設定不可（ダウンロードのみ、<code>--attachments-dir</code>）。ユーザー／組織／グループ選択は事前定義の選択肢が必要。ゲストスペース非対応。スタンダード以上。API サポート窓口対象外（GitHub Issues）。APIトークン認証では監査ログ上「Administrator」の操作となり個人を特定できない</td></tr>
+<tr><td>リモート版</td><td>Cybozu Days 2025 講演で計画に言及（二次情報）。公式の提供時期は未公表<span class="badge b-unv">未確認</span></td></tr>
+</table></div>
+<h4>クイックスタート（Claude Desktop）</h4>
+<ol class="steps">
+<li>GitHub Releases から <code>.mcpb</code> をダウンロード。</li>
+<li>Claude Desktop→設定→デスクトップアプリ→拡張機能へドラッグ＆ドロップ。</li>
+<li>Base URL（<code>https://{sub}.cybozu.com</code>、末尾スラッシュなし）と、ユーザー名・パスワードまたは APIトークンを入力→有効化。本番環境では APIトークンの権限を最小化する。</li>
+<li>「kintone のアプリ一覧を教えて」で疎通確認。</li>
+</ol>
+<pre><code>// Claude Code / Cursor 用 .mcp.json の例（npx 実行）
+{
+  "mcpServers": {
+    "kintone": {
+      "command": "npx",
+      "args": ["-y", "@kintone/mcp-server"],
+      "env": {
+        "KINTONE_BASE_URL": "https://sample.cybozu.com",
+        "KINTONE_API_TOKEN": "TOKEN_A,TOKEN_B"
+      }
+    }
+  }
+}</code></pre>
+<p>品質面では、サイボウズの QA チームが「API 仕様どおりの応答が返っても生成 AI がツールを使いこなすとは限らない」として、Claude Desktop での接続確認・生成 AI によるツール利用可否・kintone 標準用語での操作可否・エラー時の自己解決を観点にテストしている。<span class="src"><a href="https://blog.cybozu.io/entry/2025/12/09/113000" target="_blank" rel="noopener">Cybozu Inside Out 2025-12-09</a></span></p>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-server/" target="_blank" rel="noopener">kintone MCPサーバー</a>、<a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-quickstart/" target="_blank" rel="noopener">クイックスタート</a>、<a href="https://github.com/kintone/mcp-server/releases" target="_blank" rel="noopener">Releases</a></p>
+
+<h3>6-6. kintone Documentation MCPサーバーと AI 向けドキュメント<span class="badge b-official">公式</span></h3>
+<ul>
+<li><b>Documentation MCP（正式版）</b>: リモート <code>https://mcp.cybozu.dev/mcp</code>、または MCPB（自動更新なし）。ツール <code>search_docs</code>（API 仕様検索）／<code>search_resources</code>（SDK・連携・ベストプラクティス記事）／<code>get_page</code>。対応: Claude（Web／Desktop／Claude Code）、ChatGPT、Cursor。将来 <code>check_updates</code>／<code>plan_app</code> を検討中。</li>
+<li><b>llms.txt</b>: <a href="https://cybozu.dev/llms.txt" target="_blank" rel="noopener">cybozu.dev/llms.txt</a>（言語別入口）、<a href="https://cybozu.dev/ja/llms.txt" target="_blank" rel="noopener">cybozu.dev/ja/llms.txt</a>（kintone／Garoon／共通管理の API・チュートリアル・SDK・AI 資料の索引。「API 仕様を一次根拠とせよ」の指示付き）、海外版 kintone.dev/llms.txt。</li>
+<li><b>cybozu.dev「AI」セクション</b>（8記事）: Documentation MCP／kintone MCP／2つの MCP 併用で信頼性を高める／クイックスタート／kintone＋Garoon MCP（Garoon 予定→kintone 週報、議事録→空き時間検索）／kintone SFA × Copilot 連携／Dify プラグイン／生成 AI カスタマイズの注意点とレビュー観点。</li>
+<li><b>レビュー観点記事の要点</b>: AI に渡してはいけない情報（トークン・パスワード・秘密鍵・個人情報・本番ドメイン）、XSS／CSS インジェクション、認証情報のハードコード禁止、ユーザー ID で識別、<code>kintone.api.url()</code> 使用、strict＋IIFE、DOM 依存回避、大量リクエスト回避、外部 API は kintone.proxy／プラグインは setProxyConfig、JS 制御は UX 用途でありセキュリティ境界はアクセス権と APIトークン、ハルシネーション対策に Documentation MCP、console.log 残存・manifest 権限最小化、異常系テストは人間が設計。「設計責任は人間にある」。</li>
+<li><b>MCP 併用の効果（公式例）</b>: フィールド追加時の予約語エラー（「カテゴリー」→ ProductCategory）を自己修正、setFieldStyle 等の最新 API を使った JS カスタマイズを生成。</li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/ai/" target="_blank" rel="noopener">cybozu.dev AI セクション</a>、<a href="https://cybozu.dev/ja/kintone/ai/kintone-documentation-mcp-overview/" target="_blank" rel="noopener">Documentation MCP</a>、<a href="https://cybozu.dev/ja/kintone/ai/reliable-kintone-customization-with-mcp/" target="_blank" rel="noopener">MCP で信頼性を高める</a>、<a href="https://cybozu.dev/ja/kintone/ai/generative-ai-customize-review-points/" target="_blank" rel="noopener">レビュー観点</a></p>
+
+<h3>6-7. サードパーティ MCP・AI プラグイン製品の状況</h3>
+<div class="tblwrap"><table>
+<tr><th>製品</th><th>形態</th><th>要点</th><th>出典区分</th></tr>
+<tr><td>r3-yamauchi/kintone-mcp-server</td><td>非公式 OSS（AGPL-3.0）、.mcpb</td><td>40 以上のツール（ファイルアップロード・権限・通知・スペース）。認証はパスワードのみ</td><td><span class="badge b-comm">GitHub</span></td></tr>
+<tr><td>gusuku Fluxon（R3）</td><td>管理型リモート MCP（有償＋Free）</td><td>発表 2026-08-19、正式 2026-10-22 予定。ユーザー権限ベース、SAML SSO／SCIM、全操作の監査ログ。Micro 帯 年額 ¥108,000〜300,000、Free は3ユーザー・月500呼び出し</td><td><span class="badge b-media">二次</span></td></tr>
+<tr><td>CData Connect AI</td><td>リモート MCP（有償 SaaS）</td><td>350 以上のデータソース共通。パスワード／OAuth／APIトークン、SSO／RBAC、監査ログ</td><td><span class="badge b-media">二次</span></td></tr>
+<tr><td>gusuku Customine</td><td>ノーコードカスタマイズ製品</td><td>「OpenAI を呼び出してテキスト生成」アクション</td><td><span class="badge b-media">二次</span></td></tr>
+<tr><td>Smart at AI for kintone／コムデック 生成AI for kintone／ATTAZoo AI OCR パック（JBCC）</td><td>AI プラグイン製品</td><td>GPT／Claude／Gemini 選択（年額 ¥84,000〜）、ChatGPT 連携（初期 ¥200,000・月 ¥15,000〜）、AI OCR（月 ¥31,900〜）。kintone 連携カタログ掲載</td><td><span class="badge b-media">二次</span></td></tr>
+</table></div>
+<p>macrat 版 MCP の詳細、kinkozi／jinjer の AI プラグイン、Slack AI との連携事例は確認できなかった<span class="badge b-unv">未確認</span>。</p>
+
+<h3>6-8. 生成 AI × kintone の連携パターン<span class="badge b-official">公式</span></h3>
+<div class="tblwrap"><table>
+<tr><th style="width:18%">パターン</th><th>仕組み</th><th style="width:26%">前提・出典</th></tr>
+<tr><td>JS カスタマイズから LLM API を呼ぶ</td><td><code>kintone.proxy()</code> で Azure OpenAI／OpenAI／Gemini 等を呼び、要約・FAQ 回答・異常値チェック・手書き OCR を実装。API キーは <code>kintone.plugin.app.setProxyConfig</code>＋<code>plugin.app.proxy</code> でプラグイン化して秘匿するのが公式推奨</td><td>cybozu.dev 公式 Tips「生成 AI との連携」（Azure OpenAI 要約プラグイン、ChatGPT FAQ、見積異常値、Gemini OCR、Apify＋Gemini）。<a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/generative-ai/" target="_blank" rel="noopener">リンク</a></td></tr>
+<tr><td>Copilot Studio（Microsoft）</td><td>kintone REST を OpenAPI 2.0 のカスタムコネクタ（OAuth 2.0 認可コード）として登録し、Copilot Studio のカスタムエージェントから案件情報を自然言語検索</td><td>REFERENCE_TABLE／FILE 型はクエリ不可、複数アプリの結合は Copilot 側。<a href="https://cybozu.dev/ja/kintone/ai/kintone-copilot-sfa-natural-language/" target="_blank" rel="noopener">公式ガイド</a></td></tr>
+<tr><td>Power Automate</td><td>公式 kintone コネクタ（トリガー5／アクション2）または HTTP アクション＋APIトークン。AI Builder 等と組み合わせる</td><td>4-7 参照</td></tr>
+<tr><td>Dify</td><td>サイボウズが Dify マーケットプレイスに公開した kintone プラグイン（2025-11）。ツール: レコード取得／追加／更新／一括取得。認証はドメイン URL＋アプリ ID＋APIトークン</td><td><a href="https://cybozu.dev/ja/kintone/ai/kintone-dify-plugin/" target="_blank" rel="noopener">公式紹介</a></td></tr>
+<tr><td>Claude Code／Cursor＋MCP でアプリ構築</td><td>Documentation MCP（仕様参照）と kintone MCP（実操作）を併用し、アプリ作成→フィールド追加→デプロイ→JS カスタマイズ生成までをエージェントに実行させる</td><td>6-5、6-6</td></tr>
+<tr><td>kintone AI（製品内蔵）</td><td>検索AI で社内ナレッジ QA、分析AI で日報・商談の要約、レビューAI でガイドライン準拠チェック</td><td>6-2</td></tr>
+</table></div>
+
+<h3>6-9. 開発者向け AI API・今後の予定</h3>
+<ul>
+<li><span class="badge b-official">公式</span> kintone AI を JS／REST から呼び出す公開 API は存在しない（APIラボ掲載は全体検索 REST、カテゴリー／プラグイン設定 API、スペース作成のみ）。各 AI の出力は Markdown コピーのみで、イベントや API フックはない。</li>
+<li><span class="badge b-media">二次</span> Cybozu Days 2025 講演で「LLM を用意せずに AI を使える JavaScript API（temperature 等のパラメータ対応）」を開発中と説明。提供時期は未確認。</li>
+<li><span class="badge b-official">公式</span> ロードマップの4テーマ: ①AI とチームのデータ活用 ②業務プロセスのエージェント化 ③市民開発とガバナンスの両立 ④エコシステムの拡充。2026年秋にクレジット追加購入オプション。</li>
+<li><span class="badge b-official">公式</span> Garoon AI（2025-11）・サイボウズ Office AI（2026-01）は Microsoft 基盤の β。kintone AI とは基盤が異なる。</li>
+</ul>
+<p class="src">出典: <a href="https://cybozu.dev/ja/kintone/docs/api-lab/" target="_blank" rel="noopener">APIラボ</a>、<a href="https://news.mynavi.jp/techplus/article/20260129-4050376/" target="_blank" rel="noopener">マイナビ 2026-01-29（二次）</a>、<a href="https://topics.cybozu.co.jp/news/2025/10/27-19212.html" target="_blank" rel="noopener">Cybozu Days 2025 プレスリリース</a></p>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch7">
+<h2><span class="num">CHAPTER 7</span>4観点 横断マップ — やりたいこと → 手段、コース × 機能</h2>
+<h3>7-1. やりたいこと → 手段 早見表</h3>
+<div class="tblwrap"><table>
+<tr><th style="width:26%">やりたいこと</th><th>ノーコード</th><th>JS/プラグイン</th><th>API／連携</th><th>AI</th></tr>
+<tr><td>入力チェック・必須制御</td><td>フィールド設定（必須・重複禁止）</td><td>submit イベントで error セット（3-2）</td><td>—</td><td>—</td></tr>
+<tr><td>承認フローを作る</td><td>プロセス管理（3-1）</td><td>process.proceed イベントで制御</td><td>status.json で自動遷移（4-3）</td><td>プロセス管理設定AI で雛形生成（6-2）</td></tr>
+<tr><td>マスター参照・自動入力</td><td>ルックアップ・関連レコード</td><td>change イベント＋lookup=true</td><td>外部システムのアプリ化（ワイド）</td><td>—</td></tr>
+<tr><td>他システムへデータを流す</td><td>連携コネクタ（4-7）</td><td>kintone.proxy／プラグインプロキシ</td><td>Webhook → 受信側で REST、Power Automate コネクタ</td><td>—</td></tr>
+<tr><td>他システムからデータを入れる</td><td>CSV/Excel 読み込み、連携コネクタ</td><td>—</td><td>records.json（100件/回）・UPSERT・bulkRequest、cli-kintone record import</td><td>MCP から add-records</td></tr>
+<tr><td>大量データを一括取得</td><td>ファイル書き出し（100MB）</td><td>—</td><td>カーソル API／$id 分割、rest-api-client getAllRecords*</td><td>—</td></tr>
+<tr><td>画面を作り込む</td><td>カスタマイズ一覧（HTML）、ポータルウィジェット</td><td>JS/CSS＋kintone UI Component、setFieldStyle、createDialog</td><td>—</td><td>Claude Code＋MCP で生成（6-8）</td></tr>
+<tr><td>アプリを量産・複製する</td><td>アプリテンプレート、アプリの再利用</td><td>—</td><td>preview/app.json → fields → layout → deploy</td><td>アプリ作成AI、MCP add-app</td></tr>
+<tr><td>社内ナレッジを検索させる</td><td>全体検索（OR・除外・関連度順）</td><td>—</td><td>全体検索 REST（APIラボ）</td><td>検索AI（RAG、上位5件）</td></tr>
+<tr><td>データを要約・分析する</td><td>グラフ・定期レポート</td><td>—</td><td>Power BI カスタムコネクタ</td><td>レコード一覧分析AI（100件）、スレッド要約AI</td></tr>
+<tr><td>設定の品質を保つ</td><td>アプリ設定変更履歴、管理者用メモ</td><td>—</td><td>apps/statistics.json（ワイド）</td><td>アプリ設定レビューAI（ガイドライン）</td></tr>
+<tr><td>ユーザーを自動管理する</td><td>共通管理 CSV 読み込み</td><td>—</td><td>SCIM（Okta／Entra）、User API</td><td>—</td></tr>
+<tr><td>ログイン統制</td><td>SAML／2要素認証／IP 制限／セキュアアクセス（5-2）</td><td>—</td><td>APIトークン最小権限、OAuth スコープ</td><td>AI 機能単位・ユーザー単位の制御（6-3）</td></tr>
+<tr><td>証跡を残す</td><td>監査ログ（3年既定・最長10年）、Webhook ログ</td><td>—</td><td>監査ログ API なし（CSV 取り込み）</td><td>AI feature invoke ログ</td></tr>
+</table></div>
+<h3>7-2. コース × 機能 対応表</h3>
+<div class="tblwrap"><table>
+<tr><th>機能</th><th>ライト</th><th>スタンダード</th><th>ワイド</th></tr>
+<tr><td>ノーコード設定（フォーム／一覧／グラフ／プロセス管理／通知）</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><td>JS/CSS カスタマイズ・プラグイン</td><td>×</td><td>○</td><td>○</td></tr>
+<tr><td>REST API・APIトークン・Webhook・OAuth</td><td>×</td><td>○（1万/日/アプリ）</td><td>○（10万/日/アプリ）</td></tr>
+<tr><td>連携コネクタ／Slack 連携／Power Automate コネクタ</td><td>×</td><td>○</td><td>○</td></tr>
+<tr><td>kintone AI（6機能＋AIアプリ検索＋音声入力）</td><td>×</td><td>○（500クレジット×ユーザー）</td><td>○（1,000クレジット×ユーザー）</td></tr>
+<tr><td>MCPサーバー（公式ローカル）</td><td>×（API 非対応のため）</td><td>○</td><td>○</td></tr>
+<tr><td>2枚目以降のポータル</td><td>×</td><td>3枚</td><td>10枚</td></tr>
+<tr><td>利用状況ダッシュボード</td><td>×</td><td>○</td><td>○</td></tr>
+<tr><td>性能ダッシュボード／性能カスタマイズオプション／外部システムのアプリ化／アプリ分析／複数ドメイン管理／ワイド専用 API・プラグイン</td><td>×</td><td>×</td><td>○</td></tr>
+<tr><td>ゲストユーザー／セキュアアクセス／ディスク増設</td><td>○（オプション）</td><td>○（オプション）</td><td>○（オプション）</td></tr>
+<tr><td>メール共有</td><td>×</td><td>○（オプション）</td><td>○（オプション）</td></tr>
+<tr><td>電話サポート</td><td>×（2026-09-13 終了）</td><td>○</td><td>○</td></tr>
+</table></div>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch8">
+<h2><span class="num">CHAPTER 8</span>未確認事項一覧</h2>
+<div class="lead">公式一次情報で確認できなかった事項を観点別にまとめる。いずれも本書では推定値を置いていない。</div>
+<div class="tblwrap"><table>
+<tr><th style="width:12%">観点</th><th>未確認事項</th></tr>
+<tr><td>料金・契約</td><td>2026年秋の AI クレジット有償追加オプションの価格・単位／複数ドメイン管理サービスの料金と申込方法／2025年・2026年の本体価格改定の有無／セキュアアクセス以外の一部オプションの年額表記</td></tr>
+<tr><td>制限値</td><td>スレッド数、通知の保持期間、ユーザー数・組織数・グループ数の上限、レコードアクセス権の設定数、プロセス管理のステータス数／レコード変更履歴の保持数／JS/CSS 以外のカスタマイズファイルサイズ上限／User API の1回あたり件数上限／REST のレスポンスサイズ上限／HTTP エラーコードの網羅表と 520・GAIA_TM12 の公式説明／公式のリトライ指針（バックオフ値）</td></tr>
+<tr><td>開発</td><td><code>kintone.oauth</code> という JS API の存在（一覧に無し）／「kintone Dev Tools」という公式ツール／各フィールドの個別仕様ページ（文字数上限）とテーブルのヘルプ本体（404）／rest-api-client の全メソッド名／連携サービス認定の申請方法／2025年3月・5月版の API 更新記事／axios 注意喚起（2026-04-01）の本文</td></tr>
+<tr><td>API連携</td><td>APIリクエスト数取得の専用 API（存在確認できず）／監査ログ API（存在確認できず）／OAuth の PKCE 対応（Confidential のみと明記）／日次上限のリセット時刻の REST 共通仕様上の明記（ヘルプは 9:00 JST）／Webhook の再送・署名・送信元 IP・送信ヘッダー／Zapier・Make の公式提供有無と認証方式／Yoom・Looker 対応／連携コネクタの Microsoft 365 側の詳細トリガー・アクション一覧（BizteX Connect ヘルプ側）</td></tr>
+<tr><td>管理</td><td><code>/admin/</code> 等の直接 URL／動的グループの条件項目詳細／監査ログの IP 列の正式仕様と Syslog・SIEM 連携／MDM・AppConfig 対応／公開済みアプリの非公開化／アプリ単位 JS 利用を禁止する専用スイッチ／ISO/IEC 27018・SOC 1・プライバシーマーク／GDPR 対応文書・削除証明書・サブプロセッサ一覧／SLA の返金規定／ガバナンス方針 PDF の内容／サポート受付時間</td></tr>
+<tr><td>AI</td><td>各 AI の対応言語／AI 入出力データの保存期間／AIアプリ検索・レコード音声入力AI の個別ヘルプとクレジット消費量／スレッド要約AI のコメント数上限／公式リモート MCP の提供時期／VS Code Copilot 等での公式 MCP 動作／macrat 版 MCP の詳細／kinkozi・jinjer の AI プラグイン／Slack AI との連携事例／「AIモデル JavaScript API」の提供時期</td></tr>
+</table></div>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+<section class="ch" id="ch9">
+<h2><span class="num">CHAPTER 9</span>出典一覧</h2>
+<h3>9-1. サイボウズ公式（プレスリリース・サービス案内）</h3>
+<ul>
+<li><a href="https://kintone.cybozu.co.jp/price/" target="_blank" rel="noopener">kintone 料金</a>／<a href="https://kintone.cybozu.co.jp/price/guestprice.html" target="_blank" rel="noopener">ゲストユーザー料金</a>／<a href="https://kintone.cybozu.co.jp/feature/wide-course/" target="_blank" rel="noopener">ワイドコース</a>／<a href="https://kintone.cybozu.co.jp/feature/administration/" target="_blank" rel="noopener">管理機能</a>／<a href="https://kintone.cybozu.co.jp/feature/kintone-ai/" target="_blank" rel="noopener">kintone AI</a>／<a href="https://kintone.cybozu.co.jp/security/" target="_blank" rel="noopener">セキュリティ</a></li>
+<li><a href="https://topics.cybozu.co.jp/news/2024/05/30-18782.html" target="_blank" rel="noopener">価格改定 2024-05-30</a>／<a href="https://page.cybozu.co.jp/-/price-revision/" target="_blank" rel="noopener">価格改定案内</a>／<a href="https://cs.cybozu.co.jp/2026/013734.html" target="_blank" rel="noopener">サポート変更 2026-09</a></li>
+<li><a href="https://topics.cybozu.co.jp/news/2025/04/15-19101.html" target="_blank" rel="noopener">kintone AIラボ 2025-04-15</a>／<a href="https://topics.cybozu.co.jp/news/2025/07/14-19152.html" target="_blank" rel="noopener">プロセス管理設定AI</a>／<a href="https://topics.cybozu.co.jp/news/2025/10/27-19212.html" target="_blank" rel="noopener">Cybozu Days 2025</a>／<a href="https://topics.cybozu.co.jp/news/2026/04/22-19405.html" target="_blank" rel="noopener">kintone AI 正式提供 2026-04-22</a>／<a href="https://topics.cybozu.co.jp/news/2026/05/11-19407.html" target="_blank" rel="noopener">複数ドメイン管理サービス</a>／<a href="https://topics.cybozu.co.jp/news/2026/05/20-19409.html" target="_blank" rel="noopener">連携コネクタ正式提供</a>／<a href="https://topics.cybozu.co.jp/news/2025/08/08-19162.html" target="_blank" rel="noopener">連携コネクタ β</a>／<a href="https://topics.cybozu.co.jp/news/2024/08/09-18834.html" target="_blank" rel="noopener">SOC 2 Type 2</a>／<a href="https://topics.cybozu.co.jp/news/2019/09/09-8487.html" target="_blank" rel="noopener">US 版 AWS 提供</a></li>
+<li><a href="https://www.cybozu.com/jp/infrastructure/" target="_blank" rel="noopener">運用基盤</a>／<a href="https://www.cybozu.com/jp/infrastructure/slo.html" target="_blank" rel="noopener">SLO</a>／<a href="https://www.cybozu.com/jp/productsecurity/" target="_blank" rel="noopener">製品セキュリティ</a>／<a href="https://www.cybozu.com/jp/service/restrictions.html" target="_blank" rel="noopener">制限事項</a>／<a href="https://www.cybozu.com/jp/service/requirements.html" target="_blank" rel="noopener">動作環境</a>／<a href="https://www.cybozu.com/jp/service/option/connector.html" target="_blank" rel="noopener">連携コネクタ</a>／<a href="https://www.cybozu.com/jp/support/data/cybozucom_securitysheet1.pdf" target="_blank" rel="noopener">セキュリティチェックシート</a>／<a href="https://cybozu.co.jp/privacy/cloud-data-policy/" target="_blank" rel="noopener">クラウドデータポリシー</a>／<a href="https://cybozu.co.jp/products/license/cloud/" target="_blank" rel="noopener">ライセンス</a></li>
+<li><a href="https://kintone.cybozu.co.jp/kintone-signpost/guide/development_environment.html" target="_blank" rel="noopener">SIGNPOST 開発環境</a>／<a href="https://kintone.cybozu.co.jp/kintone-signpost/guide/operation_rules_basic.html" target="_blank" rel="noopener">SIGNPOST 運用ルール</a>／<a href="https://kintone.cybozu.co.jp/support/arukikata/pages/05-04_2.html" target="_blank" rel="noopener">歩き方 管理者の設定</a>／<a href="https://kintone-sol.cybozu.co.jp/integrate/guidelines.html" target="_blank" rel="noopener">連携サービス認定基準</a>／<a href="https://days.cybozu.co.jp/" target="_blank" rel="noopener">Cybozu Days 2026</a></li>
+</ul>
+<h3>9-2. kintone ヘルプ（jp.kintone.help）</h3>
+<ul>
+<li>アップデート: <a href="https://jp.kintone.help/k/ja/update/main" target="_blank" rel="noopener">主なアップデート一覧</a>、2025/01〜2026/09 各月ページ、<a href="https://jp.kintone.help/k/ja/update/main/2025-days.html" target="_blank" rel="noopener">2025 Days 版</a></li>
+<li>制限・管理: <a href="https://jp.kintone.help/k/ja/admin/limitation/limit" target="_blank" rel="noopener">制限値</a>／<a href="https://jp.kintone.help/k/ja/admin/permission_admin/admin_type.html" target="_blank" rel="noopener">管理者の種類</a>／<a href="https://jp.kintone.help/k/ja/admin/manage_system/systemsettings.html" target="_blank" rel="noopener">システム管理</a>／<a href="https://jp.kintone.help/k/ja/admin/permission_admin/permissions/set_permissions.html" target="_blank" rel="noopener">アクセス権</a>／<a href="https://jp.kintone.help/k/ja/admin/app_admin/manage_app.html" target="_blank" rel="noopener">アプリ管理</a>／<a href="https://jp.kintone.help/k/ja/admin/app_admin/restore_app.html" target="_blank" rel="noopener">アプリ復旧</a>／<a href="https://jp.kintone.help/k/ja/admin/add_plugin/plugin.html" target="_blank" rel="noopener">プラグイン</a>／<a href="https://jp.kintone.help/k/ja/admin/javascript_fullcustomize.html" target="_blank" rel="noopener">全体カスタマイズ</a>／<a href="https://jp.kintone.help/k/ja/admin/audit_logs.html" target="_blank" rel="noopener">監査ログ</a>／<a href="https://jp.kintone.help/k/ja/admin/audit_logs/log/ai_management" target="_blank" rel="noopener">監査ログ（AI）</a>／<a href="https://jp.kintone.help/k/ja/admin/user_monitoring.html" target="_blank" rel="noopener">アクセス状況</a>／<a href="https://jp.kintone.help/k/ja/admin/backup_restore/backup.html" target="_blank" rel="noopener">バックアップ</a>／<a href="https://jp.kintone.help/k/ja/guest/manage/guest_login_security" target="_blank" rel="noopener">ゲストのセキュリティ</a></li>
+<li>アプリ設定: <a href="https://jp.kintone.help/k/ja/app/form/form_parts/" target="_blank" rel="noopener">フィールド</a>／<a href="https://jp.kintone.help/k/ja/app/view/settings/set_view" target="_blank" rel="noopener">一覧</a>／<a href="https://jp.kintone.help/k/ja/app/report/create/graph_type" target="_blank" rel="noopener">グラフ</a>／<a href="https://jp.kintone.help/k/ja/app/process/set_process" target="_blank" rel="noopener">プロセス管理</a>／<a href="https://jp.kintone.help/k/ja/notifications/app" target="_blank" rel="noopener">通知</a>／<a href="https://jp.kintone.help/k/ja/app/form/lookup/set_lookup" target="_blank" rel="noopener">ルックアップ</a>／<a href="https://jp.kintone.help/k/ja/app/appaction/set_appaction" target="_blank" rel="noopener">アプリアクション</a>／<a href="https://jp.kintone.help/k/ja/app/setup/template/template_settings" target="_blank" rel="noopener">テンプレート</a>／<a href="https://jp.kintone.help/k/ja/app/customize/js_customize" target="_blank" rel="noopener">JS/CSS カスタマイズ</a>／<a href="https://jp.kintone.help/k/ja/user/app_settings/api_token.html" target="_blank" rel="noopener">APIトークン</a>／<a href="https://jp.kintone.help/k/ja/user/app_settings/set_webhook/webhook.html" target="_blank" rel="noopener">Webhook</a>／<a href="https://jp.kintone.help/k/ja/app/oauth/slack_integration.html" target="_blank" rel="noopener">Slack 連携</a>／<a href="https://jp.kintone.help/k/ja/app/oauth/msflow" target="_blank" rel="noopener">Power Automate 連携</a>／<a href="https://jp.kintone.help/k/ja/app/rights/app_rights.html" target="_blank" rel="noopener">アクセス権</a>／<a href="https://jp.kintone.help/k/ja/app/history/whatshistory.html" target="_blank" rel="noopener">変更履歴</a>／<a href="https://jp.kintone.help/k/ja/portal/manage" target="_blank" rel="noopener">ポータル管理</a></li>
+<li>AI: <a href="https://jp.kintone.help/k/ja/ai" target="_blank" rel="noopener">kintone AI</a>／<a href="https://jp.kintone.help/k/ja/ai/ai_credit" target="_blank" rel="noopener">クレジット</a>／<a href="https://jp.kintone.help/k/ja/ai/ai_enable" target="_blank" rel="noopener">有効化</a>／<a href="https://jp.kintone.help/k/ja/ai/ai_security" target="_blank" rel="noopener">セキュリティ</a>／<a href="https://jp.kintone.help/k/ja/ai/ai_search" target="_blank" rel="noopener">検索AI</a>／<a href="https://jp.kintone.help/k/ja/ai/view_analysis" target="_blank" rel="noopener">分析AI</a>／<a href="https://jp.kintone.help/k/ja/ai/summary_threads" target="_blank" rel="noopener">要約AI</a>／<a href="https://jp.kintone.help/k/ja/ai/app_boost" target="_blank" rel="noopener">アプリ作成AI</a>／<a href="https://jp.kintone.help/k/ja/ai/assist_process" target="_blank" rel="noopener">プロセス管理設定AI</a>／<a href="https://jp.kintone.help/k/ja/ai/review" target="_blank" rel="noopener">レビューAI</a></li>
+<li>共通管理: <a href="https://jp.kintone.help/general/ja/admin/administration_screen.html" target="_blank" rel="noopener">共通管理画面</a>／<a href="https://jp.kintone.help/general/ja/admin/list_saml/saml_settings.html" target="_blank" rel="noopener">SAML</a>／<a href="https://jp.kintone.help/general/ja/admin/scim.html" target="_blank" rel="noopener">SCIM</a>／<a href="https://jp.kintone.help/general/ja/admin/list_security/list_login/2fa.html" target="_blank" rel="noopener">2要素認証</a>／<a href="https://jp.kintone.help/general/ja/admin/list_security/list_access/ip_restrictions/enable_ip.html" target="_blank" rel="noopener">IP 制限</a>／<a href="https://jp.kintone.help/general/ja/admin/list_security/list_access/secureaccess/secureaccess.html" target="_blank" rel="noopener">セキュアアクセス</a>／<a href="https://jp.kintone.help/general/ja/admin/list_systemadmin/list_audit.html" target="_blank" rel="noopener">監査ログ</a>／<a href="https://jp.kintone.help/general/ja/admin/list_externalservices.html" target="_blank" rel="noopener">外部サービス連携</a>／<a href="https://jp.kintone.help/general/ja/admin/domain.html" target="_blank" rel="noopener">ドメイン変更</a>／<a href="https://jp.kintone.help/general/ja/multidomains/multidomains_feature" target="_blank" rel="noopener">複数ドメイン管理</a>／<a href="https://jp.kintone.help/general/ja/multidomains/multidomains_sync/multidomains_sync_step" target="_blank" rel="noopener">ドメイン連携手順</a>／<a href="https://jp.kintone.help/options/ja/cybozu-connector/how-to-use/step/ms365" target="_blank" rel="noopener">連携コネクタ（Microsoft 365）</a></li>
+</ul>
+<h3>9-3. cybozu developer network（cybozu.dev）・GitHub</h3>
+<ul>
+<li>REST: <a href="https://cybozu.dev/ja/kintone/docs/rest-api/" target="_blank" rel="noopener">REST API 一覧</a>／<a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/kintone-rest-api-overview/" target="_blank" rel="noopener">共通仕様</a>／<a href="https://cybozu.dev/ja/kintone/docs/rest-api/overview/authentication/" target="_blank" rel="noopener">認証</a>／<a href="https://cybozu.dev/ja/kintone/docs/overview/query/" target="_blank" rel="noopener">クエリ</a>／<a href="https://cybozu.dev/ja/kintone/docs/overview/webhook/" target="_blank" rel="noopener">Webhook</a>／<a href="https://cybozu.dev/ja/kintone/docs/overview/field-types/" target="_blank" rel="noopener">フィールド形式</a>／<a href="https://cybozu.dev/ja/kintone/docs/api-lab/rest-api/" target="_blank" rel="noopener">APIラボ</a>／<a href="https://cybozu.dev/ja/common/docs/user-api/" target="_blank" rel="noopener">User API</a>／<a href="https://cybozu.dev/ja/common/docs/oauth-client/add-client/" target="_blank" rel="noopener">OAuth クライアント</a>／<a href="https://cybozu.dev/ja/common/docs/oauth-client/scope-kintone/" target="_blank" rel="noopener">スコープ</a></li>
+<li>JS: <a href="https://cybozu.dev/ja/kintone/docs/js-api/" target="_blank" rel="noopener">JavaScript API 一覧</a>／<a href="https://cybozu.dev/ja/kintone/docs/js-api/overview/kintone-js-api-overview/" target="_blank" rel="noopener">共通仕様</a>／<a href="https://cybozu.dev/ja/kintone/docs/js-api/events/" target="_blank" rel="noopener">イベント</a>／<a href="https://cybozu.dev/ja/kintone/docs/js-api/proxy/kintone-proxy/" target="_blank" rel="noopener">kintone.proxy</a>／<a href="https://cybozu.dev/ja/kintone/docs/js-api/record/set-field-style/" target="_blank" rel="noopener">setFieldStyle</a>／<a href="https://cybozu.dev/ja/kintone/docs/js-api/plugins/set-config/" target="_blank" rel="noopener">プラグイン API</a>／<a href="https://cybozu.dev/ja/kintone/docs/guideline/coding-guideline/" target="_blank" rel="noopener">コーディングガイドライン</a>／<a href="https://cybozu.dev/ja/kintone/docs/guideline/secure-coding-guideline/" target="_blank" rel="noopener">セキュアコーディング</a></li>
+<li>更新情報: <a href="https://cybozu.dev/ja/kintone/news/api-updates/" target="_blank" rel="noopener">API アップデート一覧</a>（2025-01〜2026-08 各月）、<a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-02-cli-kintone/" target="_blank" rel="noopener">CLI 統合</a>、<a href="https://cybozu.dev/ja/kintone/news/api-updates/2026-06-api-labs-lookup-change/" target="_blank" rel="noopener">ルックアップ change（ラボ）</a></li>
+<li>ツール: <a href="https://cli.kintone.dev/guide/" target="_blank" rel="noopener">cli-kintone</a>／<a href="https://github.com/kintone/js-sdk/tree/main/packages/rest-api-client" target="_blank" rel="noopener">rest-api-client</a>／<a href="https://cybozu.dev/ja/kintone/sdk/library/kintone-ui-component-v1/" target="_blank" rel="noopener">KUC v1</a>／<a href="https://cybozu.dev/ja/kintone/sdk/library/dts-gen/" target="_blank" rel="noopener">dts-gen</a>／<a href="https://cybozu.dev/ja/kintone/sdk/development-environment/eslint-config/" target="_blank" rel="noopener">eslint-config</a>／<a href="https://cybozu.dev/ja/kintone/developer-license/" target="_blank" rel="noopener">開発者ライセンス</a>／<a href="https://cybozu.dev/ja/kintone/sdk/power-bi-custom-connector-for-kintone/" target="_blank" rel="noopener">Power BI コネクタ</a>／<a href="https://cybozu.dev/ja/kintone/sdk/connector/basics/connector-getting-started/" target="_blank" rel="noopener">連携コネクタ入門</a>／<a href="https://github.com/kintone/kintone-java-client" target="_blank" rel="noopener">kintone-java-client</a></li>
+<li>AI: <a href="https://cybozu.dev/ja/kintone/ai/" target="_blank" rel="noopener">AI セクション</a>／<a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-server/" target="_blank" rel="noopener">kintone MCP</a>／<a href="https://cybozu.dev/ja/kintone/ai/kintone-mcp-quickstart/" target="_blank" rel="noopener">クイックスタート</a>／<a href="https://cybozu.dev/ja/kintone/ai/kintone-documentation-mcp-overview/" target="_blank" rel="noopener">Documentation MCP</a>／<a href="https://cybozu.dev/ja/kintone/ai/reliable-kintone-customization-with-mcp/" target="_blank" rel="noopener">MCP 併用ガイド</a>／<a href="https://cybozu.dev/ja/kintone/ai/generative-ai-customize-review-points/" target="_blank" rel="noopener">レビュー観点</a>／<a href="https://cybozu.dev/ja/kintone/ai/kintone-copilot-sfa-natural-language/" target="_blank" rel="noopener">Copilot 連携</a>／<a href="https://cybozu.dev/ja/kintone/ai/kintone-dify-plugin/" target="_blank" rel="noopener">Dify プラグイン</a>／<a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/generative-ai/" target="_blank" rel="noopener">生成 AI 連携 Tips</a>／<a href="https://cybozu.dev/ja/llms.txt" target="_blank" rel="noopener">llms.txt</a>／<a href="https://github.com/kintone/mcp-server" target="_blank" rel="noopener">kintone/mcp-server</a></li>
+<li>Microsoft 連携: <a href="https://cybozu.dev/ja/common/tips/authentication/azure-active-directory-single-sign-on-cybozu-com/" target="_blank" rel="noopener">Entra ID SSO</a>／<a href="https://cybozu.dev/ja/common/tips/authentication/okta-using-saml-authentication/" target="_blank" rel="noopener">Okta SSO</a>／<a href="https://cybozu.dev/ja/kintone/tips/development/3rd-party-services/microsoft/essentials-for-kintone-connector/" target="_blank" rel="noopener">kintone コネクタの要点</a>／<a href="https://learn.microsoft.com/ja-jp/connectors/kintone/" target="_blank" rel="noopener">Microsoft Learn: Kintone コネクタ</a></li>
+<li>エンジニアブログ: <a href="https://blog.cybozu.io/entry/2025/01/22/112000" target="_blank" rel="noopener">AI アシスタントの構成 2025-01-22</a>／<a href="https://blog.cybozu.io/entry/2025/12/09/113000" target="_blank" rel="noopener">MCP サーバーのテスト 2025-12-09</a>／<a href="https://blog.cybozu.io/entry/2025/08/20/113000" target="_blank" rel="noopener">SOC 2 の取り組み</a></li>
+</ul>
+<h3>9-4. 二次情報（報道・パートナー）</h3>
+<ul>
+<li><a href="https://ascii.jp/elem/000/004/337/4337643/" target="_blank" rel="noopener">ASCII: kintone 今後の方向性</a>／<a href="https://news.mynavi.jp/techplus/article/20260129-4050376/" target="_blank" rel="noopener">マイナビ 2026-01-29: AI JavaScript API 構想</a>／<a href="https://cloud.watch.impress.co.jp/docs/news/2110259.html" target="_blank" rel="noopener">クラウド Watch</a></li>
+<li><a href="https://github.com/r3-yamauchi/kintone-mcp-server" target="_blank" rel="noopener">r3-yamauchi/kintone-mcp-server</a>／<a href="https://www.r3it.com/info/gusuku-fluxon-release-announcement" target="_blank" rel="noopener">gusuku Fluxon</a>／<a href="https://jp.cdata.com/blog/kintone-mcp-server-overview" target="_blank" rel="noopener">CData: MCP 比較</a>／<a href="https://kintone-sol.cybozu.co.jp/integrate/pickup/m008653.html" target="_blank" rel="noopener">kintone 連携カタログ</a>／<a href="https://zapier.com/apps/kintone/integrations" target="_blank" rel="noopener">Zapier</a>／<a href="https://www.make.com/en/integrations/kintone" target="_blank" rel="noopener">Make</a></li>
+</ul>
+<p class="top-link"><a href="#ch0">▲ 目次へ</a></p>
+</section>
+
+</div>
+<footer>kintone 総合調査報告書 2026年9月版 ／ 調査基準日 2026-09-09 ／ 出典は各節末尾と第9章に記載。本書は公開情報の整理であり、価格・仕様は各公式ページの最新版を優先する。</footer>
+</body>
+</html>
