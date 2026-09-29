@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KintoneGuideViewer.App/KintoneGuideViewer.App.csproj" />
+    <Project Path="src/KintoneGuideViewer.Core/KintoneGuideViewer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KintoneGuideViewer.Tests/KintoneGuideViewer.Tests.csproj" />
+  </Folder>
+</Solution>

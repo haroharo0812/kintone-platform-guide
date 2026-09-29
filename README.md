@@ -12,6 +12,8 @@
 ## 補足
 
 - 出典 166 URL の疎通を確認済みです。
+- `viewer/` に、この 2 冊を読み込んで章・表・API・出典・未確認事項を横断的に確認する
+  Windows フォームアプリ「kintone 調査結果ビューアー」があります（起動は `viewer\start.cmd`、詳細は `viewer/README.md`）。
 
 ---
 
