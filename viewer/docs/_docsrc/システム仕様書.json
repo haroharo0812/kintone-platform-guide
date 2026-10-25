@@ -1,0 +1,1464 @@
+{
+ "system": "kintone 調査結果ビューアー",
+ "doc": "システム仕様書",
+ "out": "../システム仕様書.pdf",
+ "subtitle": "kintone 総合調査報告書 (HTML) を解析して章・表・API・出典・未確認事項を表示する WinForms アプリの仕様",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "kintone 調査結果ビューアー 1.0.0 (KintoneGuideViewer.App)"
+  ],
+  [
+   "動作環境",
+   "Windows 10/11 (x64)・.NET 10 デスクトップ ランタイム"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的と対象業務",
+     "blocks": [
+      {
+       "p": "kintone 総合調査報告書は本編・解説編の 2 冊 (合わせて約 208KB の HTML) からなり、章をまたいで表・API・出典を引く用途では HTML を直接読むより速い確認手段が要る。本システムはこの HTML を実行時に解析し、章・表・API・出典・未確認事項を横断的に確認できるようにする。"
+      }
+     ]
+    },
+    {
+     "title": "利用者と範囲",
+     "blocks": [
+      {
+       "items": [
+        [
+         "利用者",
+         "調査報告書を読む本人 (個人利用の閲覧ツール)。認証・権限の区別は無い。"
+        ],
+        [
+         "範囲",
+         "HTML の読み込み・解析・表示・絞り込み・検索・CSV 出力・出典 URL の疎通確認・ブラウザーでの表示。"
+        ],
+        [
+         "対象外",
+         "調査報告書 HTML の作成・編集 (親フォルダーの成果物)。kintone への接続。データベースは使わない。"
+        ],
+        [
+         "前提",
+         "HTML は本成果物の構造 (section.ch・h2 内 span.num・h3・p.src・div.note 等) に従う整形式の HTML である。汎用の HTML パーサーではない。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "blocks": [
+      {
+       "diagram": "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='300' font-family='Yu Gothic UI' font-size='12'>\n<rect x='10' y='20' width='170' height='120' rx='6' fill='#eef3f9' stroke='#5b7aa5'/>\n<text x='95' y='42' text-anchor='middle' font-weight='bold'>kintone-platform-guide</text>\n<text x='95' y='70' text-anchor='middle'>index.html (本編)</text>\n<text x='95' y='92' text-anchor='middle'>2026-highlights.html</text>\n<text x='95' y='112' text-anchor='middle'>(解説編・任意)</text>\n<rect x='230' y='20' width='190' height='200' rx='6' fill='#eef6f1' stroke='#4f8a6e'/>\n<text x='325' y='42' text-anchor='middle' font-weight='bold'>KintoneGuideViewer.Core</text>\n<text x='325' y='68' text-anchor='middle'>HtmlTokenizer</text>\n<text x='325' y='90' text-anchor='middle'>GuideHtmlParser → 本文モデル</text>\n<text x='325' y='112' text-anchor='middle'>Extractors (出典・未確認・</text>\n<text x='325' y='130' text-anchor='middle'>更新・API・表・基準日)</text>\n<text x='325' y='154' text-anchor='middle'>SearchService / TextUtil</text>\n<text x='325' y='176' text-anchor='middle'>GuideWorkspaceLoader</text>\n<text x='325' y='200' text-anchor='middle'>→ GuideWorkspace</text>\n<rect x='470' y='20' width='160' height='200' rx='6' fill='#f6f3ec' stroke='#9a7b3f'/>\n<text x='550' y='42' text-anchor='middle' font-weight='bold'>KintoneGuideViewer.App</text>\n<text x='550' y='68' text-anchor='middle'>MainForm (9 タブ)</text>\n<text x='550' y='90' text-anchor='middle'>GuideView</text>\n<text x='550' y='112' text-anchor='middle'>GuideRenderer</text>\n<text x='550' y='134' text-anchor='middle'>RtfBuilder / GuideColors</text>\n<text x='550' y='156' text-anchor='middle'>UiHelper (CSV・外部起動)</text>\n<text x='550' y='178' text-anchor='middle'>AppSettings</text>\n<line x1='180' y1='80' x2='228' y2='80' stroke='#444' marker-end='url(#a)'/>\n<line x1='420' y1='120' x2='468' y2='120' stroke='#444' marker-end='url(#a)'/>\n<rect x='470' y='245' width='160' height='45' rx='6' fill='#fff' stroke='#888'/>\n<text x='550' y='264' text-anchor='middle'>%APPDATA%\\KintoneGuideViewer</text>\n<text x='550' y='281' text-anchor='middle'>settings.json</text>\n<line x1='550' y1='220' x2='550' y2='243' stroke='#444' marker-end='url(#a)'/>\n<rect x='230' y='245' width='190' height='45' rx='6' fill='#fff' stroke='#888'/>\n<text x='325' y='264' text-anchor='middle'>出典 URL (疎通確認時のみ)</text>\n<text x='325' y='281' text-anchor='middle'>既定のブラウザー / CSV ファイル</text>\n<line x1='470' y1='267' x2='422' y2='267' stroke='#444' marker-end='url(#a)'/>\n<defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#444'/></marker></defs>\n</svg>",
+       "cap": "システム構成",
+       "desc": "Core が HTML を解析してワークスペース (本文モデルと抽出結果) を作り、App がそれを 9 タブで表示する。永続化するのは前回のフォルダーだけで、外部への接続は URL 疎通確認とブラウザー起動に限られる。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "内容",
+         "版"
+        ],
+        "widths": [
+         "35mm",
+         "",
+         "35mm"
+        ],
+        "rows": [
+         [
+          "言語",
+          "C# (Nullable 有効、ImplicitUsings)",
+          ".NET 10 既定"
+         ],
+         [
+          "UI",
+          "Windows Forms (net10.0-windows)",
+          ".NET 10"
+         ],
+         [
+          "ライブラリ",
+          "Core は net10.0 のクラスライブラリ。外部 NuGet パッケージは不使用",
+          "—"
+         ],
+         [
+          "テスト",
+          "xUnit (KintoneGuideViewer.Tests)",
+          "—"
+         ],
+         [
+          "ソリューション",
+          "KintoneGuideViewer.slnx (3 プロジェクト)",
+          "—"
+         ],
+         [
+          "製品版数",
+          "AssemblyTitle/Product「kintone 調査結果ビューアー」、Version 1.0.0",
+          "1.0.0"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "フォルダー構成",
+     "blocks": [
+      {
+       "code": "viewer/\n  KintoneGuideViewer.slnx\n  start.cmd                       起動 (未ビルドなら Release ビルドしてから起動)\n  README.md\n  build/make-icon.ps1             アイコン (app.ico) 生成\n  tools/create-shortcut.ps1       デスクトップにショートカット作成\n  docs/screenshots/               既存の画面画像 (10 枚)\n  src/KintoneGuideViewer.Core/    HTML の読み取り・抽出・検索 (UI 非依存)\n  src/KintoneGuideViewer.App/     WinForms (タブごとに partial class) と Rendering/\n  tests/KintoneGuideViewer.Tests/ xUnit (実際の成果物 HTML を読む)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "機能 ID",
+         "機能",
+         "実装"
+        ],
+        "widths": [
+         "20mm",
+         "60mm",
+         ""
+        ],
+        "rows": [
+         [
+          "F-01",
+          "成果物フォルダーの解決",
+          "GuideWorkspaceLoader.ResolveFolder"
+         ],
+         [
+          "F-02",
+          "HTML の読み込みと解析",
+          "HtmlTokenizer / GuideHtmlParser"
+         ],
+         [
+          "F-03",
+          "出典の抽出",
+          "Extractors.ExtractSources / CategoryForHost"
+         ],
+         [
+          "F-04",
+          "未確認事項の抽出",
+          "Extractors.ExtractUnverified"
+         ],
+         [
+          "F-05",
+          "アップデート履歴の抽出",
+          "Extractors.ExtractUpdates / ParseDate"
+         ],
+         [
+          "F-06",
+          "API 一覧の抽出",
+          "Extractors.ExtractApis / SplitApiNames"
+         ],
+         [
+          "F-07",
+          "表の抽出と結合セル展開",
+          "Extractors.ExtractTables / TableFlattener"
+         ],
+         [
+          "F-08",
+          "調査基準日の抽出",
+          "Extractors.ExtractBaselineDate"
+         ],
+         [
+          "F-09",
+          "本文の描画",
+          "GuideRenderer / RtfBuilder"
+         ],
+         [
+          "F-10",
+          "一覧の絞り込み",
+          "SearchService.SplitTerms / MatchesAll"
+         ],
+         [
+          "F-11",
+          "横断検索",
+          "SearchService.Search"
+         ],
+         [
+          "F-12",
+          "CSV 出力",
+          "UiHelper.ExportCsv / ToCsv"
+         ],
+         [
+          "F-13",
+          "URL 疎通確認",
+          "MainForm.CheckSourceUrlsAsync / ProbeAsync"
+         ],
+         [
+          "F-14",
+          "外部起動 (ブラウザー・エクスプローラー)",
+          "UiHelper.OpenExternal"
+         ],
+         [
+          "F-15",
+          "設定の保存・読み込み",
+          "AppSettings"
+         ],
+         [
+          "F-16",
+          "画面の自動撮影",
+          "Program.RunCapture / MainForm.CaptureAllTabs"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "機能ごとの処理概要",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "入力",
+         "処理",
+         "出力・例外"
+        ],
+        "widths": [
+         "13mm",
+         "35mm",
+         "",
+         "45mm"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "起動引数・設定・EXE の場所",
+          "指定値 → 上位 8 階層の index.html または kintone-platform-guide 子フォルダー → Desktop\\Calude\\kintone-platform-guide の順に、index.html が存在し「kintone」を含むかで判定する。",
+          "フォルダーのパス。無ければ null (案内を表示)。"
+         ],
+         [
+          "F-02",
+          "index.html / 2026-highlights.html",
+          "トークン化し、section.ch を章、h2 内 span.num を章ラベル、h3 を節、p/ul/ol/table/pre/div.note 等をブロックに変換する。p.top-link・div.toc は除外。ヘッダーのチップを保持する。",
+          "GuideDocument。本編が無ければ FileNotFoundException。解説編の失敗は警告。"
+         ],
+         [
+          "F-03",
+          "全文書の本文",
+          "段落・項目・セル単位で連続するリンク断片を 1 つにまとめ、URL (前後空白除去) ごとに初出順で 1 件にする。参照箇所 (文書・章・節) を重複なく集める。",
+          "SourceLink の一覧 (No は初出順)。"
+         ],
+         [
+          "F-04",
+          "全文書の本文",
+          "章題に「未確認事項一覧」を含む章の表は 1 列目=観点、2 列目を「／」で分割して項目化。それ以外の章は未確認バッジを含む文を項目化。文書・章・観点・文の組で重複を除き、第8章由来を先に並べて番号を振り直す。",
+          "UnverifiedItem の一覧。"
+         ],
+         [
+          "F-05",
+          "本編",
+          "先頭列の見出しに「適用日」を含む表を対象に、節見出しで種別 (月次アップデート→主なアップデート、REST API、JavaScript→JavaScript API) を決め、行ごとに適用日・内容・対象を取る。",
+          "UpdateEntry の一覧。"
+         ],
+         [
+          "F-06",
+          "本編",
+          "節見出し 4-3 (先頭列「API」) → REST API、4-4 (2 列目「エンドポイント」) → User API、3-2 (PC/モバイル列) → JavaScript イベント、3-2 (分類/API) → JavaScript API (並び表記を個々の名前に分割)、6-5 (項目) → MCP ツール。",
+          "ApiEntry の一覧。"
+         ],
+         [
+          "F-07",
+          "全文書",
+          "全 TableBlock を所在付きで列挙。rowspan/colspan を占有計算で配置し、各行同じ列数の文字列表にする (結合セルは左上以外空欄)。",
+          "TableEntry の一覧。"
+         ],
+         [
+          "F-08",
+          "本編のヘッダー",
+          "チップ「調査基準日 YYYY-MM-DD」、無ければ副題の「YYYY年M月D日時点」を読む。",
+          "DateOnly? (読めなければ null)。"
+         ],
+         [
+          "F-09",
+          "ブロックの一覧と幅",
+          "段落・リストは RTF にして読み取り専用 RichTextBox に、表は TableLayoutPanel に、注意喚起・カード・流れ図は色付きパネルに配置する。節見出しの位置を記録する。",
+          "描画済みパネルと節見出し → コントロールの対応表。"
+         ],
+         [
+          "F-10",
+          "キーワード文字列",
+          "空白で分割し、全角英数を半角・小文字に正規化して、全語を含むかを判定する。",
+          "true/false。"
+         ],
+         [
+          "F-11",
+          "キーワードと対象 5 種",
+          "本文 (注意喚起の枠そのものは除き中身を個別に)、更新・API・出典・未確認の検索用文字列を AND で照合。種別ごとに最大 500 件。抜粋は最初に見つかった語の周辺。",
+          "SearchHit の一覧。"
+         ],
+         [
+          "F-12",
+          "表示中のグリッド",
+          "表示列の見出しと全行を二重引用符で囲み、改行を空白にして連結する。",
+          "BOM 付き UTF-8 の CSV。0 行なら案内のみ。"
+         ],
+         [
+          "F-13",
+          "表示中の出典行",
+          "確認ダイアログの後、同時 4 本 (SemaphoreSlim) で HEAD → 失敗時 GET。HttpClient はリダイレクト追従・自動解凍・タイムアウト 20 秒・独自 User-Agent。",
+          "状態列 (コードと理由／タイムアウト／例外型名)、完了メッセージ。中止可。"
+         ],
+         [
+          "F-14",
+          "URL・パス",
+          "UseShellExecute で既定のアプリを起動する。",
+          "失敗時は警告メッセージ。"
+         ],
+         [
+          "F-15",
+          "LastFolder",
+          "%APPDATA%\\KintoneGuideViewer\\settings.json を JSON で読み書きする。壊れていても既定値で起動し、保存失敗は無視する。",
+          "AppSettings。"
+         ],
+         [
+          "F-16",
+          "--shots [出力先]",
+          "フォームを表示し、タブと章を決まった順に選んで DrawToBitmap で 10 枚保存する。",
+          "PNG 10 枚。終了コード 0 / 9。"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "画面・タブ",
+         "クラス／ファイル",
+         "役割"
+        ],
+        "widths": [
+         "16mm",
+         "30mm",
+         "50mm",
+         ""
+        ],
+        "rows": [
+         [
+          "S-00",
+          "メイン画面",
+          "MainForm.cs",
+          "メニュー・タブ・状態表示・読み込み制御・自動撮影"
+         ],
+         [
+          "S-01",
+          "ホーム",
+          "MainForm.Home.cs",
+          "集計カード 8 枚・文書ファイル一覧・本編 第1章(エグゼクティブサマリー)"
+         ],
+         [
+          "S-02",
+          "本編",
+          "MainForm.Guide.cs (GuideView)",
+          "本編 index.html の章ツリー・本文・その章の出典"
+         ],
+         [
+          "S-03",
+          "解説編",
+          "MainForm.Guide.cs (GuideView)",
+          "解説編 2026-highlights.html を本編と同じ部品で表示"
+         ],
+         [
+          "S-04",
+          "アップデート履歴",
+          "MainForm.Updates.cs",
+          "本編 2-6・3-2(d)・4-8 の適用日付き表を 1 つの一覧に"
+         ],
+         [
+          "S-05",
+          "API 一覧",
+          "MainForm.Apis.cs",
+          "REST API・User API・JavaScript イベント／API・MCP ツールの一覧"
+         ],
+         [
+          "S-06",
+          "表一覧",
+          "MainForm.Tables.cs",
+          "両文書の全表の索引と、選んだ表の中身(行絞り込み・CSV)"
+         ],
+         [
+          "S-07",
+          "出典",
+          "MainForm.Sources.cs",
+          "本文中の外部リンクを URL ごとに 1 件。区分・疎通確認"
+         ],
+         [
+          "S-08",
+          "未確認事項",
+          "MainForm.Unverified.cs",
+          "本編 第8章の一覧と本文中の【未確認】バッジ付きの文"
+         ],
+         [
+          "S-09",
+          "横断検索",
+          "MainForm.Search.cs",
+          "本文・表・アップデート・API・出典・未確認の AND 検索"
+         ],
+         [
+          "S-10",
+          "バージョン情報",
+          "MainForm.ShowAbout (MessageBox)",
+          "読み込み元と件数の表示"
+         ],
+         [
+          "S-11",
+          "フォルダー選択",
+          "FolderBrowserDialog",
+          "成果物フォルダーの指定"
+         ],
+         [
+          "S-12",
+          "CSV 保存",
+          "SaveFileDialog (UiHelper.ExportCsv)",
+          "CSV の保存先の指定"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "画面の詳細 (画面イメージ・全項目) は機能説明書を参照。"
+      }
+     ]
+    },
+    {
+     "title": "画面遷移",
+     "blocks": [
+      {
+       "p": "タブ間は自由に切り替える。一覧からのジャンプは JumpToChapter (本編・解説編の章・節)、JumpToUpdate / JumpToApi / JumpToSource / JumpToUnverified (各タブの該当行を絞り込み解除後に選択) で行う。"
+      }
+     ]
+    },
+    {
+     "title": "入力項目の規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "キーワード欄 (全タブ)",
+         "任意の文字列。空白 (全角・半角) で区切った語の AND。空欄は全件。入力のたびに即時反映 (横断検索のみ Enter／［検索］／対象チェックの変更で実行)。"
+        ],
+        [
+         "ドロップダウン",
+         "選択式 (DropDownList)。先頭の「すべて」は条件なし。"
+        ],
+        [
+         "フォルダー選択",
+         "index.html があり、その中に「kintone」の語を含むフォルダーのみ受け付ける。"
+        ],
+        [
+         "編集",
+         "一覧はすべて読み取り専用。行の追加・削除・編集はできない。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "データの保存先",
+     "blocks": [
+      {
+       "p": "本システムはデータベースを使わない。入力は HTML ファイル、永続化は設定ファイル 1 つだけで、解析結果はメモリ上のモデル (GuideWorkspace) に保持する。"
+      },
+      {
+       "table": {
+        "head": [
+         "データ",
+         "場所",
+         "形式"
+        ],
+        "widths": [
+         "35mm",
+         "75mm",
+         ""
+        ],
+        "rows": [
+         [
+          "本編",
+          "<成果物フォルダー>\\index.html",
+          "HTML (UTF-8)"
+         ],
+         [
+          "解説編",
+          "<成果物フォルダー>\\2026-highlights.html",
+          "HTML (任意)"
+         ],
+         [
+          "設定",
+          "%APPDATA%\\KintoneGuideViewer\\settings.json",
+          "JSON {\"LastFolder\": 文字列} (インデント付き)"
+         ],
+         [
+          "CSV",
+          "利用者が指定",
+          "BOM 付き UTF-8、全項目引用符付き"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "本文モデル",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "型",
+         "内容"
+        ],
+        "widths": [
+         "40mm",
+         ""
+        ],
+        "rows": [
+         [
+          "DocumentKind",
+          "Main (本編)／Highlights (解説編)"
+         ],
+         [
+          "GuideDocument",
+          "Kind・Title・Subtitle・PageTitle・HeaderChips・FilePath・Chapters・KindLabel"
+         ],
+         [
+          "Chapter",
+          "Id (HTML の id)・Label (章ラベル)・Title・Blocks・Headings (h3 の一覧)"
+         ],
+         [
+          "TextRun",
+          "Text・Bold・Code・Href・Badge (書式付きの断片)"
+         ],
+         [
+          "HeadingBlock",
+          "Level (2〜4)・Runs"
+         ],
+         [
+          "ParagraphBlock",
+          "Runs・IsSource (出典行 p.src)"
+         ],
+         [
+          "ListBlock / ListItem",
+          "Ordered・Items・IsSteps (ol.steps) ／ Level・Runs"
+         ],
+         [
+          "TableBlock / TableCell",
+          "Rows ／ Runs・見出しか・RowSpan・ColSpan"
+         ],
+         [
+          "CalloutBlock",
+          "Kind (Lead/Warn/Danger/Note/Green/One)・Blocks"
+         ],
+         [
+          "CodeBlock / FlowBlock / KpiBlock",
+          "pre の文字列 ／ div.flow の手順 ／ div.kpi の題と本文"
+         ],
+         [
+          "BadgeKind",
+          "Official・Vendor・Media・Community・Unverified・New・Wide・Standard・Lite・Other (span.badge の class b-* に対応)"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "抽出結果のモデル",
+     "blocks": [
+      {
+       "h3": "SourceLink (出典)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "No",
+          "int",
+          "初出順の番号"
+         ],
+         [
+          "Url",
+          "string",
+          "リンク先"
+         ],
+         [
+          "Title",
+          "string",
+          "リンク文字列 (無ければ URL)"
+         ],
+         [
+          "Host",
+          "string",
+          "ドメイン"
+         ],
+         [
+          "Category",
+          "string",
+          "区分 (公式（サイボウズ）／MS公式／GitHub／二次（報道・パートナー）)"
+         ],
+         [
+          "References",
+          "SourceRef[]",
+          "参照箇所 (Document・ChapterId・ChapterTitle・Heading)"
+         ]
+        ]
+       }
+      },
+      {
+       "h3": "UnverifiedItem (未確認事項)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "No",
+          "int",
+          "通し番号 (第8章由来が先)"
+         ],
+         [
+          "Document",
+          "DocumentKind",
+          "文書"
+         ],
+         [
+          "ChapterId / ChapterTitle",
+          "string",
+          "章"
+         ],
+         [
+          "Heading",
+          "string",
+          "節"
+         ],
+         [
+          "Text",
+          "string",
+          "未確認の内容"
+         ],
+         [
+          "Aspect",
+          "string",
+          "観点 (第8章由来のみ。本文由来は空)"
+         ]
+        ]
+       }
+      },
+      {
+       "h3": "UpdateEntry (アップデート)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "Kind",
+          "string",
+          "主なアップデート／JavaScript API／REST API"
+         ],
+         [
+          "DateText",
+          "string",
+          "適用日の原文"
+         ],
+         [
+          "Date",
+          "DateOnly?",
+          "原文の先頭の YYYY-MM-DD"
+         ],
+         [
+          "Content",
+          "string",
+          "内容"
+         ],
+         [
+          "Target",
+          "string",
+          "対象"
+         ],
+         [
+          "Year",
+          "int",
+          "Date の年 (無ければ 0)"
+         ]
+        ]
+       }
+      },
+      {
+       "h3": "ApiEntry (API)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "Kind",
+          "string",
+          "REST API／User API／JavaScript イベント／JavaScript API／MCP ツール"
+         ],
+         [
+          "Group",
+          "string",
+          "分類"
+         ],
+         [
+          "Name",
+          "string",
+          "名称"
+         ],
+         [
+          "Method",
+          "string",
+          "HTTP メソッド"
+         ],
+         [
+          "Path",
+          "string",
+          "パス・API"
+         ],
+         [
+          "Auth",
+          "string",
+          "認証"
+         ],
+         [
+          "Note",
+          "string",
+          "権限・制限・備考"
+         ]
+        ]
+       }
+      },
+      {
+       "h3": "TableEntry (表)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "No",
+          "int",
+          "通し番号"
+         ],
+         [
+          "Document",
+          "DocumentKind",
+          "文書"
+         ],
+         [
+          "ChapterId / ChapterTitle",
+          "string",
+          "章"
+         ],
+         [
+          "Heading",
+          "string",
+          "節"
+         ],
+         [
+          "Table",
+          "TableBlock",
+          "表本体"
+         ],
+         [
+          "ColumnCount / DataRowCount / HeaderText",
+          "int / int / string",
+          "結合を考慮した列数・データ行数・見出し行の連結"
+         ]
+        ]
+       }
+      },
+      {
+       "h3": "GuideWorkspace (読み込み結果)"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "38mm",
+         "48mm",
+         ""
+        ],
+        "rows": [
+         [
+          "RootPath",
+          "string",
+          "成果物フォルダー"
+         ],
+         [
+          "Main / Highlights",
+          "GuideDocument",
+          "本編 (必須) / 解説編 (任意)"
+         ],
+         [
+          "Sources・Unverified・Updates・Apis・Tables",
+          "一覧",
+          "抽出結果"
+         ],
+         [
+          "Warnings",
+          "string[]",
+          "読み込み時の警告"
+         ],
+         [
+          "BaselineDate",
+          "DateOnly?",
+          "調査基準日"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "2026-10-25 時点の成果物を読み込んだ件数は、章 15 (本編 10・解説編 5)、節 70、表 50、API 209、アップデート 42、出典 166、未確認 87 である。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "外部との接続",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "相手",
+         "方式",
+         "用途"
+        ],
+        "widths": [
+         "40mm",
+         "50mm",
+         ""
+        ],
+        "rows": [
+         [
+          "出典の各 URL",
+          "HTTP HEAD → GET (HttpClient)",
+          "URL 疎通確認 (利用者の確認後のみ)"
+         ],
+         [
+          "既定のブラウザー",
+          "ShellExecute",
+          "HTML・URL を開く (章 id のアンカー付き)"
+         ],
+         [
+          "エクスプローラー",
+          "ShellExecute",
+          "成果物フォルダーを開く"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "API サーバー・データベースなどへの接続は無い。"
+      }
+     ]
+    },
+    {
+     "title": "コマンドライン引数",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "引数",
+         "説明"
+        ],
+        "widths": [
+         "50mm",
+         ""
+        ],
+        "rows": [
+         [
+          "<フォルダー>",
+          "読み込む成果物フォルダー (-- で始まらない最初の引数。--shots の値は除く)"
+         ],
+         [
+          "--shots [出力先]",
+          "全タブの PNG を保存して終了。出力先省略時は EXE と同じ場所の shots"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様",
+   "sections": [
+    {
+     "title": "HTML 解析の規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "章",
+         "section.ch を章とし、id を章 id にする。h2 の span.num を章ラベル、残りを章題にする。"
+        ],
+        [
+         "節",
+         "h3 を節見出しとする (バッジは除いて Headings に入れる)。h4 は小見出しブロック。"
+        ],
+        [
+         "出典行",
+         "p.src を出典行 (IsSource) とする。"
+        ],
+        [
+         "除外",
+         "p.top-link (先頭へ戻るリンク)・div.toc (目次)。"
+        ],
+        [
+         "注意喚起",
+         "div.lead / div.note (red・blue・green) / div.one。"
+        ],
+        [
+         "流れ・カード",
+         "div.flow の span.step を流れ図、div.kpi の .t/.d を要点カード。"
+        ],
+        [
+         "手順・コード",
+         "ol.steps を手順、pre をコード。"
+        ],
+        [
+         "バッジ",
+         "span.badge の b-official・b-vendor・b-media・b-comm・b-unv・b-new・b-wide・b-std・b-lite。"
+        ],
+        [
+         "表",
+         "th/td と rowspan/colspan を保持し、TableFlattener.Layout で占有を計算して配置する。"
+        ],
+        [
+         "基準日",
+         "ヘッダーの span チップ「調査基準日 YYYY-MM-DD」を HeaderChips に保持して使う。"
+        ]
+       ],
+       "head": "要素"
+      }
+     ]
+    },
+    {
+     "title": "区分の判定",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "ドメインの条件"
+        ],
+        "widths": [
+         "45mm",
+         ""
+        ],
+        "rows": [
+         [
+          "公式（サイボウズ）",
+          "kintone.help・cybozu.help・cybozu.dev・cybozu.co.jp・cybozu.com・kintone.dev・cybozu.io・kintone.com で終わる、または days.cybozu.co.jp"
+         ],
+         [
+          "MS公式",
+          "microsoft.com で終わる"
+         ],
+         [
+          "GitHub",
+          "github.com、または github.io で終わる"
+         ],
+         [
+          "二次（報道・パートナー）",
+          "上記以外"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "並び順と表示の規則",
+     "blocks": [
+      {
+       "ul": [
+        "アップデート履歴は Date の降順 (日付の無い行は最後)、同日は種別の昇順。",
+        "API・出典・表・未確認は抽出順 (HTML の出現順)。",
+        "横断検索は 本文 → アップデート → API → 出典 → 未確認 の順で、各種別最大 500 件。",
+        "本文の描き直しは、本文欄の幅変更から 220ms 後に、前回描画時と 12px を超える差があるときだけ行う。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "性能・可用性",
+     "blocks": [
+      {
+       "ul": [
+        "読み込みはフォルダー指定時と F5 のときに同期で行い、その間は待機カーソルを表示する。",
+        "一覧の更新は SuspendLayout/ResumeLayout でまとめて描画する。",
+        "URL 疎通確認は非同期で、同時 4 本・1 件 20 秒のタイムアウト。中止できる。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "セキュリティ",
+     "blocks": [
+      {
+       "ul": [
+        "認証・権限は無い (ローカルの閲覧ツール)。秘密情報は扱わない。",
+        "ネットワーク接続は URL 疎通確認 (確認ダイアログあり) とブラウザー起動のときだけ。",
+        "HTML は表示用に解析するだけで、スクリプトは実行しない (ブラウザー部品を使わない)。",
+        "設定ファイルにはフォルダーのパスだけを保存する。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "エラー処理とログ",
+     "blocks": [
+      {
+       "ul": [
+        "Application.ThreadException と UnhandledException を捕捉し、「想定外のエラーが発生しました。」と例外内容を表示する。",
+        "読み込み失敗・ファイルを開けない等はメッセージで通知し、処理を続ける。",
+        "設定の読み書きの失敗は無視する (起動を妨げない)。",
+        "ログファイルは出力しない。--shots の結果は標準出力・標準エラーに書く。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "場所",
+         "既定値",
+         "説明"
+        ],
+        "widths": [
+         "28mm",
+         "60mm",
+         "20mm",
+         ""
+        ],
+        "rows": [
+         [
+          "LastFolder",
+          "%APPDATA%\\KintoneGuideViewer\\settings.json",
+          "なし",
+          "最後に読み込んだ成果物フォルダー。読み込み成功のたびに保存。"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "接続文字列・アプリ設定ファイル (appsettings 等) は無い。ファイル名 index.html・2026-highlights.html、フォルダー名 kintone-platform-guide はコード内の定数である。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "ビルドと起動",
+     "blocks": [
+      {
+       "code": "dotnet build KintoneGuideViewer.slnx -c Release\nsrc\\KintoneGuideViewer.App\\bin\\Release\\net10.0-windows\\KintoneGuideViewer.App.exe\n\nstart.cmd                       (未ビルドなら Release ビルドしてから起動)\npowershell -ExecutionPolicy Bypass -File tools\\create-shortcut.ps1   (デスクトップにショートカット)\npowershell -ExecutionPolicy Bypass -File build\\make-icon.ps1        (app.ico を再生成)"
+      },
+      {
+       "ul": [
+        "インストーラーは無い。ビルド出力をそのまま使う。アイコン app.ico は EXE に埋め込み、埋め込みリソースからウィンドウのアイコンにも使う。",
+        "make-icon.ps1 は 4 観点の 4 分割タイルと虫眼鏡の図柄を自前で描く (他社のロゴ・商標は使わない)。",
+        "HTML を更新したら F5 で読み直す。章構造や class 名を変えた場合はパーサーとテストの期待値を合わせる必要がある。",
+        "バックアップの対象は設定ファイルのみ (内容はフォルダーのパス)。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストの構成",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "件数",
+         "内容"
+        ],
+        "widths": [
+         "45mm",
+         "15mm",
+         ""
+        ],
+        "rows": [
+         [
+          "ExtractorTests.cs",
+          "41",
+          "出典 (件数・区分・まとめ方)・未確認・アップデート・API (種別ごとの件数、名前の分割)・表・基準日の抽出"
+         ],
+         [
+          "ParserTests.cs",
+          "20",
+          "章・節・ラベル・表 (結合セル)・注意喚起・手順・コード・バッジ等の解析"
+         ],
+         [
+          "SearchAndTextTests.cs",
+          "11",
+          "AND 検索・正規化・抜粋・プレーンテキスト化"
+         ],
+         [
+          "GuideFixture.cs",
+          "—",
+          "上位階層の index.html を探して 1 回だけ読み込む共有フィクスチャー"
+         ],
+         [
+          "合計",
+          "72",
+          "2026-10-25 に dotnet test を実行し 72 件すべて合格"
+         ]
+        ]
+       }
+      },
+      {
+       "code": "dotnet test KintoneGuideViewer.slnx -c Release"
+      },
+      {
+       "p": "テストは実際の成果物 HTML を読むため、成果物と同じリポジトリ内で実行する。UI のテストは無く、画面は --shots の画像で目視確認する。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "blocks": [
+      {
+       "ul": [
+        "解析は本成果物の HTML 構造に依存する。構造や class 名が変わると抽出件数が変わる・抽出できない場合がある。",
+        "URL 疎通確認の結果は保存されない (画面と CSV のみ)。HEAD を拒否するサイトは GET で再確認する。",
+        "解説編が無い場合は解説編タブが空になる (本編のみで動作)。",
+        "印刷機能は無い。必要なら HTML をブラウザーで開いて印刷する。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ソースファイル一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "Core",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "widths": [
+         "50mm",
+         "15mm",
+         ""
+        ],
+        "rows": [
+         [
+          "HtmlTokenizer.cs",
+          "277",
+          "整形式 HTML 用の最小限のトークナイザー (実体参照の解決)"
+         ],
+         [
+          "GuideHtmlParser.cs",
+          "818",
+          "HTML → 本文モデル (章・節・ブロック・バッジ)"
+         ],
+         [
+          "Model.cs",
+          "343",
+          "本文モデルと抽出結果のモデル、GuideWorkspace"
+         ],
+         [
+          "TextUtil.cs",
+          "180",
+          "プレーンテキスト化、結合セルの展開 (TableFlattener)"
+         ],
+         [
+          "Extractors.cs",
+          "644",
+          "出典・未確認・アップデート・API・表・基準日の抽出"
+         ],
+         [
+          "SearchService.cs",
+          "261",
+          "正規化・AND 判定・横断検索・抜粋"
+         ],
+         [
+          "GuideWorkspaceLoader.cs",
+          "100",
+          "フォルダーの解決と読み込み"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "App",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "widths": [
+         "50mm",
+         "15mm",
+         ""
+        ],
+        "rows": [
+         [
+          "Program.cs",
+          "72",
+          "エントリーポイント、--shots、例外の通知"
+         ],
+         [
+          "MainForm.cs",
+          "371",
+          "メニュー・タブ・状態表示・読み込み・ジャンプ・自動撮影"
+         ],
+         [
+          "MainForm.Home.cs",
+          "117",
+          "ホーム タブ"
+         ],
+         [
+          "MainForm.Guide.cs",
+          "304",
+          "本編・解説編 タブ (GuideView)"
+         ],
+         [
+          "MainForm.Updates.cs",
+          "162",
+          "アップデート履歴 タブ"
+         ],
+         [
+          "MainForm.Apis.cs",
+          "193",
+          "API 一覧 タブ"
+         ],
+         [
+          "MainForm.Tables.cs",
+          "185",
+          "表一覧 タブ"
+         ],
+         [
+          "MainForm.Sources.cs",
+          "266",
+          "出典 タブと URL 疎通確認"
+         ],
+         [
+          "MainForm.Unverified.cs",
+          "182",
+          "未確認事項 タブ"
+         ],
+         [
+          "MainForm.Search.cs",
+          "226",
+          "横断検索 タブ"
+         ],
+         [
+          "UiHelper.cs",
+          "184",
+          "グリッド・ボタン等の生成、CSV、外部起動、行選択"
+         ],
+         [
+          "AppSettings.cs",
+          "52",
+          "設定ファイルの読み書き"
+         ],
+         [
+          "Rendering/GuideRenderer.cs",
+          "488",
+          "ブロックをコントロールに描画"
+         ],
+         [
+          "Rendering/RtfBuilder.cs",
+          "238",
+          "書式付き断片の RTF 組み立て"
+         ],
+         [
+          "Rendering/GuideColors.cs",
+          "76",
+          "配色 (文書・バッジ・注意喚起ごとの色)"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "その他",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "役割"
+        ],
+        "widths": [
+         "60mm",
+         ""
+        ],
+        "rows": [
+         [
+          "start.cmd",
+          "起動 (未ビルドならビルド)"
+         ],
+         [
+          "build/make-icon.ps1",
+          "アイコン生成"
+         ],
+         [
+          "tools/create-shortcut.ps1",
+          "ショートカット作成"
+         ],
+         [
+          "tests/KintoneGuideViewer.Tests/*",
+          "xUnit テスト 72 件"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
